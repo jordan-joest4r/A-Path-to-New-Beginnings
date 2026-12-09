@@ -116,7 +116,6 @@
     reveal.classList.add('is-growing');
     reveal.getBoundingClientRect();
 
-    // The full-screen parchment sits over the letter, then contracts to the envelope.
     setScene(home, 'home');
     home.classList.remove('is-opening');
     requestAnimationFrame(() => {
@@ -144,7 +143,7 @@
       setScene(next, 'next');
       continueButton.disabled = false;
       pulling = false;
-    }, reduceMotion ? 30 : 1180);
+    }, reduceMotion ? 30 : 1380);
   }
 
   continueButton.addEventListener('click', pullBookmark);

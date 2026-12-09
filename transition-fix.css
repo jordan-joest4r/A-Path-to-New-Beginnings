@@ -1,47 +1,43 @@
-/* Anchor the paper reveal at the envelope for opening and returning transitions. */
-.paper-reveal {
-  top: var(--reveal-y, 50%);
-  left: var(--reveal-x, 50%);
-  width: var(--reveal-width, 1px);
-  height: var(--reveal-height, 1px);
-  transform: translate(-50%, -50%) scale(1);
-  transform-origin: center;
-  transition: left 1.15s cubic-bezier(.2, .8, .2, 1),
-    top 1.15s cubic-bezier(.2, .8, .2, 1),
-    width 1.15s cubic-bezier(.2, .8, .2, 1),
-    height 1.15s cubic-bezier(.2, .8, .2, 1),
-    transform 1.15s cubic-bezier(.2, .8, .2, 1),
-    border-radius .8s ease, opacity .45s ease .18s;
+/* A long, cloth-like bookmark with soft S-curves, fixed to the next-page reveal. */
+.bookmark {
+  right: clamp(30px, 8vw, 130px);
+  width: 82px;
+  height: min(58vh, 470px);
+  min-height: 300px;
+  touch-action: none;
 }
 
-.paper-reveal.is-growing { transform: translate(-50%, -50%) scale(1); }
-.paper-reveal.is-expanded { transform: translate(-50%, -50%) scale(var(--reveal-scale, 1)); }
-.paper-reveal.is-tucking { transform: translate(-50%, -50%) scale(1); }
+.bookmark-shape { overflow: visible; }
+.bookmark-shadow { d: path('M17 0 C8 76 24 118 16 197 C12 264 23 323 16 399 L43 374 L70 399 C65 316 73 260 67 197 C62 124 76 78 68 0 Z'); }
+.bookmark-ribbon { d: path('M10 0 C2 74 17 121 10 198 C5 265 18 323 10 399 L39 374 L68 399 C62 317 71 263 64 198 C58 121 74 75 66 0 Z'); }
+.bookmark-highlight { d: path('M17 0 C11 82 24 124 17 199 C13 265 24 321 17 379 L23 374 C29 304 19 261 24 198 C31 121 17 78 23 0 Z'); }
+.bookmark-label { margin-top: 40px; font-size: .62rem; }
 
-.return-button {
-  position: absolute;
-  z-index: 3;
-  top: 24px;
-  left: max(22px, calc((100vw - 1060px) / 2));
-  padding: 10px 12px;
-  border: 1px solid rgba(112, 78, 51, .28);
-  border-radius: 999px;
-  color: #745543;
-  background: rgba(255, 249, 226, .42);
-  font-size: .73rem;
-  letter-spacing: .06em;
-  cursor: pointer;
-  transition: background .2s ease, transform .2s ease;
+/* The bookmark is part of the reveal: its ribbon stays attached to the next page. */
+.next-scene.is-under {
+  z-index: 0;
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(-100%);
+  transition: transform 1.35s cubic-bezier(.72, 0, .28, 1);
 }
-.return-button span { margin-right: 5px; }
-.return-button:hover { transform: translateX(-3px); background: rgba(255, 249, 226, .8); }
-.return-button:focus-visible { outline: 2px solid #8d5b50; outline-offset: 3px; }
-.return-button:disabled { cursor: wait; }
+.next-scene.is-under.is-revealing { transform: translateY(0); }
+.next-scene.is-current { z-index: 3; }
+
+.letter-scene.is-pulling {
+  transform: translateY(100%);
+  transition: transform 1.35s cubic-bezier(.72, 0, .28, 1);
+}
+.letter-scene.is-pulling .bookmark { animation: bookmark-pull 1.35s cubic-bezier(.4, 0, .2, 1) forwards; }
+
+@keyframes bookmark-pull {
+  0% { transform: translateY(0) rotate(0); }
+  20% { transform: translateY(28px) rotate(2deg); }
+  45% { transform: translateY(145px) rotate(-2deg); }
+  100% { transform: translateY(110vh) rotate(1deg); }
+}
 
 @media (max-width: 640px) {
-  .return-button { top: 14px; left: 14px; padding: 8px 10px; font-size: .67rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .paper-reveal { transition-duration: .01ms !important; }
+  .bookmark { right: 12px; width: 66px; height: min(53vh, 370px); min-height: 270px; }
+  .bookmark-label { margin-top: 32px; font-size: .54rem; }
 }
