@@ -1,74 +1,70 @@
-/* Keep the existing rounded “tuck the letter away” control. */
-.return-button {
-  position: absolute;
-  z-index: 4;
-  top: 24px;
-  left: max(22px, calc((100vw - 1060px) / 2));
-  padding: 10px 12px;
-  border: 1px solid rgba(112, 78, 51, .28);
-  border-radius: 999px;
-  color: #745543;
-  background: rgba(255, 249, 226, .72);
-  font-size: .73rem;
-  letter-spacing: .06em;
-  cursor: pointer;
-  transition: background .2s ease, transform .2s ease;
+/* Centered envelope-origin paper expansion. */
+.paper-reveal {
+  top: var(--reveal-y, 50%);
+  left: var(--reveal-x, 50%);
+  width: var(--reveal-width, 1px);
+  height: var(--reveal-height, 1px);
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  transition: transform 1.15s cubic-bezier(.2, .8, .2, 1), border-radius .8s ease, opacity .45s ease .18s;
 }
-.return-button span { margin-right: 5px; }
-.return-button:hover { transform: translateX(-3px); background: rgba(255, 249, 226, .96); }
-.return-button:focus-visible { outline: 2px solid #8d5b50; outline-offset: 3px; }
-.return-button:disabled { cursor: wait; }
+.paper-reveal.is-growing { transform: translate(-50%, -50%) scale(1); }
+.paper-reveal.is-expanded { transform: translate(-50%, -50%) scale(var(--reveal-scale, 1)); }
 
-/* A proportional SVG viewBox keeps the long, wavy bookmark from clipping or stretching. */
-.bookmark {
-  top: 0;
-  right: clamp(30px, 8vw, 130px);
-  width: 76px;
-  height: min(58vh, 400px);
-  min-height: 280px;
-  touch-action: manipulation;
-  overflow: visible;
-}
-.bookmark-shape { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
-.bookmark-shadow { fill: #713343; transform: translate(4px, 4px); }
-.bookmark-ribbon { fill: url(#ribbon-shine); }
-.bookmark-highlight { fill: rgba(255, 235, 222, .2); }
-.bookmark-label {
-  position: relative;
-  z-index: 1;
-  margin-top: 34px;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-size: .62rem;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 3px rgba(64, 24, 34, .55);
+/* Give the letter more width, calmer line lengths, and clearer paragraph rhythm. */
+.letter-content {
+  width: min(100%, 1120px);
+  padding: clamp(42px, 6vh, 76px) clamp(40px, 7vw, 104px);
 }
 
-/* Carry the bookmark with the letter; only the two full-screen sheets move. */
-.letter-scene.is-pulling {
-  z-index: 3;
-  transform: translateY(100%);
-  transition: transform 1.35s cubic-bezier(.72, 0, .28, 1);
+.letter-content h2 {
+  max-width: 860px;
+  margin-bottom: clamp(28px, 4vh, 42px);
+  font-size: clamp(2.35rem, 4.5vw, 4rem);
+  line-height: 1.16;
 }
-.letter-scene.is-pulling .bookmark { animation: none !important; }
-.next-scene.is-under {
-  z-index: 2;
-  visibility: visible;
-  opacity: 1;
-  transform: translateY(-100%);
-  transition: transform 1.35s cubic-bezier(.72, 0, .28, 1);
+
+.letter-copy {
+  max-width: 900px;
+  font-size: clamp(1.06rem, 1.45vw, 1.24rem);
+  line-height: 1.78;
+  letter-spacing: .005em;
 }
-.next-scene.is-under.is-revealing { transform: translateY(0); }
-.next-scene.is-current { z-index: 3; }
+
+.letter-copy p {
+  margin: 0 0 clamp(20px, 2.8vh, 30px);
+}
+
+.signoff {
+  margin-top: clamp(28px, 4vh, 42px);
+  line-height: 1.7;
+}
+
+.signature-name {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 1.12em;
+}
 
 @media (max-width: 640px) {
-  .return-button { top: 14px; left: 14px; padding: 8px 10px; font-size: .67rem; }
-  .bookmark { right: 12px; width: 62px; height: min(52vh, 330px); min-height: 250px; }
-  .bookmark-label { margin-top: 30px; font-size: .54rem; }
+  .letter-content {
+    width: 100%;
+    padding: 46px 28px 40px;
+  }
+  .letter-content h2 {
+    max-width: calc(100% - 34px);
+    margin-bottom: 26px;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+  .letter-copy {
+    max-width: none;
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+  .letter-copy p { margin-bottom: 20px; }
+  .signoff { margin-top: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter-scene.is-pulling, .next-scene.is-under { transition-duration: .01ms !important; }
+  .paper-reveal { transition-duration: .01ms !important; }
 }
