@@ -52,30 +52,33 @@
 
   function expandPaperFromEnvelope() {
     const rect = envelope.getBoundingClientRect();
-    reveal.style.left = `${rect.left}px`;
-    reveal.style.top = `${rect.top}px`;
-    reveal.style.width = `${rect.width}px`;
-    reveal.style.height = `${rect.height}px`;
-    reveal.style.borderRadius = '5px';
-    reveal.classList.remove('is-fading');
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const scaleX = (2 * Math.max(centerX, window.innerWidth - centerX)) / rect.width;
+    const scaleY = (2 * Math.max(centerY, window.innerHeight - centerY)) / rect.height;
+    const scale = Math.max(scaleX, scaleY) * 1.04;
+
+    reveal.style.setProperty('--reveal-x', `${centerX}px`);
+    reveal.style.setProperty('--reveal-y', `${centerY}px`);
+    reveal.style.setProperty('--reveal-width', `${rect.width}px`);
+    reveal.style.setProperty('--reveal-height', `${rect.height}px`);
+    reveal.style.setProperty('--reveal-scale', String(scale));
+    reveal.classList.remove('is-fading', 'is-expanded', 'is-growing');
+    reveal.getBoundingClientRect();
     reveal.classList.add('is-growing');
     reveal.getBoundingClientRect();
-    requestAnimationFrame(() => {
-      reveal.style.left = '0px';
-      reveal.style.top = '0px';
-      reveal.style.width = '100vw';
-      reveal.style.height = '100vh';
-    });
+    requestAnimationFrame(() => reveal.classList.add('is-expanded'));
+
     window.setTimeout(() => {
       setScene(letter, 'letter');
       reveal.classList.add('is-fading');
       window.setTimeout(() => {
-        reveal.classList.remove('is-growing', 'is-fading');
+        reveal.classList.remove('is-growing', 'is-expanded', 'is-fading');
         reveal.style.cssText = '';
         opening = false;
         openButton.disabled = false;
       }, 500);
-    }, reduceMotion ? 30 : 1050);
+    }, reduceMotion ? 30 : 1150);
   }
 
   openButton.addEventListener('click', () => {

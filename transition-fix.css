@@ -1,0 +1,13 @@
+/* Keep the paper reveal centered on the envelope as it grows to the viewport. */
+.paper-reveal {
+  top: var(--reveal-y, 50%);
+  left: var(--reveal-x, 50%);
+  width: var(--reveal-width, 1px);
+  height: var(--reveal-height, 1px);
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  transition: transform 1.15s cubic-bezier(.2, .8, .2, 1), border-radius .8s ease, opacity .45s ease .18s;
+}
+
+.paper-reveal.is-growing { transform: translate(-50%, -50%) scale(1); }
+.paper-reveal.is-expanded { transform: translate(-50%, -50%) scale(var(--reveal-scale, 1)); }
