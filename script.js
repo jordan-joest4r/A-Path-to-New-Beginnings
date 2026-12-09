@@ -11,11 +11,16 @@
   const audio = document.getElementById('love-song');
   const notice = document.getElementById('audio-notice');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pullThreshold = Math.max(130, Math.min(210, window.innerHeight * 0.22));
+  const transitionDuration = reduceMotion ? 30 : 1380;
   let opening = false;
   let returning = false;
   let pulling = false;
   let audioStarted = false;
   let noticeTimer;
+  let dragStartY = 0;
+  let dragDistance = 0;
+  let activePointerId = null;
 
   function setScene(scene, hash, { push = true } = {}) {
     [home, letter, next].forEach((item) => {
@@ -24,8 +29,10 @@
       item.setAttribute('aria-hidden', String(!active));
       item.inert = !active;
     });
-    next.classList.remove('is-under', 'is-revealing');
-    letter.classList.remove('is-pulling');
+    next.classList.remove('is-under', 'is-revealing', 'is-dragging', 'is-springing');
+    letter.classList.remove('is-pulling', 'is-dragging', 'is-springing');
+    letter.style.removeProperty('--drag-distance');
+    next.style.removeProperty('--drag-distance');
     if (push && hash) history.pushState({ scene: hash }, '', `#${hash}`);
   }
 
@@ -100,7 +107,7 @@
   });
 
   function tuckLetterIntoEnvelope() {
-    if (returning || opening) return;
+    if (returning || opening || pulling) return;
     returning = true;
     returnButton.disabled = true;
     const rect = envelope.getBoundingClientRect();
@@ -128,10 +135,45 @@
 
   returnButton.addEventListener('click', tuckLetterIntoEnvelope);
 
-  function pullBookmark() {
+  function beginPull(pointerY) {
+    if (pulling || returning || opening || activePointerId !== null) return;
+    activePointerId = continueButton.hasPointerCapture?.(activePointerId) ? activePointerId : null;
+    dragStartY = pointerY;
+    dragDistance = 0;
+    letter.classList.add('is-dragging');
+    next.classList.add('is-under', 'is-dragging');
+  }
+
+  function updatePull(pointerY) {
+    if (activePointerId === null) return;
+    dragDistance = Math.max(0, pointerY - dragStartY);
+    letter.style.setProperty('--drag-distance', `${dragDistance}px`);
+    next.style.setProperty('--drag-distance', `${dragDistance}px`);
+  }
+
+  function springBack() {
+    letter.classList.remove('is-dragging');
+    next.classList.remove('is-dragging');
+    letter.classList.add('is-springing');
+    next.classList.add('is-springing');
+    letter.style.setProperty('--drag-distance', '0px');
+    next.style.setProperty('--drag-distance', '0px');
+    window.setTimeout(() => {
+      letter.classList.remove('is-springing');
+      next.classList.remove('is-springing', 'is-under', 'is-revealing');
+      letter.style.removeProperty('--drag-distance');
+      next.style.removeProperty('--drag-distance');
+    }, reduceMotion ? 30 : 620);
+  }
+
+  function completePull() {
     if (pulling || returning) return;
     pulling = true;
     continueButton.disabled = true;
+    letter.classList.remove('is-dragging', 'is-springing');
+    next.classList.remove('is-dragging', 'is-springing');
+    letter.style.removeProperty('--drag-distance');
+    next.style.removeProperty('--drag-distance');
     next.classList.add('is-under');
     letter.classList.add('is-pulling');
     requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-revealing')));
@@ -139,10 +181,51 @@
       setScene(next, 'next');
       continueButton.disabled = false;
       pulling = false;
-    }, reduceMotion ? 30 : 1380);
+    }, transitionDuration);
   }
 
-  continueButton.addEventListener('click', pullBookmark);
+  continueButton.addEventListener('pointerdown', (event) => {
+    if (pulling || returning || opening || !event.isPrimary) return;
+    event.preventDefault();
+    activePointerId = event.pointerId;
+    dragStartY = event.clientY;
+    dragDistance = 0;
+    continueButton.setPointerCapture(event.pointerId);
+    letter.classList.add('is-dragging');
+    next.classList.add('is-under', 'is-dragging');
+  });
+
+  continueButton.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== activePointerId) return;
+    dragDistance = Math.max(0, event.clientY - dragStartY);
+    letter.style.setProperty('--drag-distance', `${dragDistance}px`);
+    next.style.setProperty('--drag-distance', `${dragDistance}px`);
+  });
+
+  function finishPointerPull(event) {
+    if (event.pointerId !== activePointerId) return;
+    activePointerId = null;
+    if (continueButton.hasPointerCapture(event.pointerId)) continueButton.releasePointerCapture(event.pointerId);
+    if (dragDistance >= pullThreshold) completePull();
+    else springBack();
+  }
+
+  continueButton.addEventListener('pointerup', finishPointerPull);
+  continueButton.addEventListener('pointercancel', (event) => {
+    if (event.pointerId !== activePointerId) return;
+    activePointerId = null;
+    springBack();
+  });
+  continueButton.addEventListener('lostpointercapture', (event) => {
+    if (event.pointerId !== activePointerId) return;
+    activePointerId = null;
+    springBack();
+  });
+  // Keep the control keyboard accessible without turning a short mouse click into a pull.
+  continueButton.addEventListener('click', (event) => {
+    if (event.detail === 0 && !pulling) completePull();
+  });
+
   backLetter.addEventListener('click', () => setScene(letter, 'letter'));
 
   window.addEventListener('popstate', () => {
