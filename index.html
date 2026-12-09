@@ -12,28 +12,62 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="home-page">
-  <main class="home">
-    <div class="grain" aria-hidden="true"></div>
-    <div class="home-content">
-      <p class="eyebrow">A note, just for you <span aria-hidden="true">♡</span></p>
-      <h1>
-        <span>For my favourite</span>
-        <span class="world-line">Person in the World</span>
-      </h1>
+  <main class="experience">
+    <section class="home scene is-current" id="home-scene" aria-labelledby="welcome-title">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="home-content">
+        <p class="eyebrow">A note, just for you <span aria-hidden="true">♡</span></p>
+        <h1 id="welcome-title">
+          <span>For my favourite</span>
+          <span class="world-line">Person in the World</span>
+        </h1>
+        <button class="letter-link" id="open-letter" type="button" aria-label="Open your letter">
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-back"></span>
+            <span class="envelope-letter"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-front"></span>
+            <span class="heart-stamp">♥</span>
+          </span>
+          <span class="tap-label">tap to open <span aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+      <p class="home-footer">A little path to a new beginning</p>
+    </section>
 
-      <a class="letter-link" href="letter.html" aria-label="Open your letter">
-        <span class="envelope" aria-hidden="true">
-          <svg class="envelope-shape" viewBox="0 0 160 112" role="img">
-            <path class="envelope-back" d="M10 15h140a8 8 0 0 1 8 8v74a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V23a8 8 0 0 1 8-8Z"/>
-            <path class="envelope-fold" d="m4 23 76 57 76-57M4 97l51-41m50 0 51 41"/>
-            <path class="envelope-front" d="m4 97 48-39 28 21 28-21 48 39a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z"/>
-          </svg>
-          <span class="heart-stamp">♥</span>
-        </span>
-        <span class="tap-label">tap to open <span aria-hidden="true">↗</span></span>
-      </a>
-    </div>
-    <p class="home-footer">A little path to a new beginning</p>
+    <section class="letter-scene scene" id="letter-scene" aria-labelledby="letter-title" aria-hidden="true" inert>
+      <div class="paper-grain" aria-hidden="true"></div>
+      <button class="back-link" id="back-home" type="button"><span aria-hidden="true">←</span> back to the beginning</button>
+      <article class="letter-card">
+        <div class="paper-edge" aria-hidden="true"></div>
+        <p class="letter-eyebrow">A little something for you <span aria-hidden="true">♡</span></p>
+        <h2 id="letter-title">To my favourite person,</h2>
+        <div class="letter-copy">
+          <p>This is the start of a little something made just for you.</p>
+          <p>There is so much more I want to say. I'll fill this letter with all the things I want you to know, one little piece at a time.</p>
+        </div>
+        <p class="signoff">With all my love, <span>♡</span></p>
+        <button class="ribbon-button" id="continue-button" type="button">
+          <span class="ribbon-knot" aria-hidden="true"></span>
+          <span class="ribbon-label">pull to continue</span>
+        </button>
+      </article>
+      <p class="letter-footer">A new beginning, one little note at a time</p>
+    </section>
+
+    <section class="next-scene scene" id="next-scene" aria-labelledby="next-title" aria-hidden="true" inert>
+      <div class="next-card">
+        <p class="eyebrow">To be continued <span aria-hidden="true">♡</span></p>
+        <h2 id="next-title">Our next chapter<br>is waiting to be written.</h2>
+        <button class="back-link next-back" id="back-letter" type="button"><span aria-hidden="true">←</span> back to your letter</button>
+      </div>
+    </section>
   </main>
+
+  <audio id="love-song" preload="none" loop>
+    <source src="lovers-rock.mp3" type="audio/mpeg">
+  </audio>
+  <p class="audio-notice" id="audio-notice" role="status" aria-live="polite"></p>
+  <script src="script.js" defer></script>
 </body>
 </html>
