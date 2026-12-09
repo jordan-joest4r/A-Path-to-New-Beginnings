@@ -1,4 +1,4 @@
-/* Keep the paper reveal centered on the envelope as it grows to the viewport. */
+/* Anchor the paper reveal at the envelope for opening and returning transitions. */
 .paper-reveal {
   top: var(--reveal-y, 50%);
   left: var(--reveal-x, 50%);
@@ -6,8 +6,42 @@
   height: var(--reveal-height, 1px);
   transform: translate(-50%, -50%) scale(1);
   transform-origin: center;
-  transition: transform 1.15s cubic-bezier(.2, .8, .2, 1), border-radius .8s ease, opacity .45s ease .18s;
+  transition: left 1.15s cubic-bezier(.2, .8, .2, 1),
+    top 1.15s cubic-bezier(.2, .8, .2, 1),
+    width 1.15s cubic-bezier(.2, .8, .2, 1),
+    height 1.15s cubic-bezier(.2, .8, .2, 1),
+    transform 1.15s cubic-bezier(.2, .8, .2, 1),
+    border-radius .8s ease, opacity .45s ease .18s;
 }
 
 .paper-reveal.is-growing { transform: translate(-50%, -50%) scale(1); }
 .paper-reveal.is-expanded { transform: translate(-50%, -50%) scale(var(--reveal-scale, 1)); }
+.paper-reveal.is-tucking { transform: translate(-50%, -50%) scale(1); }
+
+.return-button {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  left: max(22px, calc((100vw - 1060px) / 2));
+  padding: 10px 12px;
+  border: 1px solid rgba(112, 78, 51, .28);
+  border-radius: 999px;
+  color: #745543;
+  background: rgba(255, 249, 226, .42);
+  font-size: .73rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.return-button span { margin-right: 5px; }
+.return-button:hover { transform: translateX(-3px); background: rgba(255, 249, 226, .8); }
+.return-button:focus-visible { outline: 2px solid #8d5b50; outline-offset: 3px; }
+.return-button:disabled { cursor: wait; }
+
+@media (max-width: 640px) {
+  .return-button { top: 14px; left: 14px; padding: 8px 10px; font-size: .67rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-reveal { transition-duration: .01ms !important; }
+}

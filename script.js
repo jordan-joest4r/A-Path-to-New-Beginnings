@@ -3,6 +3,7 @@
   const letter = document.getElementById('letter-scene');
   const next = document.getElementById('next-scene');
   const openButton = document.getElementById('open-letter');
+  const returnButton = document.getElementById('return-home');
   const envelope = document.getElementById('envelope');
   const reveal = document.getElementById('paper-reveal');
   const continueButton = document.getElementById('continue-button');
@@ -11,6 +12,7 @@
   const notice = document.getElementById('audio-notice');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let opening = false;
+  let returning = false;
   let pulling = false;
   let audioStarted = false;
   let noticeTimer;
@@ -50,20 +52,27 @@
     }).catch(() => showNotice('Add your licensed Lovers Rock audio as “lovers-rock.mp3” in the repository root to hear it here.'));
   }
 
+  function setRevealTarget(rect) {
+    reveal.style.setProperty('--reveal-x', `${rect.left + rect.width / 2}px`);
+    reveal.style.setProperty('--reveal-y', `${rect.top + rect.height / 2}px`);
+    reveal.style.setProperty('--reveal-width', `${rect.width}px`);
+    reveal.style.setProperty('--reveal-height', `${rect.height}px`);
+  }
+
+  function clearReveal() {
+    reveal.classList.remove('is-growing', 'is-expanded', 'is-tucking');
+    reveal.style.cssText = '';
+  }
+
   function expandPaperFromEnvelope() {
     const rect = envelope.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
     const scaleX = (2 * Math.max(centerX, window.innerWidth - centerX)) / rect.width;
     const scaleY = (2 * Math.max(centerY, window.innerHeight - centerY)) / rect.height;
-    const scale = Math.max(scaleX, scaleY) * 1.04;
-
-    reveal.style.setProperty('--reveal-x', `${centerX}px`);
-    reveal.style.setProperty('--reveal-y', `${centerY}px`);
-    reveal.style.setProperty('--reveal-width', `${rect.width}px`);
-    reveal.style.setProperty('--reveal-height', `${rect.height}px`);
-    reveal.style.setProperty('--reveal-scale', String(scale));
-    reveal.classList.remove('is-fading', 'is-expanded', 'is-growing');
+    setRevealTarget(rect);
+    reveal.style.setProperty('--reveal-scale', String(Math.max(scaleX, scaleY) * 1.04));
+    reveal.classList.remove('is-fading', 'is-expanded', 'is-growing', 'is-tucking');
     reveal.getBoundingClientRect();
     reveal.classList.add('is-growing');
     reveal.getBoundingClientRect();
@@ -73,8 +82,8 @@
       setScene(letter, 'letter');
       reveal.classList.add('is-fading');
       window.setTimeout(() => {
-        reveal.classList.remove('is-growing', 'is-expanded', 'is-fading');
-        reveal.style.cssText = '';
+        clearReveal();
+        reveal.classList.remove('is-fading');
         opening = false;
         openButton.disabled = false;
       }, 500);
@@ -82,7 +91,7 @@
   }
 
   openButton.addEventListener('click', () => {
-    if (opening) return;
+    if (opening || returning) return;
     opening = true;
     openButton.disabled = true;
     startSongFromClick();
@@ -90,8 +99,42 @@
     window.setTimeout(expandPaperFromEnvelope, reduceMotion ? 0 : 430);
   });
 
+  function tuckLetterIntoEnvelope() {
+    if (returning || opening) return;
+    returning = true;
+    returnButton.disabled = true;
+    const rect = envelope.getBoundingClientRect();
+    const center = { left: `${window.innerWidth / 2}px`, top: `${window.innerHeight / 2}px` };
+
+    reveal.style.setProperty('--reveal-x', center.left);
+    reveal.style.setProperty('--reveal-y', center.top);
+    reveal.style.setProperty('--reveal-width', '100vw');
+    reveal.style.setProperty('--reveal-height', '100vh');
+    reveal.style.setProperty('--reveal-scale', '1');
+    reveal.classList.remove('is-fading', 'is-expanded', 'is-tucking', 'is-growing');
+    reveal.getBoundingClientRect();
+    reveal.classList.add('is-growing');
+    reveal.getBoundingClientRect();
+
+    // The full-screen parchment sits over the letter, then contracts to the envelope.
+    setScene(home, 'home');
+    home.classList.remove('is-opening');
+    requestAnimationFrame(() => {
+      setRevealTarget(rect);
+      reveal.classList.add('is-tucking');
+    });
+
+    window.setTimeout(() => {
+      clearReveal();
+      returnButton.disabled = false;
+      returning = false;
+    }, reduceMotion ? 30 : 1150);
+  }
+
+  returnButton.addEventListener('click', tuckLetterIntoEnvelope);
+
   function pullBookmark() {
-    if (pulling) return;
+    if (pulling || returning) return;
     pulling = true;
     continueButton.disabled = true;
     next.classList.add('is-under');
