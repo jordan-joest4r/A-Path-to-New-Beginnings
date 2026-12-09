@@ -3,87 +3,114 @@
   const letter = document.getElementById('letter-scene');
   const next = document.getElementById('next-scene');
   const openButton = document.getElementById('open-letter');
-  const backHome = document.getElementById('back-home');
+  const envelope = document.getElementById('envelope');
+  const reveal = document.getElementById('paper-reveal');
   const continueButton = document.getElementById('continue-button');
   const backLetter = document.getElementById('back-letter');
   const audio = document.getElementById('love-song');
   const notice = document.getElementById('audio-notice');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let opening = false;
+  let pulling = false;
   let audioStarted = false;
   let noticeTimer;
 
-  function showScene(scene, hash) {
+  function setScene(scene, hash, { push = true } = {}) {
     [home, letter, next].forEach((item) => {
       const active = item === scene;
       item.classList.toggle('is-current', active);
       item.setAttribute('aria-hidden', String(!active));
       item.inert = !active;
     });
-    if (hash) history.pushState({ scene: hash }, '', `#${hash}`);
+    next.classList.remove('is-under', 'is-revealing');
+    letter.classList.remove('is-pulling');
+    if (push && hash) history.pushState({ scene: hash }, '', `#${hash}`);
   }
 
   function showNotice(message) {
     notice.textContent = message;
     notice.classList.add('is-visible');
     clearTimeout(noticeTimer);
-    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 6500);
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 7000);
   }
 
   function startSongFromClick() {
     if (audioStarted) return;
     audio.volume = 0;
     const playback = audio.play();
-    if (!playback || typeof playback.then !== 'function') {
-      audioStarted = true;
-      return;
-    }
+    if (!playback || typeof playback.then !== 'function') { audioStarted = true; return; }
     playback.then(() => {
       audioStarted = true;
       let volume = 0;
       const fade = setInterval(() => {
-        volume = Math.min(1, volume + 0.04);
+        volume = Math.min(1, volume + 0.035);
         audio.volume = volume;
         if (volume >= 1) clearInterval(fade);
-      }, 120);
-    }).catch(() => {
-      showNotice('Add your licensed Lovers Rock audio as “lovers-rock.mp3” in the repository root to hear the song here.');
+      }, 140);
+    }).catch(() => showNotice('Add your licensed Lovers Rock audio as “lovers-rock.mp3” in the repository root to hear it here.'));
+  }
+
+  function expandPaperFromEnvelope() {
+    const rect = envelope.getBoundingClientRect();
+    reveal.style.left = `${rect.left}px`;
+    reveal.style.top = `${rect.top}px`;
+    reveal.style.width = `${rect.width}px`;
+    reveal.style.height = `${rect.height}px`;
+    reveal.style.borderRadius = '5px';
+    reveal.classList.remove('is-fading');
+    reveal.classList.add('is-growing');
+    reveal.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      reveal.style.left = '0px';
+      reveal.style.top = '0px';
+      reveal.style.width = '100vw';
+      reveal.style.height = '100vh';
     });
+    window.setTimeout(() => {
+      setScene(letter, 'letter');
+      reveal.classList.add('is-fading');
+      window.setTimeout(() => {
+        reveal.classList.remove('is-growing', 'is-fading');
+        reveal.style.cssText = '';
+        opening = false;
+        openButton.disabled = false;
+      }, 500);
+    }, reduceMotion ? 30 : 1050);
   }
 
   openButton.addEventListener('click', () => {
     if (opening) return;
     opening = true;
+    openButton.disabled = true;
     startSongFromClick();
     home.classList.add('is-opening');
-    openButton.disabled = true;
+    window.setTimeout(expandPaperFromEnvelope, reduceMotion ? 0 : 430);
+  });
+
+  function pullBookmark() {
+    if (pulling) return;
+    pulling = true;
+    continueButton.disabled = true;
+    next.classList.add('is-under');
+    letter.classList.add('is-pulling');
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-revealing')));
     window.setTimeout(() => {
-      showScene(letter, 'letter');
-      opening = false;
-      openButton.disabled = false;
-      home.classList.remove('is-opening');
-    }, 850);
-  });
+      setScene(next, 'next');
+      continueButton.disabled = false;
+      pulling = false;
+    }, reduceMotion ? 30 : 1180);
+  }
 
-  backHome.addEventListener('click', () => {
-    showScene(home, 'home');
-  });
-
-  continueButton.addEventListener('click', () => {
-    continueButton.classList.remove('is-pulled');
-    void continueButton.offsetWidth;
-    continueButton.classList.add('is-pulled');
-    window.setTimeout(() => showScene(next, 'next'), 430);
-  });
-
-  backLetter.addEventListener('click', () => showScene(letter, 'letter'));
+  continueButton.addEventListener('click', pullBookmark);
+  backLetter.addEventListener('click', () => setScene(letter, 'letter'));
 
   window.addEventListener('popstate', () => {
-    const route = window.location.hash;
-    if (route === '#letter') showScene(letter);
-    else if (route === '#next') showScene(next);
-    else showScene(home);
+    const hash = window.location.hash;
+    if (hash === '#letter') setScene(letter, null, { push: false });
+    else if (hash === '#next') setScene(next, null, { push: false });
+    else setScene(home, null, { push: false });
   });
 
-  if (window.location.hash === '#letter') showScene(letter);
-  if (window.location.hash === '#next') showScene(next);
+  if (window.location.hash === '#letter') setScene(letter, null, { push: false });
+  if (window.location.hash === '#next') setScene(next, null, { push: false });
 })();

@@ -22,7 +22,7 @@
           <span class="world-line">Person in the World</span>
         </h1>
         <button class="letter-link" id="open-letter" type="button" aria-label="Open your letter">
-          <span class="envelope" aria-hidden="true">
+          <span class="envelope" id="envelope" aria-hidden="true">
             <span class="envelope-back"></span>
             <span class="envelope-letter"></span>
             <span class="envelope-flap"></span>
@@ -35,11 +35,11 @@
       <p class="home-footer">A little path to a new beginning</p>
     </section>
 
+    <div class="paper-reveal" id="paper-reveal" aria-hidden="true"></div>
+
     <section class="letter-scene scene" id="letter-scene" aria-labelledby="letter-title" aria-hidden="true" inert>
       <div class="paper-grain" aria-hidden="true"></div>
-      <button class="back-link" id="back-home" type="button"><span aria-hidden="true">←</span> back to the beginning</button>
-      <article class="letter-card">
-        <div class="paper-edge" aria-hidden="true"></div>
+      <div class="letter-content">
         <p class="letter-eyebrow">A little something for you <span aria-hidden="true">♡</span></p>
         <h2 id="letter-title">To my favourite person,</h2>
         <div class="letter-copy">
@@ -47,11 +47,16 @@
           <p>There is so much more I want to say. I'll fill this letter with all the things I want you to know, one little piece at a time.</p>
         </div>
         <p class="signoff">With all my love, <span>♡</span></p>
-        <button class="ribbon-button" id="continue-button" type="button">
-          <span class="ribbon-knot" aria-hidden="true"></span>
-          <span class="ribbon-label">pull to continue</span>
-        </button>
-      </article>
+      </div>
+      <button class="bookmark" id="continue-button" type="button" aria-label="Pull the bookmark down to continue">
+        <svg class="bookmark-shape" viewBox="0 0 76 220" aria-hidden="true">
+          <defs><linearGradient id="ribbon-shine" x1="0" x2="1"><stop offset="0" stop-color="#873c4c"/><stop offset=".48" stop-color="#c6787c"/><stop offset="1" stop-color="#984a5a"/></linearGradient></defs>
+          <path class="bookmark-shadow" d="M14 0h48v183l-24-20-24 20z"/>
+          <path class="bookmark-ribbon" d="M10 0h56v185l-28-23-28 23z"/>
+          <path class="bookmark-highlight" d="M17 0h5v169l-5 4z"/>
+        </svg>
+        <span class="bookmark-label">pull to continue</span>
+      </button>
       <p class="letter-footer">A new beginning, one little note at a time</p>
     </section>
 
