@@ -1,47 +1,148 @@
-/* Letter readability: wider page and generous type/paragraph rhythm. */
+/* Keep the envelope reveal anchored to the clicked element. */
+.paper-reveal {
+  top: var(--reveal-y, 50%);
+  left: var(--reveal-x, 50%);
+  width: var(--reveal-width, 1px);
+  height: var(--reveal-height, 1px);
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  transition: left 1.15s cubic-bezier(.2, .8, .2, 1),
+    top 1.15s cubic-bezier(.2, .8, .2, 1),
+    width 1.15s cubic-bezier(.2, .8, .2, 1),
+    height 1.15s cubic-bezier(.2, .8, .2, 1),
+    transform 1.15s cubic-bezier(.2, .8, .2, 1),
+    border-radius .8s ease, opacity .45s ease .18s;
+}
+.paper-reveal.is-growing { transform: translate(-50%, -50%) scale(1); }
+.paper-reveal.is-expanded { transform: translate(-50%, -50%) scale(var(--reveal-scale, 1)); }
+.paper-reveal.is-tucking { transform: translate(-50%, -50%) scale(1); }
+
+/* Keep the familiar pill-shaped tuck-away button independent of letter typography. */
+.return-button {
+  position: absolute;
+  z-index: 4;
+  top: 24px;
+  left: max(22px, calc((100vw - 1060px) / 2));
+  padding: 10px 12px;
+  border: 1px solid rgba(112, 78, 51, .28);
+  border-radius: 999px;
+  color: #745543;
+  background: rgba(255, 249, 226, .72);
+  font-size: .73rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.return-button span { margin-right: 5px; }
+.return-button:hover { transform: translateX(-3px); background: rgba(255, 249, 226, .96); }
+.return-button:focus-visible { outline: 2px solid #8d5b50; outline-offset: 3px; }
+.return-button:disabled { cursor: wait; }
+
+/* Keep the long, wavy bookmark appearance separate from the letter panel. */
+.bookmark {
+  top: 0;
+  right: clamp(30px, 8vw, 130px);
+  width: 76px;
+  height: min(58vh, 400px);
+  min-height: 280px;
+  touch-action: none;
+  overflow: visible;
+}
+.bookmark-shape { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.bookmark-shadow { fill: #713343; transform: translate(4px, 4px); }
+.bookmark-ribbon { fill: url(#ribbon-shine); }
+.bookmark-highlight { fill: rgba(255, 235, 222, .2); }
+.bookmark-label {
+  position: relative;
+  z-index: 1;
+  margin-top: 34px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(64, 24, 34, .55);
+}
+.bookmark:hover,.bookmark:focus-visible { filter: drop-shadow(0 10px 12px rgba(75, 38, 35, .34)); }
+.bookmark:focus-visible { outline: 2px solid #8d3f50; outline-offset: 4px; }
+
+/* Letter typography is scoped to the letter only, so it cannot change the controls. */
 .letter-content {
   width: min(100%, 1120px);
   padding: clamp(34px, 5vh, 68px) clamp(38px, 6vw, 82px);
 }
-
 .letter-content h2 {
   max-width: 900px;
   margin-bottom: clamp(24px, 3.5vh, 38px);
   font-size: clamp(2.35rem, 4.5vw, 4rem);
   line-height: 1.16;
 }
-
 .letter-copy {
   max-width: 930px;
   font-size: clamp(1.08rem, 1.45vw, 1.25rem);
   line-height: 1.8;
   letter-spacing: .005em;
 }
-
-.letter-copy p {
-  margin: 0 0 clamp(18px, 2.4vh, 26px);
-}
-
+.letter-copy p { margin: 0 0 clamp(18px, 2.4vh, 26px); }
 .signoff {
   margin-top: clamp(24px, 3.5vh, 38px);
   line-height: 1.7;
 }
+.signature-name { display: inline-block; margin-top: 5px; font-size: 1.12em; }
+
+/* Drag the letter and reveal sheet together; short pulls spring back. */
+.letter-scene.is-dragging {
+  z-index: 3;
+  transition: none !important;
+  transform: translateY(var(--drag-distance, 0px));
+}
+.next-scene.is-under {
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(-100%);
+  transition: transform 1.35s cubic-bezier(.72, 0, .28, 1);
+}
+.next-scene.is-under.is-dragging {
+  transition: none !important;
+  transform: translateY(calc(-100% + var(--drag-distance, 0px)));
+}
+.letter-scene.is-springing {
+  transition: transform .58s cubic-bezier(.2, .75, .25, 1) !important;
+  transform: translateY(0);
+}
+.next-scene.is-under.is-springing {
+  transition: transform .58s cubic-bezier(.2, .75, .25, 1) !important;
+  transform: translateY(-100%);
+}
+.letter-scene.is-pulling {
+  z-index: 3;
+  transform: translateY(100%);
+  transition: transform 1.35s cubic-bezier(.72, 0, .28, 1) !important;
+}
+.next-scene.is-under.is-revealing { transform: translateY(0); }
+.next-scene.is-current { z-index: 3; }
 
 @media (max-width: 640px) {
-  .letter-content {
-    width: 100%;
-    padding: 42px 28px 36px;
-  }
+  .return-button { top: 14px; left: 14px; padding: 8px 10px; font-size: .67rem; }
+  .bookmark { right: 12px; width: 62px; height: min(52vh, 330px); min-height: 250px; }
+  .bookmark-label { margin-top: 30px; font-size: .54rem; }
+  .letter-content { width: 100%; padding: 42px 28px 36px; }
   .letter-content h2 {
     max-width: calc(100% - 34px);
     margin-bottom: 24px;
     font-size: clamp(2rem, 8vw, 2.8rem);
   }
-  .letter-copy {
-    max-width: none;
-    font-size: 1rem;
-    line-height: 1.72;
-  }
+  .letter-copy { max-width: none; font-size: 1rem; line-height: 1.72; }
   .letter-copy p { margin-bottom: 18px; }
   .signoff { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-reveal,
+  .letter-scene.is-pulling,
+  .letter-scene.is-springing,
+  .next-scene.is-under,
+  .next-scene.is-under.is-springing { transition-duration: .01ms !important; }
 }
