@@ -104,10 +104,8 @@
     returning = true;
     returnButton.disabled = true;
     const rect = envelope.getBoundingClientRect();
-    const center = { left: `${window.innerWidth / 2}px`, top: `${window.innerHeight / 2}px` };
-
-    reveal.style.setProperty('--reveal-x', center.left);
-    reveal.style.setProperty('--reveal-y', center.top);
+    reveal.style.setProperty('--reveal-x', `${window.innerWidth / 2}px`);
+    reveal.style.setProperty('--reveal-y', `${window.innerHeight / 2}px`);
     reveal.style.setProperty('--reveal-width', '100vw');
     reveal.style.setProperty('--reveal-height', '100vh');
     reveal.style.setProperty('--reveal-scale', '1');
@@ -115,14 +113,12 @@
     reveal.getBoundingClientRect();
     reveal.classList.add('is-growing');
     reveal.getBoundingClientRect();
-
     setScene(home, 'home');
     home.classList.remove('is-opening');
     requestAnimationFrame(() => {
       setRevealTarget(rect);
       reveal.classList.add('is-tucking');
     });
-
     window.setTimeout(() => {
       clearReveal();
       returnButton.disabled = false;
