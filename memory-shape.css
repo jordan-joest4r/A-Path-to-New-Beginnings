@@ -1,9 +1,8 @@
-/* Two consistent frame shapes: one for landscape, one for portrait memories. */
+/* Two consistent photo shapes; every description keeps the landscape-card size. */
 #next-scene .memory-timeline {
   --memory-landscape-width: clamp(300px, 31vw, 360px);
   --memory-landscape-height: 270px;
-  --memory-portrait-width: 240px;
-  --memory-portrait-height: 320px;
+  --memory-portrait-height: 270px;
   height: 720px;
   align-items: center;
 }
@@ -40,24 +39,28 @@
 #next-scene .memory-photo-number { display: none !important; }
 #next-scene .memory-story { overflow: auto; text-align: left; }
 
-/* Portrait photos and their descriptions share a portrait-shaped frame. */
-#next-scene .memory-stop.is-portrait {
-  flex-basis: var(--memory-portrait-width);
-  width: var(--memory-portrait-width);
-  grid-template-rows: var(--memory-portrait-height) 28px var(--memory-portrait-height);
-}
-#next-scene .memory-stop.is-portrait .memory-photo,
-#next-scene .memory-stop.is-portrait .memory-story {
-  width: var(--memory-portrait-width);
+/* Portrait photos use a shared 3:4 frame, centered in the landscape-width slot. */
+#next-scene .memory-stop.is-portrait .memory-photo {
+  width: auto;
   height: var(--memory-portrait-height);
+  aspect-ratio: 3 / 4;
+  justify-self: center;
+  align-self: center;
+}
+#next-scene .memory-stop.is-portrait .memory-photo img {
+  object-fit: contain;
+}
+/* Keep all descriptions the same landscape size, including under portrait photos. */
+#next-scene .memory-stop.is-portrait .memory-story {
+  width: var(--memory-landscape-width);
+  height: var(--memory-landscape-height);
 }
 
 @media (max-width: 640px) {
   #next-scene .memory-timeline {
     --memory-landscape-width: min(78vw, 320px);
     --memory-landscape-height: 240px;
-    --memory-portrait-width: min(62vw, 250px);
-    --memory-portrait-height: min(80vw, 322px);
+    --memory-portrait-height: 240px;
     height: calc(var(--memory-portrait-height) * 2 + 120px);
   }
   #next-scene .memory-stop {
