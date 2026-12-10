@@ -36,6 +36,11 @@
   object-position: center;
 }
 
+/* The first photo is framed to fill its slot as well. */
+#next-scene .memory-stop:first-child .memory-photo img {
+  object-fit: cover;
+}
+
 #next-scene .memory-photo-number { display: none !important; }
 #next-scene .memory-story { overflow: auto; text-align: left; }
 
