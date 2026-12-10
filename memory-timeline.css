@@ -1,0 +1,149 @@
+/* Third-page-only layout corrections for the cozy memory scrapbook. */
+#next-scene.next-scene {
+  display: grid;
+  place-items: center;
+  padding: clamp(64px, 8vh, 88px) 0 36px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#next-scene .memory-album {
+  width: 100%;
+  max-width: none;
+  margin: auto 0;
+  text-align: center;
+}
+
+#next-scene .memory-album > .eyebrow,
+#next-scene .memory-album > h2,
+#next-scene .memory-intro,
+#next-scene .next-back {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#next-scene .memory-timeline {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  height: 470px;
+  margin: 0 0 24px calc(50% - 50vw);
+  padding: 20px max(28px, calc((100vw - 1180px) / 2)) 28px;
+  gap: 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(28px, calc((100vw - 1180px) / 2));
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(224, 192, 144, .72) rgba(55, 38, 28, .3);
+}
+
+#next-scene .memory-timeline::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: auto;
+  height: 1px;
+  content: '';
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, rgba(212, 171, 116, .72) 4%, rgba(212, 171, 116, .72) 96%, transparent);
+}
+
+#next-scene .memory-stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 clamp(300px, 31vw, 360px);
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-content: stretch;
+  align-items: stretch;
+  gap: 0;
+  scroll-snap-align: center;
+}
+
+#next-scene .memory-stop::before {
+  position: relative;
+  z-index: 3;
+  top: auto;
+  left: auto;
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: center;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e3c28e;
+  border-radius: 50%;
+  background: #503a2a;
+  box-shadow: 0 0 0 5px rgba(227, 194, 142, .16);
+  content: '';
+  transform: none;
+}
+
+#next-scene .memory-stop::after { content: none; }
+#next-scene .memory-stop .memory-photo,
+#next-scene .memory-stop .memory-story {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 0;
+  grid-column: 1;
+  margin: 0;
+}
+
+#next-scene .memory-stop:nth-child(odd) .memory-photo { grid-row: 1; }
+#next-scene .memory-stop:nth-child(odd) .memory-story { grid-row: 3; }
+#next-scene .memory-stop:nth-child(even) .memory-story { grid-row: 1; }
+#next-scene .memory-stop:nth-child(even) .memory-photo { grid-row: 3; }
+
+#next-scene .memory-photo {
+  aspect-ratio: auto;
+  border-width: 7px;
+}
+
+#next-scene .memory-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(14px, 2vw, 24px);
+  text-align: left;
+}
+
+#next-scene .memory-story h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); }
+#next-scene .memory-story > p:last-child { font-size: .88rem; }
+
+#next-scene .memory-timeline::-webkit-scrollbar { height: 7px; }
+#next-scene .memory-timeline::-webkit-scrollbar-track { border-radius: 99px; background: rgba(55, 38, 28, .3); }
+#next-scene .memory-timeline::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(224, 192, 144, .72); }
+
+@media (max-width: 640px) {
+  #next-scene.next-scene { padding: 68px 0 28px; }
+  #next-scene .memory-album { width: 100%; }
+  #next-scene .memory-album > .memory-intro { width: min(90%, 520px); margin: 14px auto 20px; }
+  #next-scene .memory-timeline {
+    width: 100vw;
+    height: 420px;
+    margin: 0 0 20px calc(50% - 50vw);
+    padding: 16px 18px 22px;
+    gap: 16px;
+    scroll-padding-inline: 18px;
+  }
+  #next-scene .memory-stop {
+    flex-basis: min(78vw, 320px);
+    grid-template-rows: minmax(0, 1fr) 26px minmax(0, 1fr);
+  }
+  #next-scene .memory-stop .memory-photo { min-height: 0; }
+  #next-scene .memory-stop .memory-story { min-height: 0; padding: 14px; }
+  #next-scene .memory-stop .memory-story h3 { font-size: 1.2rem; }
+  #next-scene .memory-stop .memory-story > p:last-child { font-size: .82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #next-scene .memory-timeline { scroll-behavior: auto; }
+}

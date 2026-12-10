@@ -22,6 +22,12 @@
   let dragDistance = 0;
   let activePointerId = null;
 
+  // Load layout overrides that are scoped exclusively to the third page.
+  const memoryStyles = document.createElement('link');
+  memoryStyles.rel = 'stylesheet';
+  memoryStyles.href = 'memory-timeline.css';
+  document.head.append(memoryStyles);
+
   function setScene(scene, hash, { push = true } = {}) {
     [home, letter, next].forEach((item) => {
       const active = item === scene;
@@ -231,6 +237,9 @@
       ['A little adventure', 'Somewhere we went, something we tried, or a day that made us laugh.'],
       ['A moment that felt like us', 'A small, familiar moment that means more because we shared it.'],
       ['Growing closer', 'A memory that reminds us how far we have come together.'],
+      ['A favourite ordinary day', 'A simple day together that turned into a favourite memory.'],
+      ['A milestone to remember', 'One of the important steps we took together. Add the date and story later.'],
+      ['A laugh we still remember', 'A funny, joyful moment that still makes us smile.'],
       ['More memories ahead', 'The next pages are still waiting for us to fill them.']
     ];
     const timeline = document.createElement('ol');
