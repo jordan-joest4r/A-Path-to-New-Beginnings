@@ -9,10 +9,9 @@
   const addMemory = (number, heading, description) => {
     const item = document.createElement('li');
     item.className = 'memory-stop';
-
     const photo = document.createElement('div');
     photo.className = 'memory-photo';
-    photo.setAttribute('role', 'img');
+    photo.setAttribute('role', 'group');
     photo.setAttribute('aria-label', `Photo placeholder ${number}`);
     const photoNumber = document.createElement('span');
     photoNumber.className = 'memory-photo-number';
@@ -44,6 +43,19 @@
     ['11', 'One of our happiest days', 'A day full of warmth, laughter, and the kind of joy you want to keep.'],
     ['12', 'Here is to everything ahead', 'One more favourite memory, with plenty of blank pages still waiting.']
   ].forEach(([number, heading, description]) => addMemory(number, heading, description));
+
+  // Turn all twelve numbered placeholders into actual repository photo links.
+  timeline.querySelectorAll('.memory-photo').forEach((frame, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    frame.setAttribute('aria-label', `Memory photo ${number}`);
+    const image = document.createElement('img');
+    image.src = `memory-${number}.jpg`;
+    image.alt = `Relationship memory ${number}`;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('error', () => frame.classList.add('is-missing'), { once: true });
+    frame.prepend(image);
+  });
 
   const continuation = document.createElement('li');
   continuation.className = 'memory-continue-stop';

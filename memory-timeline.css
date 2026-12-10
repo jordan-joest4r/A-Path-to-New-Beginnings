@@ -107,6 +107,40 @@
 #next-scene .memory-timeline::-webkit-scrollbar-track { border-radius: 99px; background: rgba(55, 38, 28, .3); }
 #next-scene .memory-timeline::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(224, 192, 144, .72); }
 
+/* Display repository photos inside their matching numbered scrapbook frames. */
+#next-scene .memory-photo { isolation: isolate; }
+#next-scene .memory-photo img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#next-scene .memory-photo-number {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 244, 222, .5);
+  border-radius: 50%;
+  color: #fff3df;
+  background: rgba(48, 37, 29, .72);
+  font-size: 1rem;
+  text-shadow: 0 1px 5px #20160f;
+}
+#next-scene .memory-photo-label,
+#next-scene .memory-photo-hint { display: none; }
+#next-scene .memory-photo.is-missing img { display: none; }
+#next-scene .memory-photo.is-missing .memory-photo-label,
+#next-scene .memory-photo.is-missing .memory-photo-hint { display: block; position: relative; z-index: 1; }
+
 /* The onward button is the final horizontal stop, after photo 12. */
 #next-scene .memory-continue-stop {
   display: grid;
