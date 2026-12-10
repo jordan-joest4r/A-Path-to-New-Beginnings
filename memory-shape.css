@@ -1,0 +1,42 @@
+/* A shared, uncropped 4:3 shape for photo and description cards. */
+#next-scene .memory-timeline {
+  --memory-card-width: 360px;
+  --memory-card-height: 270px;
+}
+
+#next-scene .memory-stop {
+  flex-basis: var(--memory-card-width);
+  height: auto;
+  grid-template-rows: var(--memory-card-height) 28px var(--memory-card-height);
+}
+
+#next-scene .memory-stop .memory-photo,
+#next-scene .memory-stop .memory-story {
+  width: var(--memory-card-width);
+  height: var(--memory-card-height);
+  aspect-ratio: 4 / 3;
+  box-sizing: border-box;
+}
+
+#next-scene .memory-photo {
+  overflow: hidden;
+}
+
+#next-scene .memory-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+#next-scene .memory-story {
+  overflow: hidden;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  #next-scene .memory-timeline {
+    --memory-card-width: min(78vw, 320px);
+    --memory-card-height: 240px;
+  }
+}
