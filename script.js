@@ -22,7 +22,6 @@
   let dragDistance = 0;
   let activePointerId = null;
 
-  // Load layout overrides that are scoped exclusively to the third page.
   const memoryStyles = document.createElement('link');
   memoryStyles.rel = 'stylesheet';
   memoryStyles.href = 'memory-timeline.css';
@@ -90,7 +89,6 @@
     reveal.classList.add('is-growing');
     reveal.getBoundingClientRect();
     requestAnimationFrame(() => reveal.classList.add('is-expanded'));
-
     window.setTimeout(() => {
       setScene(letter, 'letter');
       reveal.classList.add('is-fading');
@@ -138,7 +136,6 @@
       returning = false;
     }, reduceMotion ? 30 : 1150);
   }
-
   returnButton.addEventListener('click', tuckLetterIntoEnvelope);
 
   function springBack() {
@@ -184,14 +181,12 @@
     letter.classList.add('is-dragging');
     next.classList.add('is-under', 'is-dragging');
   });
-
   continueButton.addEventListener('pointermove', (event) => {
     if (event.pointerId !== activePointerId) return;
     dragDistance = Math.max(0, event.clientY - dragStartY);
     letter.style.setProperty('--drag-distance', `${dragDistance}px`);
     next.style.setProperty('--drag-distance', `${dragDistance}px`);
   });
-
   function finishPointerPull(event) {
     if (event.pointerId !== activePointerId) return;
     activePointerId = null;
@@ -199,7 +194,6 @@
     if (dragDistance >= pullThreshold) completePull();
     else springBack();
   }
-
   continueButton.addEventListener('pointerup', finishPointerPull);
   continueButton.addEventListener('pointercancel', (event) => {
     if (event.pointerId !== activePointerId) return;
@@ -220,12 +214,10 @@
     if (!card || card.dataset.albumReady) return;
     card.dataset.albumReady = 'true';
     card.classList.add('memory-album');
-
     const eyebrow = card.querySelector('.eyebrow');
     const title = card.querySelector('#next-title');
     if (eyebrow) eyebrow.textContent = 'OUR STORY · THE LITTLE MOMENTS';
     if (title) title.textContent = 'A little album of us';
-
     const intro = document.createElement('p');
     intro.className = 'memory-intro';
     intro.textContent = 'A timeline of the moments, milestones, and ordinary days that became our favourite memories.';
@@ -245,12 +237,10 @@
     const timeline = document.createElement('ol');
     timeline.className = 'memory-timeline';
     timeline.setAttribute('aria-label', 'Relationship memory timeline');
-
     milestones.forEach(([heading, description], index) => {
       const number = String(index + 1).padStart(2, '0');
       const item = document.createElement('li');
       item.className = 'memory-stop';
-
       const photo = document.createElement('div');
       photo.className = 'memory-photo';
       photo.setAttribute('role', 'img');
@@ -265,7 +255,6 @@
       photoHint.className = 'memory-photo-hint';
       photoHint.textContent = 'your picture goes here';
       photo.append(photoNumber, photoLabel, photoHint);
-
       const story = document.createElement('div');
       story.className = 'memory-story';
       const step = document.createElement('p');
@@ -279,7 +268,6 @@
       item.append(photo, story);
       timeline.append(item);
     });
-
     const back = card.querySelector('#back-letter');
     if (back) card.insertBefore(timeline, back);
     else card.append(timeline);
@@ -287,14 +275,16 @@
 
   renderMemoryAlbum();
   backLetter.addEventListener('click', () => setScene(letter, 'letter'));
-
   window.addEventListener('popstate', () => {
     const hash = window.location.hash;
     if (hash === '#letter') setScene(letter, null, { push: false });
     else if (hash === '#next') setScene(next, null, { push: false });
     else setScene(home, null, { push: false });
   });
-
   if (window.location.hash === '#letter') setScene(letter, null, { push: false });
   if (window.location.hash === '#next') setScene(next, null, { push: false });
+
+  const memoryExtension = document.createElement('script');
+  memoryExtension.src = 'memory-page.js';
+  document.body.append(memoryExtension);
 })();
