@@ -6,6 +6,11 @@
   if (!next || !experience || !timeline || timeline.dataset.extended === 'true') return;
   timeline.dataset.extended = 'true';
 
+  const shapeStyles = document.createElement('link');
+  shapeStyles.rel = 'stylesheet';
+  shapeStyles.href = 'memory-shape.css';
+  document.head.append(shapeStyles);
+
   const addMemory = (number, heading, description) => {
     const item = document.createElement('li');
     item.className = 'memory-stop';
