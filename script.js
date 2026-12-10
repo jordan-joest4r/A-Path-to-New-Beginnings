@@ -135,22 +135,6 @@
 
   returnButton.addEventListener('click', tuckLetterIntoEnvelope);
 
-  function beginPull(pointerY) {
-    if (pulling || returning || opening || activePointerId !== null) return;
-    activePointerId = continueButton.hasPointerCapture?.(activePointerId) ? activePointerId : null;
-    dragStartY = pointerY;
-    dragDistance = 0;
-    letter.classList.add('is-dragging');
-    next.classList.add('is-under', 'is-dragging');
-  }
-
-  function updatePull(pointerY) {
-    if (activePointerId === null) return;
-    dragDistance = Math.max(0, pointerY - dragStartY);
-    letter.style.setProperty('--drag-distance', `${dragDistance}px`);
-    next.style.setProperty('--drag-distance', `${dragDistance}px`);
-  }
-
   function springBack() {
     letter.classList.remove('is-dragging');
     next.classList.remove('is-dragging');
@@ -221,11 +205,78 @@
     activePointerId = null;
     springBack();
   });
-  // Keep the control keyboard accessible without turning a short mouse click into a pull.
   continueButton.addEventListener('click', (event) => {
     if (event.detail === 0 && !pulling) completePull();
   });
 
+  function renderMemoryAlbum() {
+    const card = next.querySelector('.next-card');
+    if (!card || card.dataset.albumReady) return;
+    card.dataset.albumReady = 'true';
+    card.classList.add('memory-album');
+
+    const eyebrow = card.querySelector('.eyebrow');
+    const title = card.querySelector('#next-title');
+    if (eyebrow) eyebrow.textContent = 'OUR STORY · THE LITTLE MOMENTS';
+    if (title) title.textContent = 'A little album of us';
+
+    const intro = document.createElement('p');
+    intro.className = 'memory-intro';
+    intro.textContent = 'A timeline of the moments, milestones, and ordinary days that became our favourite memories.';
+    if (title) title.after(intro);
+
+    const milestones = [
+      ['The first hello', 'The beginning of our story. Add a date and a few words about how it felt.'],
+      ['A day worth keeping', 'One of those lovely days we still look back on. Add the details later.'],
+      ['A little adventure', 'Somewhere we went, something we tried, or a day that made us laugh.'],
+      ['A moment that felt like us', 'A small, familiar moment that means more because we shared it.'],
+      ['Growing closer', 'A memory that reminds us how far we have come together.'],
+      ['More memories ahead', 'The next pages are still waiting for us to fill them.']
+    ];
+    const timeline = document.createElement('ol');
+    timeline.className = 'memory-timeline';
+    timeline.setAttribute('aria-label', 'Relationship memory timeline');
+
+    milestones.forEach(([heading, description], index) => {
+      const number = String(index + 1).padStart(2, '0');
+      const item = document.createElement('li');
+      item.className = 'memory-stop';
+
+      const photo = document.createElement('div');
+      photo.className = 'memory-photo';
+      photo.setAttribute('role', 'img');
+      photo.setAttribute('aria-label', `Photo placeholder ${number}`);
+      const photoNumber = document.createElement('span');
+      photoNumber.className = 'memory-photo-number';
+      photoNumber.textContent = number;
+      const photoLabel = document.createElement('span');
+      photoLabel.className = 'memory-photo-label';
+      photoLabel.textContent = `PHOTO ${number}`;
+      const photoHint = document.createElement('span');
+      photoHint.className = 'memory-photo-hint';
+      photoHint.textContent = 'your picture goes here';
+      photo.append(photoNumber, photoLabel, photoHint);
+
+      const story = document.createElement('div');
+      story.className = 'memory-story';
+      const step = document.createElement('p');
+      step.className = 'memory-step';
+      step.textContent = `MOMENT ${number} · DATE TO ADD`;
+      const storyTitle = document.createElement('h3');
+      storyTitle.textContent = heading;
+      const storyText = document.createElement('p');
+      storyText.textContent = description;
+      story.append(step, storyTitle, storyText);
+      item.append(photo, story);
+      timeline.append(item);
+    });
+
+    const back = card.querySelector('#back-letter');
+    if (back) card.insertBefore(timeline, back);
+    else card.append(timeline);
+  }
+
+  renderMemoryAlbum();
   backLetter.addEventListener('click', () => setScene(letter, 'letter'));
 
   window.addEventListener('popstate', () => {
