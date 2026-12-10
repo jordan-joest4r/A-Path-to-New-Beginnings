@@ -2,11 +2,13 @@
 #next-scene .memory-timeline {
   --memory-card-width: 360px;
   --memory-card-height: 270px;
+  height: 620px;
+  align-items: center;
 }
 
 #next-scene .memory-stop {
   flex-basis: var(--memory-card-width);
-  height: auto;
+  height: 568px;
   grid-template-rows: var(--memory-card-height) 28px var(--memory-card-height);
 }
 
@@ -38,5 +40,10 @@
   #next-scene .memory-timeline {
     --memory-card-width: min(78vw, 320px);
     --memory-card-height: 240px;
+    height: 546px;
+  }
+
+  #next-scene .memory-stop {
+    height: 506px;
   }
 }
