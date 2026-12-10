@@ -49,17 +49,25 @@
     ['12', 'Here is to everything ahead', 'One more favourite memory, with plenty of blank pages still waiting.']
   ].forEach(([number, heading, description]) => addMemory(number, heading, description));
 
-  // Turn all twelve numbered placeholders into actual repository photo links.
+  // Load each numbered image and give its photo and story matching orientation classes.
   timeline.querySelectorAll('.memory-photo').forEach((frame, index) => {
     const number = String(index + 1).padStart(2, '0');
+    const item = frame.closest('.memory-stop');
     frame.setAttribute('aria-label', `Memory photo ${number}`);
     const image = document.createElement('img');
     image.src = `memory-${number}.jpg`;
     image.alt = `Relationship memory ${number}`;
-    image.loading = 'lazy';
+    image.loading = 'eager';
     image.decoding = 'async';
+    const applyOrientation = () => {
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      item.classList.toggle('is-portrait', image.naturalHeight > image.naturalWidth);
+      item.classList.toggle('is-landscape', image.naturalWidth >= image.naturalHeight);
+    };
+    image.addEventListener('load', applyOrientation);
     image.addEventListener('error', () => frame.classList.add('is-missing'), { once: true });
     frame.prepend(image);
+    if (image.complete) applyOrientation();
   });
 
   const continuation = document.createElement('li');

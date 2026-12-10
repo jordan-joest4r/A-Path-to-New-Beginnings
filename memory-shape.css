@@ -1,17 +1,17 @@
-/* Give portrait and landscape memories their own consistent, uncropped frames. */
+/* Two consistent frame shapes: one for landscape, one for portrait memories. */
 #next-scene .memory-timeline {
   --memory-landscape-width: clamp(300px, 31vw, 360px);
   --memory-landscape-height: 270px;
   --memory-portrait-width: 240px;
   --memory-portrait-height: 320px;
-  height: 700px;
+  height: 720px;
   align-items: center;
 }
 
 #next-scene .memory-stop {
   flex: 0 0 var(--memory-landscape-width);
   width: var(--memory-landscape-width);
-  height: 648px;
+  height: 668px;
   grid-template-rows: var(--memory-landscape-height) 28px var(--memory-landscape-height);
 }
 
@@ -40,7 +40,7 @@
 #next-scene .memory-photo-number { display: none !important; }
 #next-scene .memory-story { overflow: auto; text-align: left; }
 
-/* Switch each frame as soon as its loaded image reports portrait orientation. */
+/* Portrait photos and their descriptions share a portrait-shaped frame. */
 #next-scene .memory-stop.is-portrait {
   flex-basis: var(--memory-portrait-width);
   width: var(--memory-portrait-width);
@@ -58,7 +58,9 @@
     --memory-landscape-height: 240px;
     --memory-portrait-width: min(62vw, 250px);
     --memory-portrait-height: min(80vw, 322px);
-    height: calc(var(--memory-portrait-height) * 2 + 92px);
+    height: calc(var(--memory-portrait-height) * 2 + 120px);
   }
-  #next-scene .memory-stop { height: calc(var(--memory-portrait-height) * 2 + 52px); }
+  #next-scene .memory-stop {
+    height: calc(var(--memory-portrait-height) * 2 + 28px);
+  }
 }
