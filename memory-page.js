@@ -23,7 +23,7 @@
     story.className = 'memory-story';
     const step = document.createElement('p');
     step.className = 'memory-step';
-    step.textContent = `MOMENT ${number} · DATE TO ADD`;
+    step.textContent = 'DATE TO ADD';
     const title = document.createElement('h3');
     title.textContent = heading;
     const copy = document.createElement('p');

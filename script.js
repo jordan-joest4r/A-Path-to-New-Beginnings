@@ -249,7 +249,7 @@
       story.className = 'memory-story';
       const step = document.createElement('p');
       step.className = 'memory-step';
-      step.textContent = `MOMENT ${number} · ${date}`;
+      step.textContent = date;
       const storyTitle = document.createElement('h3');
       storyTitle.textContent = heading;
       const storyText = document.createElement('p');
