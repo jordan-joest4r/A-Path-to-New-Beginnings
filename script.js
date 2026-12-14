@@ -251,11 +251,11 @@
     wire.append(wirePath);
     garland.append(wire);
 
-    const bulbColors = ['#ff3158', '#22d879', '#3c8dff', '#ffd52e', '#c35cff', '#22d9e8', '#ff8b24'];
-    for (let index = bulbColors.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      [bulbColors[index], bulbColors[swapIndex]] = [bulbColors[swapIndex], bulbColors[index]];
-    }
+    const bulbColors = [
+      '#ffe4a8', '#f2c873', '#ffe8b5', '#d08068',
+      '#f4d18a', '#e9c16d', '#a0b38a', '#ffe6ad',
+      '#f4ca78', '#e6b968', '#ffe9bb', '#c87961'
+    ];
     const bulbCount = 23;
     for (let index = 0; index < bulbCount; index += 1) {
       const position = 0.025 + index * 0.95 / (bulbCount - 1);
