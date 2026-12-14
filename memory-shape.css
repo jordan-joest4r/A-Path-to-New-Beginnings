@@ -2,17 +2,17 @@
 #next-scene .memory-stop.is-landscape .memory-photo {
   width: 100%;
   max-width: 360px;
-  height: 100%;
-  max-height: 270px;
+  height: 238px;
+  max-height: 238px;
   aspect-ratio: 4 / 3;
   justify-self: center;
   align-self: center;
 }
 
 #next-scene .memory-stop.is-portrait .memory-photo {
-  width: min(78%, 210px);
-  height: 100%;
-  max-height: 270px;
+  width: 178px;
+  height: 238px;
+  max-height: 238px;
   aspect-ratio: 3 / 4;
   justify-self: center;
   align-self: center;
@@ -20,8 +20,8 @@
 
 #next-scene .memory-stop .memory-story {
   width: 100%;
-  height: 100%;
-  max-height: 270px;
+  height: 238px;
+  max-height: 238px;
   min-height: 0;
   box-sizing: border-box;
   align-self: center;
@@ -34,8 +34,17 @@
 }
 
 @media (max-width: 640px) {
+  #next-scene .memory-stop.is-landscape .memory-photo {
+    height: 182px;
+    max-height: 182px;
+  }
   #next-scene .memory-stop.is-portrait .memory-photo {
-    width: min(68%, 170px);
-    max-height: 240px;
+    width: 136px;
+    height: 182px;
+    max-height: 182px;
+  }
+  #next-scene .memory-stop .memory-story {
+    height: 182px;
+    max-height: 182px;
   }
 }

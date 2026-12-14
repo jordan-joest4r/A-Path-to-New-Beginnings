@@ -9,6 +9,56 @@
     linear-gradient(135deg, #30251d, #4a3528 48%, #38291f);
 }
 
+#next-scene::before {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  right: 18px;
+  left: 18px;
+  height: 34px;
+  content: '';
+  pointer-events: none;
+  border-top: 2px solid rgba(74, 47, 31, .92);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 4% 75%, #d95854 0 3px, transparent 4px),
+    radial-gradient(circle at 11% 62%, #e8bd66 0 3px, transparent 4px),
+    radial-gradient(circle at 19% 49%, #86a96d 0 3px, transparent 4px),
+    radial-gradient(circle at 28% 43%, #d95854 0 3px, transparent 4px),
+    radial-gradient(circle at 37% 40%, #e8bd66 0 3px, transparent 4px),
+    radial-gradient(circle at 47% 38%, #86a96d 0 3px, transparent 4px),
+    radial-gradient(circle at 57% 40%, #d95854 0 3px, transparent 4px),
+    radial-gradient(circle at 67% 43%, #e8bd66 0 3px, transparent 4px),
+    radial-gradient(circle at 77% 49%, #86a96d 0 3px, transparent 4px),
+    radial-gradient(circle at 87% 62%, #d95854 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 75%, #e8bd66 0 3px, transparent 4px);
+  filter: drop-shadow(0 0 5px rgba(255, 213, 111, .42));
+}
+
+#next-scene::after {
+  position: absolute;
+  z-index: 6;
+  top: 42px;
+  right: 0;
+  left: 0;
+  height: 12px;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 7.5% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
+    radial-gradient(circle at 16% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px),
+    radial-gradient(circle at 24.5% 50%, #df6964 0 5px, #943e3f 6px 7px, transparent 8px),
+    radial-gradient(circle at 33% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
+    radial-gradient(circle at 41.5% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px),
+    radial-gradient(circle at 50% 50%, #df6964 0 5px, #943e3f 6px 7px, transparent 8px),
+    radial-gradient(circle at 58.5% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
+    radial-gradient(circle at 67% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px),
+    radial-gradient(circle at 75.5% 50%, #df6964 0 5px, #943e3f 6px 7px, transparent 8px),
+    radial-gradient(circle at 84% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
+    radial-gradient(circle at 92.5% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px);
+  filter: drop-shadow(0 0 7px rgba(255, 220, 135, .58));
+}
+
 #next-scene .memory-album {
   width: 100%;
   max-width: none;
@@ -26,7 +76,8 @@
 #next-scene .memory-intro {
   max-width: 620px;
   margin: 10px auto 14px;
-  color: rgba(244, 234, 216, .72);
+  color: rgba(255, 248, 235, .9);
+  font-weight: 500;
   line-height: 1.6;
 }
 
@@ -34,7 +85,7 @@
   position: relative;
   display: flex;
   width: 100vw;
-  height: clamp(430px, 54vh, 500px);
+  height: clamp(470px, 58vh, 560px);
   margin: 0 0 12px;
   padding: 18px 28px 24px;
   gap: clamp(18px, 2.2vw, 34px);
@@ -72,7 +123,7 @@
   flex: 0 0 clamp(300px, 30vw, 360px);
   width: clamp(300px, 30vw, 360px);
   height: 100%;
-  grid-template-rows: minmax(0, 1fr) 30px minmax(0, 1fr);
+  grid-template-rows: 238px 30px 238px;
   align-items: stretch;
   gap: 0;
   scroll-snap-align: center;
@@ -150,7 +201,7 @@
 
 #next-scene .memory-story h3 {
   margin: 4px 0 7px;
-  color: #5b4436;
+  color: #3f2d22;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.05rem, 1.7vw, 1.45rem);
   line-height: 1.12;
@@ -158,13 +209,16 @@
 
 #next-scene .memory-story > p:last-child {
   margin: 0;
+  color: #503b2d;
+  font-weight: 500;
   font-size: clamp(.78rem, 1.1vw, .88rem);
   line-height: 1.45;
 }
 
 #next-scene .memory-step {
   margin: 0;
-  color: #97744f;
+  color: #7b5538;
+  font-weight: 700;
   font-size: .58rem;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -268,7 +322,7 @@
     margin: 10px auto 12px;
   }
   #next-scene .memory-timeline {
-    height: 410px;
+    height: 430px;
     margin: 0 0 12px;
     padding: 14px 18px 20px;
     gap: 18px;
@@ -277,6 +331,7 @@
   #next-scene .memory-stop {
     flex-basis: min(78vw, 320px);
     width: min(78vw, 320px);
+    grid-template-rows: 182px 26px 182px;
   }
   #next-scene .memory-story { padding: 14px; }
   #next-scene .memory-story h3 { font-size: 1.2rem; }
