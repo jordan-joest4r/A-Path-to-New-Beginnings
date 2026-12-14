@@ -237,29 +237,25 @@
     garland.setAttribute('aria-hidden', 'true');
     const wire = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     wire.classList.add('garland-wire');
-    wire.setAttribute('viewBox', '0 0 1000 100');
+    wire.setAttribute('viewBox', '0 0 1000 60');
     wire.setAttribute('preserveAspectRatio', 'none');
     const wirePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     const wirePoints = Array.from({ length: 101 }, (_, index) => {
       const x = index * 10;
-      const y = 40 + 42 * Math.sin((2 * Math.PI * x) / 500);
+      const y = 25 + 10 * Math.sin((2 * Math.PI * x) / 500);
       return `${index ? 'L' : 'M'}${x} ${y.toFixed(2)}`;
     });
     wirePath.setAttribute('d', wirePoints.join(' '));
     wire.append(wirePath);
     garland.append(wire);
 
-    const bulbColors = [
-      '#f5cc72', '#d97565', '#8ebc83', '#93b9c9',
-      '#d7a4c8', '#e7a65d', '#a8c9a0', '#e8d9b8',
-      '#d889a1', '#a6b8eb', '#d4a961', '#7aa88e'
-    ];
-    const strandCount = 20;
+    const bulbColors = ['#ffe6a4', '#f4c96e', '#d28a65', '#80966a', '#b6c8cf'];
+    const strandCount = 15;
     for (let index = 0; index < strandCount; index += 1) {
       const position = index / (strandCount - 1);
       const x = position * 1000;
-      const wireY = 40 + 42 * Math.sin((2 * Math.PI * x) / 500);
-      const drop = 55 + Math.random() * 85;
+      const wireY = 25 + 10 * Math.sin((2 * Math.PI * x) / 500);
+      const drop = 40 + Math.random() * 48;
       const strand = document.createElement('div');
       strand.className = 'christmas-strand';
       strand.style.left = `${position * 100}%`;
@@ -268,28 +264,33 @@
 
       const strandWire = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       strandWire.classList.add('christmas-strand-wire');
-      strandWire.setAttribute('viewBox', '0 0 34 100');
+      strandWire.setAttribute('viewBox', '0 0 24 100');
       strandWire.setAttribute('preserveAspectRatio', 'none');
       const strandPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      const bendOne = 17 + (Math.random() - 0.5) * 18;
-      const bendTwo = 17 + (Math.random() - 0.5) * 18;
-      strandPath.setAttribute('d', `M17 0 C${bendOne.toFixed(1)} 32 ${bendTwo.toFixed(1)} 68 17 100`);
+      const bendOne = 12 + (Math.random() - 0.5) * 8;
+      const bendTwo = 12 + (Math.random() - 0.5) * 8;
+      strandPath.setAttribute('d', `M12 0 C${bendOne.toFixed(1)} 32 ${bendTwo.toFixed(1)} 68 12 100`);
       strandWire.append(strandPath);
       strand.append(strandWire);
 
-      const bulbsPerStrand = 3 + Math.floor(Math.random() * 3);
+      const bulbsPerStrand = 3 + Math.floor(Math.random() * 2);
       for (let bulbIndex = 0; bulbIndex < bulbsPerStrand; bulbIndex += 1) {
         const bulb = document.createElement('i');
         const bulbY = ((bulbIndex + 1) / (bulbsPerStrand + 1)) * drop;
         const side = bulbIndex % 2 === 0 ? -1 : 1;
+        const colorRoll = Math.random();
+        const colorIndex = colorRoll < 0.54 ? 0
+          : colorRoll < 0.76 ? 1
+            : colorRoll < 0.86 ? 2
+              : colorRoll < 0.96 ? 3 : 4;
         bulb.className = 'christmas-bulb';
         bulb.style.setProperty('--bulb-y', `${bulbY}px`);
-        bulb.style.setProperty('--bulb-side', `${side * (6 + Math.random() * 4)}px`);
-        bulb.style.setProperty('--bulb-width', `${6 + Math.random() * 4}px`);
-        bulb.style.setProperty('--bulb-height', `${9 + Math.random() * 7}px`);
-        bulb.style.setProperty('--bulb-color', bulbColors[Math.floor(Math.random() * bulbColors.length)]);
-        bulb.style.setProperty('--fade-duration', `${3.2 + Math.random() * 4.8}s`);
-        bulb.style.setProperty('--fade-delay', `${-Math.random() * 8}s`);
+        bulb.style.setProperty('--bulb-side', `${side * (4 + Math.random() * 3)}px`);
+        bulb.style.setProperty('--bulb-width', `${5 + Math.random() * 2}px`);
+        bulb.style.setProperty('--bulb-height', `${8 + Math.random() * 3}px`);
+        bulb.style.setProperty('--bulb-color', bulbColors[colorIndex]);
+        bulb.style.setProperty('--fade-duration', `${5 + Math.random() * 4}s`);
+        bulb.style.setProperty('--fade-delay', `${-Math.random() * 9}s`);
         strand.append(bulb);
       }
       garland.append(strand);
