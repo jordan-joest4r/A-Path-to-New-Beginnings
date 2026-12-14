@@ -5,13 +5,24 @@
   overflow-x: hidden;
   overflow-y: auto;
   background:
-    linear-gradient(90deg, rgba(20, 13, 8, .34) 0 1px, transparent 1px 54px),
+    linear-gradient(90deg, rgba(8, 5, 3, .46) 0 1px, transparent 1px 54px),
     repeating-linear-gradient(90deg,
-      rgba(255, 238, 205, .018) 0 1px,
+      rgba(255, 238, 205, .012) 0 1px,
       transparent 1px 5px,
-      rgba(20, 13, 8, .12) 5px 7px,
+      rgba(8, 5, 3, .18) 5px 7px,
       transparent 7px 54px),
-    linear-gradient(135deg, #24170f, #3b281d 48%, #21150f);
+    linear-gradient(135deg, #170d08, #291a11 48%, #160b07);
+}
+
+#next-scene::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(245, 187, 94, .13), transparent 29%),
+    radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(7, 4, 3, .34) 100%);
 }
 
 #next-scene .christmas-garland {
@@ -52,9 +63,10 @@
   background:
     linear-gradient(135deg, rgba(255, 255, 255, .48), transparent 42%),
     var(--bulb-color);
-  box-shadow: 0 0 4px var(--bulb-color), 0 0 9px color-mix(in srgb, var(--bulb-color) 45%, transparent);
+  box-shadow: 0 0 4px var(--bulb-color), 0 0 10px var(--bulb-color);
   animation: christmas-fade var(--fade-duration) ease-in-out var(--fade-delay) infinite;
   transform: translate(-50%, -50%);
+  z-index: 1;
 }
 
 #next-scene .christmas-bulb::before {
@@ -67,6 +79,19 @@
   content: '';
   background: #373027;
   transform: translateX(-50%);
+}
+
+#next-scene .christmas-bulb::after {
+  position: absolute;
+  z-index: -1;
+  inset: -18px;
+  border-radius: 50%;
+  content: '';
+  background: radial-gradient(circle, var(--bulb-color) 0, transparent 72%);
+  filter: blur(9px);
+  opacity: .16;
+  mix-blend-mode: screen;
+  animation: christmas-ambient var(--fade-duration) ease-in-out var(--fade-delay) infinite;
 }
 
 #next-scene .memory-snow {
@@ -381,8 +406,21 @@
 }
 
 @keyframes christmas-fade {
-  0%, 100% { opacity: .48; filter: brightness(.82); }
-  50% { opacity: 1; filter: brightness(1.08); }
+  0%, 100% {
+    opacity: .55;
+    filter: brightness(.78);
+    box-shadow: 0 0 3px var(--bulb-color), 0 0 7px var(--bulb-color);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.35);
+    box-shadow: 0 0 8px var(--bulb-color), 0 0 20px var(--bulb-color), 0 0 34px var(--bulb-color);
+  }
+}
+
+@keyframes christmas-ambient {
+  0%, 100% { opacity: .08; transform: scale(.7); }
+  50% { opacity: .38; transform: scale(1.35); }
 }
 
 @keyframes memory-snowfall {
