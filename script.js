@@ -251,24 +251,23 @@
     wire.append(wirePath);
     garland.append(wire);
 
-    const bulbColors = ['#ffe6a4', '#f4c96e', '#d28a65', '#80966a', '#b6c8cf'];
+    const bulbColors = ['#ff3158', '#22d879', '#3c8dff', '#ffd52e', '#c35cff', '#22d9e8', '#ff8b24'];
+    for (let index = bulbColors.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [bulbColors[index], bulbColors[swapIndex]] = [bulbColors[swapIndex], bulbColors[index]];
+    }
     const bulbCount = 23;
     for (let index = 0; index < bulbCount; index += 1) {
       const position = 0.025 + index * 0.95 / (bulbCount - 1);
       const x = position * 1000;
       const wireY = 16 + 24 * (1 - Math.cos((2 * Math.PI * x) / 333.333)) / 2;
-      const colorRoll = Math.random();
-      const colorIndex = colorRoll < 0.54 ? 0
-        : colorRoll < 0.76 ? 1
-          : colorRoll < 0.86 ? 2
-            : colorRoll < 0.96 ? 3 : 4;
       const bulb = document.createElement('i');
       bulb.className = 'christmas-bulb';
       bulb.style.setProperty('--bulb-x', `${position * 100}%`);
       bulb.style.setProperty('--bulb-y', `${wireY + 5}px`);
       bulb.style.setProperty('--bulb-width', `${6 + Math.random() * 2}px`);
       bulb.style.setProperty('--bulb-height', `${9 + Math.random() * 3}px`);
-      bulb.style.setProperty('--bulb-color', bulbColors[colorIndex]);
+      bulb.style.setProperty('--bulb-color', bulbColors[index % bulbColors.length]);
       bulb.style.setProperty('--fade-duration', `${5 + Math.random() * 4}s`);
       bulb.style.setProperty('--fade-delay', `${-Math.random() * 9}s`);
       garland.append(bulb);
