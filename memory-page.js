@@ -18,16 +18,6 @@
     photo.className = 'memory-photo';
     photo.setAttribute('role', 'group');
     photo.setAttribute('aria-label', `Photo placeholder ${number}`);
-    const photoNumber = document.createElement('span');
-    photoNumber.className = 'memory-photo-number';
-    photoNumber.textContent = number;
-    const photoLabel = document.createElement('span');
-    photoLabel.className = 'memory-photo-label';
-    photoLabel.textContent = `PHOTO ${number}`;
-    const photoHint = document.createElement('span');
-    photoHint.className = 'memory-photo-hint';
-    photoHint.textContent = `memory-${number}.jpg`;
-    photo.append(photoNumber, photoLabel, photoHint);
 
     const story = document.createElement('div');
     story.className = 'memory-story';
