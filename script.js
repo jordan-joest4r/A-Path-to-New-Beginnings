@@ -224,20 +224,20 @@
     if (title) title.after(intro);
 
     const milestones = [
-      ['The first hello', 'The beginning of our story. Add a date and a few words about how it felt.'],
-      ['A day worth keeping', 'One of those lovely days we still look back on. Add the details later.'],
-      ['A little adventure', 'Somewhere we went, something we tried, or a day that made us laugh.'],
-      ['A moment that felt like us', 'A small, familiar moment that means more because we shared it.'],
-      ['Growing closer', 'A memory that reminds us how far we have come together.'],
-      ['A favourite ordinary day', 'A simple day together that turned into a favourite memory.'],
-      ['A milestone to remember', 'One of the important steps we took together. Add the date and story later.'],
-      ['A laugh we still remember', 'A funny, joyful moment that still makes us smile.'],
-      ['More memories ahead', 'The next pages are still waiting for us to fill them.']
+      ['The first hello', '3rd Feb 2025', 'Literally the "first" time i met you and it felt like ive known you forever. I definitely felt comfortable right away and i dont ever want to lose that connection.'],
+      ['A day worth keeping', 'DATE TO ADD', 'One of those lovely days we still look back on. Add the details later.'],
+      ['A little adventure', 'DATE TO ADD', 'Somewhere we went, something we tried, or a day that made us laugh.'],
+      ['A moment that felt like us', 'DATE TO ADD', 'A small, familiar moment that means more because we shared it.'],
+      ['Growing closer', 'DATE TO ADD', 'A memory that reminds us how far we have come together.'],
+      ['A favourite ordinary day', 'DATE TO ADD', 'A simple day together that turned into a favourite memory.'],
+      ['A milestone to remember', 'DATE TO ADD', 'One of the important steps we took together. Add the date and story later.'],
+      ['A laugh we still remember', 'DATE TO ADD', 'A funny, joyful moment that still makes us smile.'],
+      ['More memories ahead', 'DATE TO ADD', 'The next pages are still waiting for us to fill them.']
     ];
     const timeline = document.createElement('ol');
     timeline.className = 'memory-timeline';
     timeline.setAttribute('aria-label', 'Relationship memory timeline');
-    milestones.forEach(([heading, description], index) => {
+    milestones.forEach(([heading, date, description], index) => {
       const number = String(index + 1).padStart(2, '0');
       const item = document.createElement('li');
       item.className = 'memory-stop';
@@ -249,7 +249,7 @@
       story.className = 'memory-story';
       const step = document.createElement('p');
       step.className = 'memory-step';
-      step.textContent = `MOMENT ${number} · DATE TO ADD`;
+      step.textContent = `MOMENT ${number} · ${date}`;
       const storyTitle = document.createElement('h3');
       storyTitle.textContent = heading;
       const storyText = document.createElement('p');
