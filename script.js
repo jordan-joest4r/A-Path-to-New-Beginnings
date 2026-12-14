@@ -214,6 +214,39 @@
     if (!card || card.dataset.albumReady) return;
     card.dataset.albumReady = 'true';
     card.classList.add('memory-album');
+
+    const snow = document.createElement('div');
+    snow.className = 'memory-snow';
+    snow.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 30; index += 1) {
+      const flake = document.createElement('i');
+      flake.className = 'memory-snowflake';
+      flake.style.left = `${(index * 37) % 100}%`;
+      flake.style.setProperty('--snow-size', `${2 + (index % 4)}px`);
+      flake.style.setProperty('--snow-opacity', `${0.16 + (index % 5) * 0.06}`);
+      flake.style.setProperty('--snow-blur', index % 7 === 0 ? '1px' : '0');
+      flake.style.setProperty('--snow-duration', `${10 + (index % 8) * 1.4}s`);
+      flake.style.setProperty('--snow-delay', `${-(index * 1.7) % 14}s`);
+      flake.style.setProperty('--snow-drift', `${-38 + (index * 23) % 76}px`);
+      snow.append(flake);
+    }
+    next.append(snow);
+
+    const garland = document.createElement('div');
+    garland.className = 'christmas-garland';
+    garland.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 28; index += 1) {
+      const bulb = document.createElement('i');
+      bulb.className = 'christmas-bulb';
+      bulb.style.left = `${2 + index * 3.5}%`;
+      bulb.style.top = `${8 + Math.sin(index * 0.72) * 10}px`;
+      bulb.style.height = `${10 + (index % 4) * 4}px`;
+      bulb.style.setProperty('--flicker-speed', `${1.8 + (index % 6) * 0.37}s`);
+      bulb.style.setProperty('--flicker-delay', `${-(index * 0.29) % 3}s`);
+      garland.append(bulb);
+    }
+    next.append(garland);
+
     const eyebrow = card.querySelector('.eyebrow');
     const title = card.querySelector('#next-title');
     if (eyebrow) eyebrow.textContent = 'OUR STORY · THE LITTLE MOMENTS';

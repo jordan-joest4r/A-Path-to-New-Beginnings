@@ -4,7 +4,7 @@
   max-width: 360px;
   height: 238px;
   max-height: 238px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   justify-self: center;
   align-self: center;
 }
@@ -29,7 +29,7 @@
 }
 
 #next-scene .memory-photo img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
