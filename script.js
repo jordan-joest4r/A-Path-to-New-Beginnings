@@ -218,16 +218,18 @@
     const snow = document.createElement('div');
     snow.className = 'memory-snow';
     snow.setAttribute('aria-hidden', 'true');
-    for (let index = 0; index < 30; index += 1) {
+    const snowflakeCount = 72;
+    for (let index = 0; index < snowflakeCount; index += 1) {
       const flake = document.createElement('i');
+      const duration = 9 + Math.random() * 7;
       flake.className = 'memory-snowflake';
-      flake.style.left = `${(index * 37) % 100}%`;
+      flake.style.left = `${Math.random() * 100}%`;
       flake.style.setProperty('--snow-size', `${2 + (index % 4)}px`);
-      flake.style.setProperty('--snow-opacity', `${0.16 + (index % 5) * 0.06}`);
+      flake.style.setProperty('--snow-opacity', `${0.2 + Math.random() * 0.32}`);
       flake.style.setProperty('--snow-blur', index % 7 === 0 ? '1px' : '0');
-      flake.style.setProperty('--snow-duration', `${10 + (index % 8) * 1.4}s`);
-      flake.style.setProperty('--snow-delay', `${-(index * 1.7) % 14}s`);
-      flake.style.setProperty('--snow-drift', `${-38 + (index * 23) % 76}px`);
+      flake.style.setProperty('--snow-duration', `${duration}s`);
+      flake.style.setProperty('--snow-delay', `${-Math.random() * duration}s`);
+      flake.style.setProperty('--snow-drift', `${-48 + Math.random() * 96}px`);
       snow.append(flake);
     }
     next.append(snow);

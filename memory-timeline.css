@@ -428,8 +428,16 @@
 }
 
 @keyframes memory-snowfall {
-  0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
-  100% { transform: translate3d(var(--snow-drift), 110vh, 0) rotate(240deg); }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  8% { opacity: var(--snow-opacity); }
+  92% { opacity: var(--snow-opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--snow-drift), 108vh, 0) rotate(240deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
