@@ -1,9 +1,9 @@
 /* Third-page-only horizontal memory scrapbook timeline. */
 #next-scene.next-scene {
-  display: grid;
-  place-items: center;
-  padding: clamp(48px, 7vh, 72px) 0 28px;
-  overflow: hidden;
+  display: block;
+  padding: 185px 0 48px;
+  overflow-x: hidden;
+  overflow-y: auto;
   background:
     linear-gradient(90deg, rgba(20, 13, 8, .34) 0 1px, transparent 1px 54px),
     repeating-linear-gradient(90deg,
@@ -14,51 +14,56 @@
     linear-gradient(135deg, #24170f, #3b281d 48%, #21150f);
 }
 
-#next-scene::before,
-#next-scene::after {
-  display: none;
-}
-
 #next-scene .christmas-garland {
   position: absolute;
   z-index: 8;
-  top: 26px;
+  top: 0;
   right: 0;
   left: 0;
-  height: 70px;
+  height: 180px;
   pointer-events: none;
-  border-top: 2px solid rgba(91, 66, 43, .95);
-  border-radius: 0 0 50% 50%;
-  transform: translateY(-20px);
+  overflow: hidden;
 }
 
-#next-scene .christmas-garland::before {
+#next-scene .garland-wire {
   position: absolute;
-  top: 0;
-  right: 2%;
-  left: 2%;
-  height: 1px;
-  content: '';
-  background: rgba(213, 181, 126, .58);
-  box-shadow: 0 1px 8px rgba(255, 220, 150, .24);
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100px;
+  overflow: visible;
+}
+
+#next-scene .garland-wire path {
+  fill: none;
+  stroke: #120d0a;
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8));
 }
 
 #next-scene .christmas-bulb {
-  --bulb-color: #e55c54;
   position: absolute;
-  top: 0;
-  width: 8px;
-  height: 12px;
-  border: 1px solid rgba(255, 238, 190, .38);
+  top: var(--bulb-top);
+  width: var(--bulb-width);
+  height: var(--bulb-height);
+  border: 1px solid rgba(255, 250, 225, .62);
   border-radius: 50% 50% 45% 45%;
   background: var(--bulb-color);
-  box-shadow: 0 0 7px var(--bulb-color), 0 0 14px color-mix(in srgb, var(--bulb-color) 65%, transparent);
-  animation: christmas-flicker var(--flicker-speed) ease-in-out var(--flicker-delay) infinite alternate;
+  box-shadow: 0 0 7px var(--bulb-color), 0 0 17px var(--bulb-color);
+  animation: christmas-flicker var(--flicker-speed) steps(1, end) var(--flicker-delay) infinite;
 }
 
-#next-scene .christmas-bulb:nth-child(3n) { --bulb-color: #75a66d; }
-#next-scene .christmas-bulb:nth-child(3n + 1) { --bulb-color: #edc96d; }
-#next-scene .christmas-bulb:nth-child(5n) { --bulb-color: #df6964; }
+#next-scene .christmas-bulb::before {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  width: 1px;
+  height: var(--bulb-drop);
+  content: '';
+  background: rgba(18, 13, 10, .96);
+  box-shadow: 1px 0 1px rgba(233, 201, 140, .3);
+  transform: translateX(-50%);
+}
 
 #next-scene .memory-snow {
   position: absolute;
@@ -79,59 +84,10 @@
   animation: memory-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
 }
 
-#next-scene::before {
-  position: absolute;
-  z-index: 5;
-  top: 20px;
-  right: 18px;
-  left: 18px;
-  height: 34px;
-  content: '';
-  pointer-events: none;
-  border-top: 2px solid rgba(74, 47, 31, .92);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 4% 75%, #d95854 0 3px, transparent 4px),
-    radial-gradient(circle at 11% 62%, #e8bd66 0 3px, transparent 4px),
-    radial-gradient(circle at 19% 49%, #86a96d 0 3px, transparent 4px),
-    radial-gradient(circle at 28% 43%, #d95854 0 3px, transparent 4px),
-    radial-gradient(circle at 37% 40%, #e8bd66 0 3px, transparent 4px),
-    radial-gradient(circle at 47% 38%, #86a96d 0 3px, transparent 4px),
-    radial-gradient(circle at 57% 40%, #d95854 0 3px, transparent 4px),
-    radial-gradient(circle at 67% 43%, #e8bd66 0 3px, transparent 4px),
-    radial-gradient(circle at 77% 49%, #86a96d 0 3px, transparent 4px),
-    radial-gradient(circle at 87% 62%, #d95854 0 3px, transparent 4px),
-    radial-gradient(circle at 96% 75%, #e8bd66 0 3px, transparent 4px);
-  filter: drop-shadow(0 0 5px rgba(255, 213, 111, .42));
-}
-
-#next-scene::after {
-  position: absolute;
-  z-index: 6;
-  top: 42px;
-  right: 0;
-  left: 0;
-  height: 12px;
-  content: '';
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 7.5% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
-    radial-gradient(circle at 16% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px),
-    radial-gradient(circle at 24.5% 50%, #df6964 0 5px, #943e3f 6px 7px, transparent 8px),
-    radial-gradient(circle at 33% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
-    radial-gradient(circle at 41.5% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px),
-    radial-gradient(circle at 50% 50%, #df6964 0 5px, #943e3f 6px 7px, transparent 8px),
-    radial-gradient(circle at 58.5% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
-    radial-gradient(circle at 67% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px),
-    radial-gradient(circle at 75.5% 50%, #df6964 0 5px, #943e3f 6px 7px, transparent 8px),
-    radial-gradient(circle at 84% 50%, #f3cf74 0 5px, #a95a43 6px 7px, transparent 8px),
-    radial-gradient(circle at 92.5% 50%, #86a96d 0 5px, #557246 6px 7px, transparent 8px);
-  filter: drop-shadow(0 0 7px rgba(255, 220, 135, .58));
-}
-
 #next-scene .memory-album {
   width: 100%;
   max-width: none;
+  margin: 0 auto;
   text-align: center;
 }
 
@@ -155,9 +111,9 @@
   position: relative;
   display: flex;
   width: 100vw;
-  height: clamp(470px, 58vh, 560px);
+  height: 560px;
   margin: 0 0 12px;
-  padding: 18px 28px 24px;
+  padding: 26px 28px;
   gap: clamp(18px, 2.2vw, 34px);
   align-items: stretch;
   overflow-x: auto;
@@ -173,7 +129,7 @@
 #next-scene .memory-timeline::before {
   position: absolute;
   z-index: 0;
-  top: 271px;
+  top: 50%;
   right: 0;
   left: 0;
   height: 2px;
@@ -192,8 +148,8 @@
   display: grid;
   flex: 0 0 clamp(300px, 30vw, 360px);
   width: clamp(300px, 30vw, 360px);
-  height: 100%;
-  grid-template-rows: 238px 30px 238px;
+  height: 508px;
+  grid-template-rows: 238px 32px 238px;
   align-items: stretch;
   gap: 0;
   scroll-snap-align: center;
@@ -386,7 +342,7 @@
 }
 
 @media (max-width: 640px) {
-  #next-scene.next-scene { padding: 54px 0 18px; }
+  #next-scene.next-scene { padding: 185px 0 28px; }
   #next-scene .memory-album > .memory-intro {
     width: min(90%, 520px);
     margin: 10px auto 12px;
@@ -394,14 +350,14 @@
   #next-scene .memory-timeline {
     height: 430px;
     margin: 0 0 12px;
-    padding: 14px 18px 20px;
+    padding: 20px 18px;
     gap: 18px;
     scroll-padding-inline: 18px;
   }
-  #next-scene .memory-timeline::before { top: 209px; }
   #next-scene .memory-stop {
     flex-basis: min(78vw, 320px);
     width: min(78vw, 320px);
+    height: 390px;
     grid-template-rows: 182px 26px 182px;
   }
   #next-scene .memory-story { padding: 14px; }
@@ -413,10 +369,9 @@
 }
 
 @keyframes christmas-flicker {
-  0%, 18% { opacity: .28; filter: brightness(.55); }
-  24%, 58% { opacity: 1; filter: brightness(1.12); }
-  62%, 76% { opacity: .42; filter: brightness(.68); }
-  82%, 100% { opacity: 1; filter: brightness(1.35); }
+  0%, 100% { opacity: .35; filter: brightness(.68); }
+  36%, 70% { opacity: 1; filter: brightness(1.3); }
+  42%, 76% { opacity: .42; filter: brightness(.72); }
 }
 
 @keyframes memory-snowfall {

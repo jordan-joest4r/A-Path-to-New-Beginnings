@@ -235,14 +235,35 @@
     const garland = document.createElement('div');
     garland.className = 'christmas-garland';
     garland.setAttribute('aria-hidden', 'true');
-    for (let index = 0; index < 28; index += 1) {
+    const wire = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    wire.classList.add('garland-wire');
+    wire.setAttribute('viewBox', '0 0 1000 100');
+    wire.setAttribute('preserveAspectRatio', 'none');
+    const wirePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    wirePath.setAttribute('d', 'M0 40 C62 96 188 96 250 40 S438 -16 500 40 S688 96 750 40 S938 -16 1000 40');
+    wire.append(wirePath);
+    garland.append(wire);
+
+    const bulbColors = [
+      '#f5cc72', '#d97565', '#8ebc83', '#93b9c9',
+      '#d7a4c8', '#e7a65d', '#a8c9a0', '#e8d9b8'
+    ];
+    const bulbCount = 52;
+    for (let index = 0; index < bulbCount; index += 1) {
+      const position = index / (bulbCount - 1);
+      const x = position * 1000;
+      const wireY = 40 + 42 * Math.sin((2 * Math.PI * x) / 500);
+      const drop = 14 + Math.random() * 62;
       const bulb = document.createElement('i');
       bulb.className = 'christmas-bulb';
-      bulb.style.left = `${2 + index * 3.5}%`;
-      bulb.style.top = `${8 + Math.sin(index * 0.72) * 10}px`;
-      bulb.style.height = `${10 + (index % 4) * 4}px`;
-      bulb.style.setProperty('--flicker-speed', `${1.8 + (index % 6) * 0.37}s`);
-      bulb.style.setProperty('--flicker-delay', `${-(index * 0.29) % 3}s`);
+      bulb.style.left = `${position * 100}%`;
+      bulb.style.setProperty('--bulb-top', `${Math.max(3, wireY + drop)}px`);
+      bulb.style.setProperty('--bulb-drop', `${drop}px`);
+      bulb.style.setProperty('--bulb-width', `${6 + Math.random() * 4}px`);
+      bulb.style.setProperty('--bulb-height', `${10 + Math.random() * 8}px`);
+      bulb.style.setProperty('--bulb-color', bulbColors[Math.floor(Math.random() * bulbColors.length)]);
+      bulb.style.setProperty('--flicker-speed', `${1 + Math.random() * 3.5}s`);
+      bulb.style.setProperty('--flicker-delay', `${-Math.random() * 5}s`);
       garland.append(bulb);
     }
     next.append(garland);
