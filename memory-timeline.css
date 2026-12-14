@@ -63,7 +63,7 @@
   background:
     linear-gradient(135deg, rgba(255, 255, 255, .24), transparent 42%),
     var(--bulb-color);
-  box-shadow: 0 0 4px var(--bulb-color), 0 0 10px var(--bulb-color);
+  box-shadow: 0 0 5px var(--bulb-color), 0 0 14px var(--bulb-color);
   animation: christmas-fade var(--fade-duration) ease-in-out var(--fade-delay) infinite;
   transform: translate(-50%, -50%);
   z-index: 1;
@@ -89,7 +89,7 @@
   content: '';
   background: radial-gradient(circle, var(--bulb-color) 0, transparent 72%);
   filter: blur(7px);
-  opacity: .12;
+  opacity: .18;
   mix-blend-mode: screen;
   animation: christmas-ambient var(--fade-duration) ease-in-out var(--fade-delay) infinite;
 }
@@ -413,18 +413,18 @@
   0%, 100% {
     opacity: .55;
     filter: brightness(.78);
-    box-shadow: 0 0 3px var(--bulb-color), 0 0 8px var(--bulb-color);
+    box-shadow: 0 0 4px var(--bulb-color), 0 0 11px var(--bulb-color);
   }
   50% {
     opacity: 1;
     filter: brightness(1.35);
-    box-shadow: 0 0 7px var(--bulb-color), 0 0 17px var(--bulb-color), 0 0 27px var(--bulb-color);
+    box-shadow: 0 0 9px var(--bulb-color), 0 0 21px var(--bulb-color), 0 0 34px var(--bulb-color);
   }
 }
 
 @keyframes christmas-ambient {
   0%, 100% { opacity: .08; transform: scale(.7); }
-  50% { opacity: .24; transform: scale(1.2); }
+  50% { opacity: .32; transform: scale(1.28); }
 }
 
 @keyframes memory-snowfall {

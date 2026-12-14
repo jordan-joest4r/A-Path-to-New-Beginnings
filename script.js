@@ -252,9 +252,8 @@
     garland.append(wire);
 
     const bulbColors = [
-      '#ffe4a8', '#f2c873', '#ffe8b5', '#d08068',
-      '#f4d18a', '#e9c16d', '#a0b38a', '#ffe6ad',
-      '#f4ca78', '#e6b968', '#ffe9bb', '#c87961'
+      '#ffd166', '#e76568', '#8dbc83', '#f3c66e',
+      '#73b8c5', '#e98c70', '#9eb787'
     ];
     const bulbCount = 23;
     for (let index = 0; index < bulbCount; index += 1) {
