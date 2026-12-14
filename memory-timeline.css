@@ -1,7 +1,7 @@
 /* Third-page-only horizontal memory scrapbook timeline. */
 #next-scene.next-scene {
   display: block;
-  padding: 160px 0 48px;
+  padding: 115px 0 48px;
   overflow-x: hidden;
   overflow-y: auto;
   background:
@@ -20,7 +20,7 @@
   top: 0;
   right: 0;
   left: 0;
-  height: 150px;
+  height: 90px;
   pointer-events: none;
   overflow: hidden;
 }
@@ -29,22 +29,22 @@
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: 60px;
+  height: 58px;
   overflow: visible;
 }
 
 #next-scene .garland-wire path {
   fill: none;
-  stroke: #191510;
-  stroke-width: 3px;
+  stroke: #3b3023;
+  stroke-width: 3.2px;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .85));
 }
 
 #next-scene .christmas-bulb {
   position: absolute;
   top: var(--bulb-y);
-  left: calc(50% + var(--bulb-side));
+  left: var(--bulb-x);
   width: var(--bulb-width);
   height: var(--bulb-height);
   border: 1px solid rgba(255, 247, 225, .52);
@@ -67,28 +67,6 @@
   content: '';
   background: #373027;
   transform: translateX(-50%);
-}
-
-#next-scene .christmas-strand {
-  position: absolute;
-  width: 24px;
-  pointer-events: none;
-}
-
-#next-scene .christmas-strand-wire {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-#next-scene .christmas-strand-wire path {
-  fill: none;
-  stroke: #211b14;
-  stroke-width: 1.2px;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, .5));
 }
 
 #next-scene .memory-snow {
@@ -376,7 +354,7 @@
 }
 
 @media (max-width: 640px) {
-  #next-scene.next-scene { padding: 160px 0 28px; }
+  #next-scene.next-scene { padding: 115px 0 28px; }
   #next-scene .memory-album > .memory-intro {
     width: min(90%, 520px);
     margin: 10px auto 12px;
