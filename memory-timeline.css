@@ -229,10 +229,12 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 7px solid #d8c29a;
+  border: 7px solid #2a1b12;
   border-radius: 5px;
-  background: rgba(55, 38, 28, .68);
-  box-shadow: 0 12px 28px rgba(21, 14, 9, .32);
+  background: #1d130d;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, .48),
+    inset 0 0 0 1px rgba(187, 143, 88, .22);
 }
 
 #next-scene .memory-photo img {
@@ -244,7 +246,7 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  background: rgba(55, 38, 28, .68);
+  background: #1d130d;
 }
 
 #next-scene .memory-story {
@@ -254,17 +256,19 @@
   justify-content: center;
   overflow: hidden;
   padding: clamp(12px, 1.8vw, 20px);
-  border: 1px solid rgba(222, 193, 148, .26);
+  border: 1px solid #4d3827;
   border-radius: 5px;
-  background: rgba(236, 218, 183, .94);
-  color: #4f4033;
-  box-shadow: 0 10px 24px rgba(21, 14, 9, .22);
+  background: linear-gradient(145deg, #302116, #21150f 72%);
+  color: #f0e2ca;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, .45),
+    inset 0 1px rgba(208, 170, 111, .08);
   text-align: left;
 }
 
 #next-scene .memory-story h3 {
   margin: 4px 0 7px;
-  color: #3f2d22;
+  color: #f2dfbd;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.05rem, 1.7vw, 1.45rem);
   line-height: 1.12;
@@ -272,7 +276,7 @@
 
 #next-scene .memory-story > p:last-child {
   margin: 0;
-  color: #503b2d;
+  color: #f0e5d3;
   font-weight: 500;
   font-size: clamp(.78rem, 1.1vw, .88rem);
   line-height: 1.45;
@@ -280,7 +284,7 @@
 
 #next-scene .memory-step {
   margin: 0;
-  color: #7b5538;
+  color: #c9a774;
   font-weight: 700;
   font-size: .58rem;
   letter-spacing: .16em;
