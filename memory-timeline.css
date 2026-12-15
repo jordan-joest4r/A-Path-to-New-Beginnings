@@ -388,24 +388,19 @@
 }
 
 #next-scene.is-drive-out {
-  z-index: 3;
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 0 0);
-}
-
-#memory-next-scene.is-drive-in {
-  z-index: 2;
+  z-index: 4;
   visibility: visible;
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-#memory-next-scene.is-drive-in.is-drive-arriving {
+#memory-next-scene.is-drive-in {
+  z-index: 3;
+  visibility: visible;
   opacity: 1;
-  transform: none;
+  transition: none;
+  transform: translateX(100%);
 }
 
 .memory-drive-overlay {

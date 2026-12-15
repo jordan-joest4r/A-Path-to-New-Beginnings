@@ -141,45 +141,48 @@
 
     const targetX = Math.max(startX + 1, Math.min(
       window.innerWidth - carWidth - 24,
-      window.innerWidth * .82 - carWidth / 2
+      window.innerWidth * .76 - carWidth / 2
     ));
     const travelX = targetX - startX;
+    const width = window.innerWidth;
     const bounce = Math.min(48, window.innerHeight * .07);
     const driveAnimation = car.animate([
       { transform: 'translate(0, 0) scale(.5)', offset: 0 },
-      { transform: `translate(${travelX * .08}px, 0) scale(1)`, offset: .08 },
-      { transform: `translate(${travelX * .24}px, ${-bounce}px) rotate(-4deg)`, offset: .24 },
-      { transform: `translate(${travelX * .4}px, ${bounce}px) rotate(4deg)`, offset: .4 },
-      { transform: `translate(${travelX * .56}px, ${-bounce}px) rotate(-4deg)`, offset: .56 },
-      { transform: `translate(${travelX * .72}px, ${bounce}px) rotate(4deg)`, offset: .72 },
-      { transform: `translate(${travelX * .88}px, ${-bounce}px) rotate(-4deg)`, offset: .88 },
-      { transform: `translate(${travelX}px, 0) scale(.9)`, offset: 1 }
+      { transform: `translate(${travelX * .4}px, ${-bounce}px) rotate(-4deg)`, offset: .2 },
+      { transform: `translate(${travelX}px, 0) scale(1)`, offset: .3 },
+      { transform: `translate(${width * .58 - startX}px, ${bounce}px) rotate(4deg)`, offset: .55 },
+      { transform: `translate(${width * .35 - startX}px, ${-bounce}px) rotate(-4deg)`, offset: .8 },
+      { transform: `translate(${width * .18 - startX}px, 0) scale(.9)`, offset: 1 }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
 
-    next.style.transition = 'none';
-    next.style.clipPath = `inset(0 0 0 ${Math.min(window.innerWidth, startX + carWidth * .72)}px)`;
     next.classList.add('is-drive-out');
     fourth.classList.add('is-drive-in');
-    requestAnimationFrame(() => requestAnimationFrame(() => fourth.classList.add('is-drive-arriving')));
-    const revealBehindCar = () => {
-      const progress = Math.min(1, Number(driveAnimation.currentTime || 0) / 3000);
-      const revealEdge = Math.min(window.innerWidth, startX + travelX * progress + carWidth * .72);
-      next.style.clipPath = `inset(0 0 0 ${revealEdge}px)`;
-      if (progress < 1) requestAnimationFrame(revealBehindCar);
-    };
-    requestAnimationFrame(revealBehindCar);
-    await driveAnimation.finished;
+    const firstPageAnimation = next.animate([
+      { transform: 'translateX(0)', offset: 0 },
+      { transform: 'translateX(0)', offset: .2 },
+      { transform: `translateX(${-width * .25}px)`, offset: .3 },
+      { transform: `translateX(${-width * .5}px)`, offset: .55 },
+      { transform: `translateX(${-width * .75}px)`, offset: .8 },
+      { transform: `translateX(${-width}px)`, offset: 1 }
+    ], { duration: 3000, easing: 'linear', fill: 'forwards' });
+    const nextPageAnimation = fourth.animate([
+      { transform: `translateX(${width}px)`, offset: 0 },
+      { transform: `translateX(${width}px)`, offset: .2 },
+      { transform: `translateX(${width * .75}px)`, offset: .3 },
+      { transform: `translateX(${width * .5}px)`, offset: .55 },
+      { transform: `translateX(${width * .25}px)`, offset: .8 },
+      { transform: 'translateX(0)', offset: 1 }
+    ], { duration: 3000, easing: 'linear', fill: 'forwards' });
 
-    next.style.transition = 'clip-path 350ms ease-out';
-    next.style.clipPath = 'inset(0 0 0 100%)';
-    await wait(350);
+    await Promise.all([driveAnimation.finished, firstPageAnimation.finished, nextPageAnimation.finished]);
+
     setMemoryScene(fourth, 'memories-next');
     await wait(450);
 
     next.classList.remove('is-drive-out');
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
-    next.style.removeProperty('clip-path');
-    next.style.removeProperty('transition');
+    firstPageAnimation.cancel();
+    nextPageAnimation.cancel();
     car.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
     await wait(300);
     overlay.remove();
