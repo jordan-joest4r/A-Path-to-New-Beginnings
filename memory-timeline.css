@@ -178,6 +178,7 @@
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(224, 192, 144, .72) rgba(55, 38, 28, .3);
+  padding-right: clamp(260px, 70vw, 850px);
 }
 
 #next-scene .memory-stop {
@@ -333,7 +334,7 @@
   flex: 0 0 clamp(250px, 28vw, 330px);
   min-height: 100%;
   place-items: center;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
 }
 
 #next-scene .memory-continue-button,
@@ -390,7 +391,7 @@
   z-index: 4;
   visibility: visible;
   opacity: 1;
-  transform: translateY(-100%);
+  transform: translateX(-100%);
   transition: transform .85s cubic-bezier(.68, 0, .24, 1);
 }
 
@@ -398,12 +399,12 @@
   z-index: 3;
   visibility: visible;
   opacity: 1;
-  transform: translateY(100%);
+  transform: translateX(100%);
   transition: none;
 }
 
 #memory-next-scene.is-drive-in.is-drive-arriving {
-  transform: translateY(0);
+  transform: translateX(0);
   transition: transform .85s cubic-bezier(.68, 0, .24, 1);
 }
 
@@ -475,6 +476,7 @@
     padding: 20px 18px;
     gap: 18px;
     scroll-padding-inline: 18px;
+    padding-right: clamp(260px, 70vw, 850px);
   }
   #next-scene .memory-stop {
     flex-basis: min(78vw, 320px);

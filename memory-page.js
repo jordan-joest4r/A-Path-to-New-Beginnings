@@ -139,10 +139,8 @@
     overlay.append(car);
     document.body.append(overlay);
 
-    const direction = startX + carWidth / 2 < window.innerWidth / 2 ? 1 : -1;
-    const travelX = direction > 0
-      ? window.innerWidth + carWidth - startX
-      : -carWidth - startX;
+    const direction = 1;
+    const travelX = window.innerWidth + carWidth - startX;
     const bounce = Math.min(48, window.innerHeight * .07);
     const driveAnimation = car.animate([
       { transform: `translate(0, 0) scale(.5) scaleX(${direction})`, offset: 0 },
