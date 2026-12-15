@@ -12,6 +12,8 @@
       rgba(8, 5, 3, .18) 5px 7px,
       transparent 7px 54px),
     linear-gradient(135deg, #170d08, #291a11 48%, #160b07);
+  background-size: 200vw 100%;
+  background-position: 0 0;
 }
 
 #next-scene::before {
@@ -23,9 +25,12 @@
   background:
     radial-gradient(ellipse at 50% 0, rgba(245, 187, 94, .13), transparent 29%),
     radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(7, 4, 3, .34) 100%);
+  background-size: 200vw 100%;
+  background-position: 0 0;
 }
 
-#next-scene .christmas-garland {
+#next-scene .christmas-garland,
+#memory-next-scene .christmas-garland {
   position: absolute;
   z-index: 8;
   top: 0;
@@ -36,7 +41,8 @@
   overflow: hidden;
 }
 
-#next-scene .garland-wire {
+#next-scene .garland-wire,
+#memory-next-scene .garland-wire {
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
@@ -44,7 +50,8 @@
   overflow: visible;
 }
 
-#next-scene .garland-wire path {
+#next-scene .garland-wire path,
+#memory-next-scene .garland-wire path {
   fill: none;
   stroke: #3b3023;
   stroke-width: 3.2px;
@@ -52,7 +59,8 @@
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .85));
 }
 
-#next-scene .christmas-bulb {
+#next-scene .christmas-bulb,
+#memory-next-scene .christmas-bulb {
   position: absolute;
   top: var(--bulb-y);
   left: var(--bulb-x);
@@ -69,7 +77,8 @@
   z-index: 1;
 }
 
-#next-scene .christmas-bulb::before {
+#next-scene .christmas-bulb::before,
+#memory-next-scene .christmas-bulb::before {
   position: absolute;
   top: -3px;
   left: 50%;
@@ -81,7 +90,8 @@
   transform: translateX(-50%);
 }
 
-#next-scene .christmas-bulb::after {
+#next-scene .christmas-bulb::after,
+#memory-next-scene .christmas-bulb::after {
   position: absolute;
   z-index: -1;
   inset: -18px;
@@ -94,7 +104,8 @@
   animation: christmas-ambient var(--fade-duration) ease-in-out var(--fade-delay) infinite;
 }
 
-#next-scene .memory-snow {
+#next-scene .memory-snow,
+#memory-next-scene .memory-snow {
   position: absolute;
   z-index: 7;
   inset: 0;
@@ -102,7 +113,8 @@
   pointer-events: none;
 }
 
-#next-scene .memory-snowflake {
+#next-scene .memory-snowflake,
+#memory-next-scene .memory-snowflake {
   position: absolute;
   top: -12px;
   width: var(--snow-size);
@@ -381,10 +393,29 @@
   color: #f4ead8;
   text-align: center;
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(196, 146, 88, .22), transparent 40%),
-    radial-gradient(ellipse at 90% 100%, rgba(32, 24, 18, .4), transparent 48%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 74px),
-    linear-gradient(135deg, #30251d, #4a3528 46%, #38291f);
+    linear-gradient(90deg, rgba(8, 5, 3, .46) 0 1px, transparent 1px 54px),
+    repeating-linear-gradient(90deg,
+      rgba(255, 238, 205, .012) 0 1px,
+      transparent 1px 5px,
+      rgba(8, 5, 3, .18) 5px 7px,
+      transparent 7px 54px),
+    linear-gradient(135deg, #170d08, #291a11 48%, #160b07);
+  background-size: 200vw 100%;
+  background-position: -100vw 0;
+  isolation: isolate;
+}
+
+#memory-next-scene::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(245, 187, 94, .13), transparent 29%),
+    radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(7, 4, 3, .34) 100%);
+  background-size: 200vw 100%;
+  background-position: -100vw 0;
 }
 
 #next-scene.is-drive-out {
@@ -521,6 +552,8 @@
 @media (prefers-reduced-motion: reduce) {
   #next-scene .memory-timeline { scroll-behavior: auto; }
   #next-scene .christmas-bulb,
-  #next-scene .memory-snowflake { animation: none; }
+  #next-scene .memory-snowflake,
+  #memory-next-scene .christmas-bulb,
+  #memory-next-scene .memory-snowflake { animation: none; }
   .memory-drive-car.is-driving .car-wheel { animation: none; }
 }

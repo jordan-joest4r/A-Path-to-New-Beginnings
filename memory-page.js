@@ -84,6 +84,36 @@
       <p>Every memory brought us here. There are still so many little moments, adventures, and happy days ahead for us to make together.</p>
       <button class="memory-return-button" type="button">← Back to our memories</button>
     </div>`;
+
+  const continuedSnow = next.querySelector('.memory-snow')?.cloneNode(true);
+  if (continuedSnow) {
+    continuedSnow.querySelectorAll('.memory-snowflake').forEach((flake) => {
+      const duration = Number.parseFloat(flake.style.getPropertyValue('--snow-duration'));
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.setProperty('--snow-delay', `${-Math.random() * duration}s`);
+      flake.style.setProperty('--snow-drift', `${-48 + Math.random() * 96}px`);
+    });
+    fourth.append(continuedSnow);
+  }
+
+  const continuedGarland = next.querySelector('.christmas-garland')?.cloneNode(true);
+  if (continuedGarland) {
+    const bulbs = [...continuedGarland.querySelectorAll('.christmas-bulb')];
+    const spacing = .95 / (bulbs.length - 1);
+    const colors = ['#ffd166', '#e76568', '#8dbc83', '#f3c66e', '#73b8c5', '#e98c70', '#9eb787'];
+    bulbs.forEach((bulb, index) => {
+      const position = .025 + (index + bulbs.length) * spacing - 1;
+      const x = position * 1000;
+      const wireY = 16 + 24 * (1 - Math.cos((2 * Math.PI * x) / 333.333)) / 2;
+      const delay = Number.parseFloat(bulb.style.getPropertyValue('--fade-delay'));
+      bulb.style.setProperty('--bulb-x', `${position * 100}%`);
+      bulb.style.setProperty('--bulb-y', `${wireY + 5}px`);
+      bulb.style.setProperty('--bulb-color', colors[(index + bulbs.length) % colors.length]);
+      bulb.style.setProperty('--fade-delay', `${delay - index * .13}s`);
+    });
+    fourth.append(continuedGarland);
+  }
+
   experience.append(fourth);
 
   const setMemoryScene = (scene, hash, push = true) => {
