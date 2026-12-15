@@ -283,15 +283,18 @@
     if (title) title.after(intro);
 
     const milestones = [
-      ['The first hello', '3rd Feb 2025', 'Literally the "first" time i met you and it felt like ive known you forever. I definitely felt comfortable right away and i dont ever want to lose that connection.'],
-      ['A day worth keeping', 'DATE TO ADD', 'One of those lovely days we still look back on. Add the details later.'],
-      ['A little adventure', 'DATE TO ADD', 'Somewhere we went, something we tried, or a day that made us laugh.'],
-      ['A moment that felt like us', 'DATE TO ADD', 'A small, familiar moment that means more because we shared it.'],
-      ['Growing closer', 'DATE TO ADD', 'A memory that reminds us how far we have come together.'],
-      ['A favourite ordinary day', 'DATE TO ADD', 'A simple day together that turned into a favourite memory.'],
-      ['A milestone to remember', 'DATE TO ADD', 'One of the important steps we took together. Add the date and story later.'],
-      ['A laugh we still remember', 'DATE TO ADD', 'A funny, joyful moment that still makes us smile.'],
-      ['More memories ahead', 'DATE TO ADD', 'The next pages are still waiting for us to fill them.']
+      ['The first hello', '3rd Feb 2025', 'Literally the first time I met you, and it felt like I had known you forever. I felt comfortable with you right away, and I never want to lose that connection.'],
+      ['My Valentine', '14th Feb 2025', 'The thought of buying flowers and carrying them around in public was so daunting, but I did it for my Valentine! Hopefully, I will do it for many years to come.'],
+      ['A perfect fit', '15th Feb 2025', 'Lovely hands you have there, Chingaling. You melted into mine like the perfect fit.'],
+      ['Aura loss!!', '19th Jul 2025', 'Look at those bruised knees, LOL. It was too funny when I caught it on camera. Can we go again sometime?'],
+      ['The main herself 🤩🤤', '3rd Aug 2025', 'Hey there, pretty, can I get your number? But in all seriousness, I need to take you to dinner more often. Damn, why was the water fifteen bucks?'],
+      ['I was so green, I took you to the ball', '13th Mar 2026', 'I had so much fun just hanging in the mosh pit and taking pictures with you and the lads. WHY DOESN’T YOUR SCHOOL ALLOW INVITES? GRRRR!!'],
+      ['Home sweet home', '25th Mar 2026', 'Your physical presence is so soothing. I love holding you in my arms. 🫶'],
+      ['CLIPPED', '24th Apr 2026', 'Omg, I love clipping you when you’re sleeping. It’s so funny, especially when you start sleep-talking too. 😂'],
+      ['The styled and the stylist', '20th Jun 2026', 'At this point, I’m your personal everything: chef, caretaker, tutor, trainer—the list goes on. But I love doing all of that for you. 😉😉'],
+      ['Geeked out', '16th Jul 2026', 'I love how we can be ourselves and feel so comfortable with each other. You genuinely make me so happy whenever I’m with you.'],
+      ['BEACH RUN', '16th Sep 2026', 'I LOVE THE BEACH AND GOING WITH YOU! Also, your brother is such a cutie patootie. He’s becoming more like me every day. He and I should become siblings for real—but that’s down to you and me. 😏'],
+      ['Here’s to everything ahead', '7th Dec 2026', 'A milestone reached for both of us, and I can make our travel times shorter now by driving us around. I hope we accomplish more together, because you’re my other half, and I can’t do it without you.']
     ];
     const timeline = document.createElement('ol');
     timeline.className = 'memory-timeline';
@@ -314,12 +317,18 @@
       const storyText = document.createElement('p');
       storyText.textContent = description;
       story.append(step, storyTitle, storyText);
-      item.append(photo, story);
+      const dot = document.createElement('span');
+      dot.className = 'memory-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      item.append(photo, story, dot);
       timeline.append(item);
     });
+    const timelineWrap = document.createElement('div');
+    timelineWrap.className = 'memory-timeline-wrap';
+    timelineWrap.append(timeline);
     const back = card.querySelector('#back-letter');
-    if (back) card.insertBefore(timeline, back);
-    else card.append(timeline);
+    if (back) card.insertBefore(timelineWrap, back);
+    else card.append(timelineWrap);
   }
 
   renderMemoryAlbum();

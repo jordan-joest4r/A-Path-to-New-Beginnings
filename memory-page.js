@@ -29,7 +29,10 @@
     const copy = document.createElement('p');
     copy.textContent = description;
     story.append(step, title, copy);
-    item.append(photo, story);
+    const dot = document.createElement('span');
+    dot.className = 'memory-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    item.append(photo, story, dot);
     timeline.append(item);
   };
 
