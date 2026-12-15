@@ -139,29 +139,35 @@
     overlay.append(car);
     document.body.append(overlay);
 
-    const direction = 1;
-    const travelX = window.innerWidth + carWidth - startX;
+    const targetX = Math.max(startX + 1, Math.min(
+      window.innerWidth - carWidth - 24,
+      window.innerWidth * .82 - carWidth / 2
+    ));
+    const travelX = targetX - startX;
     const bounce = Math.min(48, window.innerHeight * .07);
     const driveAnimation = car.animate([
-      { transform: `translate(0, 0) scale(.5) scaleX(${direction})`, offset: 0 },
-      { transform: `translate(${travelX * .08}px, 0) scale(1) scaleX(${direction})`, offset: .08 },
-      { transform: `translate(${travelX * .24}px, ${-bounce}px) rotate(${-direction * 4}deg) scaleX(${direction})`, offset: .24 },
-      { transform: `translate(${travelX * .4}px, ${bounce}px) rotate(${direction * 4}deg) scaleX(${direction})`, offset: .4 },
-      { transform: `translate(${travelX * .56}px, ${-bounce}px) rotate(${-direction * 4}deg) scaleX(${direction})`, offset: .56 },
-      { transform: `translate(${travelX * .72}px, ${bounce}px) rotate(${direction * 4}deg) scaleX(${direction})`, offset: .72 },
-      { transform: `translate(${travelX * .88}px, ${-bounce}px) rotate(${-direction * 4}deg) scaleX(${direction})`, offset: .88 },
-      { transform: `translate(${travelX}px, 0) scale(.9) scaleX(${direction})`, offset: 1 }
+      { transform: 'translate(0, 0) scale(.5)', offset: 0 },
+      { transform: `translate(${travelX * .08}px, 0) scale(1)`, offset: .08 },
+      { transform: `translate(${travelX * .24}px, ${-bounce}px) rotate(-4deg)`, offset: .24 },
+      { transform: `translate(${travelX * .4}px, ${bounce}px) rotate(4deg)`, offset: .4 },
+      { transform: `translate(${travelX * .56}px, ${-bounce}px) rotate(-4deg)`, offset: .56 },
+      { transform: `translate(${travelX * .72}px, ${bounce}px) rotate(4deg)`, offset: .72 },
+      { transform: `translate(${travelX * .88}px, ${-bounce}px) rotate(-4deg)`, offset: .88 },
+      { transform: `translate(${travelX}px, 0) scale(.9)`, offset: 1 }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
-    await driveAnimation.finished;
 
     next.classList.add('is-drive-out');
     fourth.classList.add('is-drive-in');
-    setMemoryScene(fourth, 'memories-next');
     requestAnimationFrame(() => requestAnimationFrame(() => fourth.classList.add('is-drive-arriving')));
-    await wait(900);
+    await driveAnimation.finished;
+
+    setMemoryScene(fourth, 'memories-next');
+    await wait(450);
 
     next.classList.remove('is-drive-out');
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
+    car.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    await wait(300);
     overlay.remove();
     continueButton.disabled = false;
     drivingToNext = false;
