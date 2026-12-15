@@ -178,30 +178,22 @@
     const bounce = Math.min(48, window.innerHeight * .07);
     const driveAnimation = car.animate([
       { transform: 'translate(0, 0) scale(.5)', offset: 0 },
-      { transform: `translate(${travelX * .4}px, ${-bounce}px) rotate(-4deg)`, offset: .2 },
-      { transform: `translate(${travelX}px, 0) scale(1)`, offset: .3 },
-      { transform: `translate(${width * .58 - startX}px, ${bounce}px) rotate(4deg)`, offset: .55 },
-      { transform: `translate(${width * .35 - startX}px, ${-bounce}px) rotate(-4deg)`, offset: .8 },
-      { transform: `translate(${width * .18 - startX}px, 0) scale(.9)`, offset: 1 }
+      { transform: `translate(${travelX * .2}px, ${-bounce}px) scale(.7)`, offset: .2 },
+      { transform: `translate(${travelX * .3}px, 0) scale(1)`, offset: .3 },
+      { transform: `translate(${travelX * .55}px, ${bounce}px)`, offset: .55 },
+      { transform: `translate(${travelX * .8}px, ${-bounce}px) rotate(-3deg)`, offset: .8 },
+      { transform: `translate(${travelX}px, 0) scale(.9)`, offset: 1 }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
 
     next.classList.add('is-drive-out');
     fourth.classList.add('is-drive-in');
     const firstPageAnimation = next.animate([
-      { transform: 'translateX(0)', offset: 0 },
-      { transform: 'translateX(0)', offset: .2 },
-      { transform: `translateX(${-width * .25}px)`, offset: .3 },
-      { transform: `translateX(${-width * .5}px)`, offset: .55 },
-      { transform: `translateX(${-width * .75}px)`, offset: .8 },
-      { transform: `translateX(${-width}px)`, offset: 1 }
+      { transform: 'translateX(0)' },
+      { transform: `translateX(${-width}px)` }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
     const nextPageAnimation = fourth.animate([
-      { transform: `translateX(${width}px)`, offset: 0 },
-      { transform: `translateX(${width}px)`, offset: .2 },
-      { transform: `translateX(${width * .75}px)`, offset: .3 },
-      { transform: `translateX(${width * .5}px)`, offset: .55 },
-      { transform: `translateX(${width * .25}px)`, offset: .8 },
-      { transform: 'translateX(0)', offset: 1 }
+      { transform: `translateX(${width}px)` },
+      { transform: 'translateX(0)' }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
 
     await Promise.all([driveAnimation.finished, firstPageAnimation.finished, nextPageAnimation.finished]);
