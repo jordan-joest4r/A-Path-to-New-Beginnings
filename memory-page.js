@@ -48,6 +48,29 @@
   continuation.append(continueButton);
   timeline.append(continuation);
 
+  const timelineWrap = timeline.closest('.memory-timeline-wrap');
+  const updateTimelineFade = () => {
+    if (!timelineWrap) return;
+    const wrapRect = timelineWrap.getBoundingClientRect();
+    const buttonRect = continueButton.getBoundingClientRect();
+    let fadeEnd = wrapRect.width;
+
+    if (buttonRect.right < wrapRect.left) {
+      fadeEnd = 0;
+    } else if (buttonRect.left <= wrapRect.right) {
+      fadeEnd = Math.max(0, Math.min(wrapRect.width, buttonRect.left - wrapRect.left - 24));
+    }
+
+    const fadeStart = Math.max(0, fadeEnd - 58);
+    timelineWrap.style.setProperty('--memory-line-solid-end', `${Math.max(0, fadeStart - 28)}px`);
+    timelineWrap.style.setProperty('--memory-line-soft-end', `${Math.max(0, fadeStart - 12)}px`);
+    timelineWrap.style.setProperty('--memory-line-dim-end', `${Math.max(0, fadeEnd - 16)}px`);
+    timelineWrap.style.setProperty('--memory-line-fade-end', `${fadeEnd}px`);
+  };
+  timeline.addEventListener('scroll', updateTimelineFade, { passive: true });
+  window.addEventListener('resize', updateTimelineFade);
+  requestAnimationFrame(updateTimelineFade);
+
   const fourth = document.createElement('section');
   fourth.className = 'scene';
   fourth.id = 'memory-next-scene';
@@ -116,23 +139,28 @@
     overlay.append(car);
     document.body.append(overlay);
 
-    const travelX = Math.min(window.innerWidth * .28, 240);
-    const liftY = -Math.min(window.innerHeight * .28, 220);
-    car.animate([
-      { transform: 'translate(0, 0) scale(.12)', offset: 0 },
-      { transform: 'translate(0, 0) scale(1)', offset: .1 },
-      { transform: `translate(${travelX * .12}px, ${liftY}px) rotate(-8deg)`, offset: .36 },
-      { transform: `translate(${travelX * .38}px, ${liftY * .48}px) rotate(5deg)`, offset: .55 },
-      { transform: `translate(${travelX * .7}px, ${window.innerHeight * .2}px) rotate(9deg)`, offset: .8 },
-      { transform: `translate(${travelX}px, ${window.innerHeight + 90 - startY}px) rotate(0deg) scale(.78)`, offset: 1 }
-    ], { duration: 2200, easing: 'linear', fill: 'forwards' });
+    const direction = startX + carWidth / 2 < window.innerWidth / 2 ? 1 : -1;
+    const travelX = direction > 0
+      ? window.innerWidth + carWidth - startX
+      : -carWidth - startX;
+    const bounce = Math.min(48, window.innerHeight * .07);
+    const driveAnimation = car.animate([
+      { transform: `translate(0, 0) scale(.5) scaleX(${direction})`, offset: 0 },
+      { transform: `translate(${travelX * .08}px, 0) scale(1) scaleX(${direction})`, offset: .08 },
+      { transform: `translate(${travelX * .24}px, ${-bounce}px) rotate(${-direction * 4}deg) scaleX(${direction})`, offset: .24 },
+      { transform: `translate(${travelX * .4}px, ${bounce}px) rotate(${direction * 4}deg) scaleX(${direction})`, offset: .4 },
+      { transform: `translate(${travelX * .56}px, ${-bounce}px) rotate(${-direction * 4}deg) scaleX(${direction})`, offset: .56 },
+      { transform: `translate(${travelX * .72}px, ${bounce}px) rotate(${direction * 4}deg) scaleX(${direction})`, offset: .72 },
+      { transform: `translate(${travelX * .88}px, ${-bounce}px) rotate(${-direction * 4}deg) scaleX(${direction})`, offset: .88 },
+      { transform: `translate(${travelX}px, 0) scale(.9) scaleX(${direction})`, offset: 1 }
+    ], { duration: 3000, easing: 'linear', fill: 'forwards' });
+    await driveAnimation.finished;
 
-    await wait(240);
     next.classList.add('is-drive-out');
     fourth.classList.add('is-drive-in');
     setMemoryScene(fourth, 'memories-next');
     requestAnimationFrame(() => requestAnimationFrame(() => fourth.classList.add('is-drive-arriving')));
-    await wait(1960);
+    await wait(900);
 
     next.classList.remove('is-drive-out');
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
