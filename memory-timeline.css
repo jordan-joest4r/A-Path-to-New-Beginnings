@@ -390,15 +390,15 @@
 #next-scene.is-drive-out {
   z-index: 3;
   visibility: visible;
-  opacity: 0;
+  opacity: 1;
   transform: none;
-  transition: opacity 3s ease-in-out;
+  clip-path: inset(0 0 0 0);
 }
 
 #memory-next-scene.is-drive-in {
   z-index: 2;
   visibility: visible;
-  opacity: 0;
+  opacity: 1;
   transform: none;
   transition: none;
 }
@@ -406,7 +406,6 @@
 #memory-next-scene.is-drive-in.is-drive-arriving {
   opacity: 1;
   transform: none;
-  transition: opacity 3s ease-in-out;
 }
 
 .memory-drive-overlay {

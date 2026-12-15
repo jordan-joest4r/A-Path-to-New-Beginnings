@@ -156,16 +156,30 @@
       { transform: `translate(${travelX}px, 0) scale(.9)`, offset: 1 }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
 
+    next.style.transition = 'none';
+    next.style.clipPath = `inset(0 0 0 ${Math.min(window.innerWidth, startX + carWidth * .72)}px)`;
     next.classList.add('is-drive-out');
     fourth.classList.add('is-drive-in');
     requestAnimationFrame(() => requestAnimationFrame(() => fourth.classList.add('is-drive-arriving')));
+    const revealBehindCar = () => {
+      const progress = Math.min(1, Number(driveAnimation.currentTime || 0) / 3000);
+      const revealEdge = Math.min(window.innerWidth, startX + travelX * progress + carWidth * .72);
+      next.style.clipPath = `inset(0 0 0 ${revealEdge}px)`;
+      if (progress < 1) requestAnimationFrame(revealBehindCar);
+    };
+    requestAnimationFrame(revealBehindCar);
     await driveAnimation.finished;
 
+    next.style.transition = 'clip-path 350ms ease-out';
+    next.style.clipPath = 'inset(0 0 0 100%)';
+    await wait(350);
     setMemoryScene(fourth, 'memories-next');
     await wait(450);
 
     next.classList.remove('is-drive-out');
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
+    next.style.removeProperty('clip-path');
+    next.style.removeProperty('transition');
     car.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
     await wait(300);
     overlay.remove();
