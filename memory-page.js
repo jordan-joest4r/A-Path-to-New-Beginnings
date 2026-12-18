@@ -169,10 +169,10 @@
     overlay.append(car);
     document.body.append(overlay);
 
-    const targetX = Math.max(startX + 1, Math.min(
-      window.innerWidth - carWidth - 24,
-      window.innerWidth * .76 - carWidth / 2
-    ));
+    const targetX = Math.max(
+      12,
+      Math.min(window.innerWidth - carWidth - 12, window.innerWidth * .1 - carWidth / 2)
+    );
     const travelX = targetX - startX;
     const width = window.innerWidth;
     const bounce = Math.min(48, window.innerHeight * .07);
