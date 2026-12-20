@@ -79,121 +79,142 @@
   fourth.inert = true;
   fourth.innerHTML = `
     <div class="memory-night-sky" aria-hidden="true"></div>
+    <div class="memory-aurora memory-aurora-one" aria-hidden="true"></div>
+    <div class="memory-aurora memory-aurora-two" aria-hidden="true"></div>
+    <div class="memory-night-horizon" aria-hidden="true"></div>
     <div class="memory-night-road" aria-hidden="true">
-      <span class="memory-night-road-line"></span>
-      <span class="memory-night-road-glow"></span>
+      <div class="memory-road-surface">
+        <span class="memory-road-dashes"></span>
+        <span class="memory-road-edge memory-road-edge-left"></span>
+        <span class="memory-road-edge memory-road-edge-right"></span>
+      </div>
     </div>
     <div class="memory-next-content">
-      <p class="memory-next-eyebrow memory-reveal">THE ROAD AHEAD</p>
-      <h2 id="memory-next-title" class="memory-reveal"></h2>
-      <p class="memory-night-lead memory-reveal"></p>
-      <div class="memory-night-thoughts" role="list" aria-label="A few things I hope for as we keep going"></div>
-      <section class="memory-night-ideas" aria-labelledby="memory-night-ideas-title">
-        <p class="memory-night-section-label memory-reveal">Little things, big things, all of it</p>
-        <h3 id="memory-night-ideas-title" class="memory-reveal">Things I hope are waiting up the road</h3>
-        <div class="memory-night-idea-list"></div>
-      </section>
-      <p class="memory-night-coda memory-reveal"></p>
-      <p class="memory-night-destination memory-reveal"></p>
-      <button class="memory-return-button memory-reveal" type="button">← Back to our memories</button>
-    </div>`;
+      <p class="memory-next-eyebrow">THE ROAD AHEAD · WITH YOU</p>
+      <h2 id="memory-next-title" class="memory-night-line" aria-live="polite" aria-atomic="true"></h2>
+      <p class="memory-night-counter" aria-hidden="true"></p>
+      <div class="memory-night-progress" role="progressbar" aria-label="Message journey" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span></span>
+      </div>
+      <button class="memory-night-skip" type="button">Next thought <span aria-hidden="true">→</span></button>
+      <button class="memory-return-button" type="button">← Back to our memories</button>
+    </div>
+    <svg class="memory-night-car" viewBox="0 0 280 150" role="img" aria-label="A car continuing down the road">
+      <defs>
+        <linearGradient id="night-car-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#65787a"/>
+          <stop offset=".42" stop-color="#33484c"/>
+          <stop offset="1" stop-color="#17272c"/>
+        </linearGradient>
+        <linearGradient id="night-car-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d8e6e2" stop-opacity=".82"/>
+          <stop offset=".48" stop-color="#78979a" stop-opacity=".78"/>
+          <stop offset="1" stop-color="#2a424b" stop-opacity=".92"/>
+        </linearGradient>
+        <radialGradient id="night-car-lamp">
+          <stop offset="0" stop-color="#fff5ce" stop-opacity=".92"/>
+          <stop offset="1" stop-color="#ffda91" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="145" cy="127" rx="119" ry="12" fill="#030609" opacity=".7"/>
+      <path d="M24 105 L28 91 Q31 79 48 74 L76 68 L104 39 Q113 30 130 29 L185 31 Q204 32 218 51 L238 74 L257 80 Q268 84 271 96 L270 111 L24 116 Z" fill="url(#night-car-body)" stroke="#d3bd8e" stroke-opacity=".72" stroke-width="2"/>
+      <path d="M84 67 L110 42 Q117 35 131 35 L151 36 L151 67 Z M160 36 L183 37 Q198 38 209 54 L219 68 L160 67 Z" fill="url(#night-car-glass)" stroke="#a9c1bc" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M29 91 Q80 78 126 78 L232 81" fill="none" stroke="#d6e0d1" stroke-opacity=".38" stroke-width="2"/>
+      <path d="M35 104 Q144 111 264 100" fill="none" stroke="#c49e6b" stroke-opacity=".85" stroke-width="3"/>
+      <path d="M68 76 L77 69 M154 36 L154 77" fill="none" stroke="#d5c49e" stroke-opacity=".56" stroke-width="2"/>
+      <path d="M242 83 Q260 84 265 94 L246 94 Z" fill="#f3d9a1" opacity=".9"/>
+      <path d="M30 90 Q39 82 54 80 L50 95 L29 98 Z" fill="#b84e4e" opacity=".88"/>
+      <ellipse cx="265" cy="93" rx="37" ry="24" fill="url(#night-car-lamp)" opacity=".7"/>
+      <g transform="translate(78 108)">
+       <g class="night-car-wheel">
+        <circle r="23" fill="#10171a" stroke="#c8b68e" stroke-width="3"/>
+        <circle r="14" fill="#526064" stroke="#d5c69f" stroke-width="2"/>
+        <path d="M0 -11 V11 M-11 0 H11 M-8 -8 L8 8 M8 -8 L-8 8" stroke="#d8c99f" stroke-width="2"/>
+        <circle r="4" fill="#ede0bd"/>
+       </g>
+      </g>
+      <g transform="translate(215 108)">
+       <g class="night-car-wheel">
+        <circle r="23" fill="#10171a" stroke="#c8b68e" stroke-width="3"/>
+        <circle r="14" fill="#526064" stroke="#d5c69f" stroke-width="2"/>
+        <path d="M0 -11 V11 M-11 0 H11 M-8 -8 L8 8 M8 -8 L-8 8" stroke="#d8c99f" stroke-width="2"/>
+        <circle r="4" fill="#ede0bd"/>
+       </g>
+      </g>
+    </svg>`;
 
-  const setWordReveal = (element, text) => {
-    element.classList.add('memory-reveal');
-    element.setAttribute('aria-label', text);
-    text.split(/\s+/).forEach((word, index) => {
-      const span = document.createElement('span');
-      span.className = 'memory-night-word';
-      span.setAttribute('aria-hidden', 'true');
-      span.style.setProperty('--word-index', index);
-      span.textContent = word;
-      element.append(span, document.createTextNode(' '));
-    });
-  };
-
-  setWordReveal(
-    fourth.querySelector('#memory-next-title'),
-    'Home is wherever we’re going together.'
-  );
-  setWordReveal(
-    fourth.querySelector('.memory-night-lead'),
-    'We don’t need a perfect map for what comes next. I just want us to keep finding the way, together.'
-  );
-
-  const futureThoughts = [
-    'Some days will feel easy; some will ask more of us. On those days, I hope we remember we don’t have to solve everything at once. We can slow down, listen properly, say the honest thing kindly, and meet each other with patience.',
-    'I want the big memories still waiting for us: places neither of us has seen, roads we take just to see where they go, new food, new views, and stories we’ll laugh about long after the drive is over.',
-    'And I want the small ones just as much: your hand finding mine without thinking, a familiar voice at the end of a long day, one more song before we go inside, and the kind of quiet that feels comfortable because we’re sharing it.',
-    'Let’s make a life that feels like ours—not because every day is extraordinary, but because we keep bringing care to ordinary days. Little rituals, private jokes, comfort meals, soft landings, and room for both of us to keep growing.',
-    'When we get things wrong, I hope we choose curiosity over assumption, listening over keeping score, and repair over distance. Not because love makes everything effortless, but because what we’re building deserves our gentleness.',
-    'I don’t need to know every turn tonight. I just know I want to keep discovering them beside you.'
+  const nightDriveThoughts = [
+    'I do not need us to know every turn yet; I just want to keep finding the way beside you.',
+    'I want the long roads and new places, and the little detours that become stories we tell later.',
+    'I want your hand finding mine at a red light, your laugh over the music, and the quiet between songs.',
+    'I want ordinary evenings too: shared food, familiar routines, tired voices, and ending another day together.',
+    'Some seasons will be harder than others, and we will not always get every moment right.',
+    'When that happens, I want us to slow down, listen fully, own our part, and meet each other with patience.',
+    'I want us to stay curious about who we are becoming, and keep making room for each other’s dreams.',
+    'I want to celebrate your bright days and sit beside you on the ones that feel heavy.',
+    'Let us make little rituals that belong to us: favourite stops, comfort meals, songs we never skip, and jokes nobody else understands.',
+    'Let us collect firsts and familiar things: places we have never been, and corners of life that slowly start to feel like home.',
+    'I hope we keep choosing honesty that is gentle, apologies that mean something, and forgiveness that gives us room to grow.',
+    'We do not have to be perfect to feel safe with each other; we just have to keep showing up with care.',
+    'There is no finish line I need to rush toward; I want the whole unfolding road, through every changing season.',
+    'Thank you for being beside me in this part of our story, and for all the miles still waiting for us.'
   ];
-  const thoughts = fourth.querySelector('.memory-night-thoughts');
-  futureThoughts.forEach((text, index) => {
-    const paragraph = document.createElement('p');
-    paragraph.className = 'memory-night-thought memory-reveal';
-    paragraph.setAttribute('role', 'listitem');
-    paragraph.setAttribute('aria-label', text);
-    paragraph.setAttribute('aria-posinset', String(index + 1));
-    paragraph.setAttribute('aria-setsize', String(futureThoughts.length));
-    text.split(/\s+/).forEach((word, wordIndex) => {
-      const span = document.createElement('span');
-      span.className = 'memory-night-word';
-      span.setAttribute('aria-hidden', 'true');
-      span.style.setProperty('--word-index', wordIndex);
-      span.textContent = word;
-      paragraph.append(span, document.createTextNode(' '));
-    });
-    thoughts.append(paragraph);
-  });
-
-  const futureIdeas = [
-    ['New roads', 'Unplanned detours, places that are new to both of us, and night drives with nowhere urgent to be.'],
-    ['Our little rituals', 'Slow starts, familiar songs, comfort food, and the private jokes that slowly become part of home.'],
-    ['Growing side by side', 'Becoming new versions of ourselves while still making space to cheer each other on.'],
-    ['Finding our way back', 'The honest talks, the apologies, the laughter after, and choosing tenderness again.']
-  ];
-  const ideaList = fourth.querySelector('.memory-night-idea-list');
-  futureIdeas.forEach(([title, description]) => {
-    const card = document.createElement('article');
-    card.className = 'memory-night-idea memory-reveal';
-    const heading = document.createElement('h4');
-    heading.textContent = title;
-    const copy = document.createElement('p');
-    copy.textContent = description;
-    card.append(heading, copy);
-    ideaList.append(card);
-  });
-
-  setWordReveal(
-    fourth.querySelector('.memory-night-coda'),
-    'Here’s to the places we’ll go, the ordinary evenings we’ll turn into favourites, the hard moments we’ll learn from, and all the versions of us still waiting to meet.'
-  );
-  setWordReveal(
-    fourth.querySelector('.memory-night-destination'),
-    'Home is wherever we’re going together.'
-  );
-
+  const nightLine = fourth.querySelector('.memory-night-line');
+  const nightCounter = fourth.querySelector('.memory-night-counter');
+  const nightProgress = fourth.querySelector('.memory-night-progress');
+  const nightProgressBar = nightProgress.querySelector('span');
+  const nightSkip = fourth.querySelector('.memory-night-skip');
   let revealSequence = 0;
-  const revealNightEnding = () => {
-    const revealItems = [...fourth.querySelectorAll('.memory-reveal')];
-    revealItems.forEach((item) => item.classList.remove('is-revealed'));
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      revealItems.forEach((item) => item.classList.add('is-revealed'));
+  let revealTimer = 0;
+  let currentThought = 0;
+
+  const nightDriveDelay = (duration) => new Promise((resolve) => {
+    revealTimer = window.setTimeout(resolve, duration);
+  });
+
+  const showNightThought = (index, sequence) => {
+    if (sequence !== revealSequence || !fourth.classList.contains('is-current')) return;
+
+    if (index >= nightDriveThoughts.length) {
+      nightLine.textContent = 'Home is wherever we’re going together.';
+      nightLine.classList.remove('is-fading');
+      nightLine.classList.add('is-visible', 'is-destination');
+      nightCounter.textContent = 'And still, the road goes on.';
+      nightProgress.setAttribute('aria-valuenow', '100');
+      nightProgressBar.style.transform = 'scaleX(1)';
+      nightSkip.hidden = true;
       return;
     }
 
-    const sequence = ++revealSequence;
-    revealItems.forEach((item, index) => {
-      window.setTimeout(() => {
-        if (sequence !== revealSequence || !fourth.classList.contains('is-current')) return;
-        item.classList.add('is-revealed');
-        if (item.getBoundingClientRect().bottom > window.innerHeight - 36) {
-          item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        }
-      }, index * 680 + 250);
+    currentThought = index;
+    nightLine.classList.remove('is-visible', 'is-fading', 'is-destination');
+    nightLine.textContent = nightDriveThoughts[index];
+    nightCounter.textContent = `${String(index + 1).padStart(2, '0')}  /  ${nightDriveThoughts.length}`;
+    nightProgress.setAttribute('aria-valuenow', String(Math.round(index / nightDriveThoughts.length * 100)));
+    nightProgressBar.style.transform = `scaleX(${index / nightDriveThoughts.length})`;
+    nightSkip.hidden = false;
+    requestAnimationFrame(() => nightLine.classList.add('is-visible'));
+
+    const readingTime = Math.max(2500, Math.min(4700, nightDriveThoughts[index].split(/\s+/).length * 175));
+    nightDriveDelay(readingTime + 700).then(() => {
+      if (sequence !== revealSequence) return;
+      nightLine.classList.remove('is-visible');
+      nightLine.classList.add('is-fading');
+      nightDriveDelay(750).then(() => showNightThought(index + 1, sequence));
     });
   };
+
+  const revealNightEnding = () => {
+    window.clearTimeout(revealTimer);
+    const sequence = ++revealSequence;
+    showNightThought(0, sequence);
+  };
+
+  nightSkip.addEventListener('click', () => {
+    window.clearTimeout(revealTimer);
+    nightLine.classList.remove('is-visible', 'is-fading');
+    showNightThought(currentThought + 1, revealSequence);
+  });
 
   const continuedSnow = next.querySelector('.memory-snow')?.cloneNode(true);
   if (continuedSnow) {
@@ -255,45 +276,56 @@
     }
 
     const buttonRect = continueButton.getBoundingClientRect();
-    const carWidth = 96;
-    const carHeight = 54;
-    const startX = buttonRect.left + buttonRect.width / 2 - carWidth / 2;
-    const startY = buttonRect.top + buttonRect.height / 2 - carHeight / 2;
     const overlay = document.createElement('div');
     overlay.className = 'memory-drive-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    const car = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const car = fourth.querySelector('.memory-night-car').cloneNode(true);
+    car.classList.remove('memory-night-car');
     car.classList.add('memory-drive-car', 'is-driving');
-    car.setAttribute('viewBox', '0 0 120 64');
-    car.innerHTML = `
-      <path d="M15 39 L21 27 Q23 23 30 22 L41 12 Q44 9 50 9 L74 9 Q79 10 83 15 L94 27 L105 30 Q110 32 111 38 L110 46 L16 46 Z" fill="#9d443e" stroke="#f0c77b" stroke-width="2"/>
-      <path d="M45 13 L53 13 L53 24 L33 24 L42 15 Q43 13 45 13 M58 13 L73 13 Q76 14 79 18 L84 24 L58 24 Z" fill="#b9d1cf" stroke="#49352b" stroke-width="1.5"/>
-      <rect x="22" y="31" width="82" height="4" rx="2" fill="#e1ae62"/>
-      <circle cx="92" cy="33" r="2" fill="#fff0b0"/>
-      <circle cx="15" cy="38" r="3" fill="#ffe5a0"/>
-      <circle class="car-wheel" cx="37" cy="46" r="9" fill="#211914" stroke="#d7c6a6" stroke-width="2"/>
-      <circle class="car-wheel" cx="88" cy="46" r="9" fill="#211914" stroke="#d7c6a6" stroke-width="2"/>
-      <circle cx="37" cy="46" r="3" fill="#b99b6d"/>
-      <circle cx="88" cy="46" r="3" fill="#b99b6d"/>`;
+    car.removeAttribute('role');
+    car.setAttribute('aria-hidden', 'true');
+    const nightRoad = fourth.querySelector('.memory-night-road');
+    const nightCar = fourth.querySelector('.memory-night-car');
+    nightRoad.append(nightCar);
+    const destinationRect = nightCar.getBoundingClientRect();
+    const carWidth = destinationRect.width;
+    const carHeight = destinationRect.height;
+    const startX = buttonRect.left + buttonRect.width / 2 - carWidth / 2;
+    const startY = buttonRect.top + buttonRect.height / 2 - carHeight / 2;
+    car.style.width = `${carWidth}px`;
+    car.style.height = `${carHeight}px`;
+    const carIds = new Map([...car.querySelectorAll('[id]')].map((element) => {
+      const previousId = element.id;
+      const nextId = `drive-car-${Math.random().toString(36).slice(2, 9)}-${previousId}`;
+      element.id = nextId;
+      return [previousId, nextId];
+    }));
+    car.querySelectorAll('*').forEach((element) => {
+      [...element.attributes].forEach((attribute) => {
+        const updatedValue = attribute.value.replace(/url\(#([^)]+)\)/g, (match, id) => (
+          carIds.has(id) ? `url(#${carIds.get(id)})` : match
+        ));
+        if (updatedValue !== attribute.value) element.setAttribute(attribute.name, updatedValue);
+      });
+    });
     car.style.left = `${startX}px`;
     car.style.top = `${startY}px`;
     overlay.append(car);
     document.body.append(overlay);
 
-    const targetX = Math.max(
-      12,
-      Math.min(window.innerWidth - carWidth - 12, window.innerWidth * .1 - carWidth / 2)
-    );
+    const targetX = destinationRect.left - fourth.getBoundingClientRect().left;
+    const targetY = destinationRect.top;
     const travelX = targetX - startX;
     const width = window.innerWidth;
-    const bounce = Math.min(48, window.innerHeight * .07);
+    const travelY = targetY - startY;
+    const bounce = Math.min(12, window.innerHeight * .016);
     const driveAnimation = car.animate([
-      { transform: 'translate(0, 0) scale(.5)', offset: 0 },
-      { transform: `translate(${travelX * .2}px, ${-bounce}px) scale(.7)`, offset: .2 },
-      { transform: `translate(${travelX * .3}px, 0) scale(1)`, offset: .3 },
-      { transform: `translate(${travelX * .55}px, ${bounce}px)`, offset: .55 },
-      { transform: `translate(${travelX * .8}px, ${-bounce}px) rotate(-3deg)`, offset: .8 },
-      { transform: `translate(${travelX}px, 0) scale(.9)`, offset: 1 }
+      { transform: 'translate(0, 0) scale(.38)', offset: 0 },
+      { transform: `translate(${travelX * .2}px, ${travelY * .2 - bounce}px) scale(.64)`, offset: .2 },
+      { transform: `translate(${travelX * .4}px, ${travelY * .4 + bounce}px) scale(.82)`, offset: .4 },
+      { transform: `translate(${travelX * .6}px, ${travelY * .6 - bounce}px) scale(.9)`, offset: .6 },
+      { transform: `translate(${travelX * .8}px, ${travelY * .8 + bounce}px) scale(.96)`, offset: .8 },
+      { transform: `translate(${travelX}px, ${travelY}px) scale(1)`, offset: 1 }
     ], { duration: 3000, easing: 'linear', fill: 'forwards' });
 
     next.classList.add('is-drive-out');
@@ -316,8 +348,13 @@
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
     firstPageAnimation.cancel();
     nextPageAnimation.cancel();
-    car.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
-    await wait(300);
+    driveAnimation.cancel();
+    car.classList.remove('memory-drive-car', 'is-driving');
+    car.classList.add('memory-night-car', 'is-cruising');
+    car.style.removeProperty('left');
+    car.style.removeProperty('top');
+    car.style.removeProperty('transform');
+    nightCar.replaceWith(car);
     overlay.remove();
     revealNightEnding();
     continueButton.disabled = false;
@@ -327,6 +364,7 @@
   continueButton.addEventListener('click', driveToNextScene);
   fourth.querySelector('.memory-return-button').addEventListener('click', () => {
     revealSequence += 1;
+    window.clearTimeout(revealTimer);
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
     continueButton.disabled = false;
     setMemoryScene(next, 'next');
@@ -336,7 +374,11 @@
       setMemoryScene(fourth, null, false);
       revealNightEnding();
     }
-    else if (window.location.hash === '#next') setMemoryScene(next, null, false);
+    else if (window.location.hash === '#next') {
+      revealSequence += 1;
+      window.clearTimeout(revealTimer);
+      setMemoryScene(next, null, false);
+    }
   });
   if (window.location.hash === '#memories-next') {
     setMemoryScene(fourth, null, false);

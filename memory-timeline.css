@@ -718,17 +718,367 @@
   #memory-next-scene .memory-night-destination { font-size: clamp(2.5rem, 12vw, 4rem); }
 }
 
+#memory-next-scene {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(52, 94, 103, .32), transparent 48%),
+    linear-gradient(180deg, #07111b 0%, #111a22 54%, #171511 100%);
+}
+
+#memory-next-scene .memory-night-sky {
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(166, 197, 194, .08), transparent 50%),
+    linear-gradient(180deg, #07111b 0%, #0e1a25 54%, #1a1b1b 100%);
+}
+
+#memory-next-scene .memory-night-sky::before {
+  background-image:
+    radial-gradient(1px 1px at 7% 18%, rgba(255, 246, 220, .88) 50%, transparent 100%),
+    radial-gradient(1px 1px at 19% 34%, rgba(255, 246, 220, .7) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 31% 12%, rgba(255, 246, 220, .82) 50%, transparent 100%),
+    radial-gradient(1px 1px at 43% 27%, rgba(255, 246, 220, .75) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 57% 16%, rgba(255, 246, 220, .9) 50%, transparent 100%),
+    radial-gradient(1px 1px at 69% 37%, rgba(255, 246, 220, .72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 81% 13%, rgba(255, 246, 220, .82) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 94% 29%, rgba(255, 246, 220, .76) 50%, transparent 100%);
+  opacity: .8;
+}
+
+#memory-next-scene .memory-aurora {
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  width: 72%;
+  height: 34%;
+  border-radius: 50%;
+  filter: blur(68px);
+  opacity: .34;
+  pointer-events: none;
+  transform: rotate(-8deg);
+  animation: memory-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+#memory-next-scene .memory-aurora-one {
+  left: -9%;
+  background:
+    radial-gradient(ellipse at 42% 55%, rgba(70, 209, 166, .3), transparent 68%),
+    linear-gradient(105deg, transparent 4%, rgba(52, 190, 149, .08) 24%, rgba(77, 214, 178, .24) 46%, rgba(99, 174, 218, .18) 68%, transparent 94%);
+}
+
+#memory-next-scene .memory-aurora-two {
+  top: 15%;
+  right: -14%;
+  left: auto;
+  width: 63%;
+  height: 27%;
+  opacity: .3;
+  background:
+    radial-gradient(ellipse at 56% 48%, rgba(80, 194, 170, .26), transparent 67%),
+    linear-gradient(105deg, transparent, rgba(112, 149, 215, .18), rgba(68, 197, 169, .24), transparent);
+  animation-delay: -7s;
+}
+
+#memory-next-scene .memory-night-horizon {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 38%;
+  left: 0;
+  height: 17%;
+  background:
+    radial-gradient(ellipse at 17% 100%, #111a1b 0 18%, transparent 19%),
+    radial-gradient(ellipse at 36% 100%, #111a1b 0 23%, transparent 24%),
+    radial-gradient(ellipse at 66% 100%, #10191a 0 25%, transparent 26%),
+    radial-gradient(ellipse at 88% 100%, #111a1b 0 20%, transparent 21%),
+    linear-gradient(180deg, transparent, rgba(9, 15, 20, .58));
+  pointer-events: none;
+}
+
+#memory-next-scene .memory-night-road {
+  z-index: 2;
+  top: 57%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(17, 22, 23, .05), rgba(17, 19, 20, .5) 16%, rgba(9, 12, 14, .88) 100%);
+}
+
+#memory-next-scene .memory-road-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(43% 0, 57% 0, 132% 100%, -32% 100%);
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(244, 211, 157, .08) 50%, transparent 100%),
+    linear-gradient(180deg, #252827 0%, #171a1b 48%, #0d1012 100%);
+  box-shadow: inset 0 14px 28px rgba(235, 206, 164, .06);
+}
+
+#memory-next-scene .memory-road-surface::before,
+#memory-next-scene .memory-road-surface::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  content: '';
+  background: linear-gradient(180deg, rgba(236, 205, 157, .04), rgba(236, 205, 157, .28) 72%, rgba(236, 205, 157, .06));
+  box-shadow: 0 0 12px rgba(236, 205, 157, .14);
+}
+
+#memory-next-scene .memory-road-surface::before { left: 25%; }
+#memory-next-scene .memory-road-surface::after { right: 25%; }
+
+#memory-next-scene .memory-road-dashes {
+  position: absolute;
+  top: -60%;
+  left: 49.8%;
+  width: 2px;
+  height: 220%;
+  background: repeating-linear-gradient(180deg, transparent 0 44px, rgba(234, 213, 176, .52) 44px 78px, transparent 78px 132px);
+  filter: drop-shadow(0 0 5px rgba(241, 210, 162, .3));
+  animation: memory-road-flow 2.2s linear infinite;
+}
+
+#memory-next-scene .memory-night-car {
+  position: absolute;
+  z-index: 4;
+  top: 55%;
+  left: clamp(8px, calc(18vw - 105px), 18vw);
+  display: block;
+  width: clamp(150px, 16vw, 210px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, .68)) drop-shadow(0 0 13px rgba(255, 218, 164, .14));
+}
+
+#memory-next-scene .memory-night-car.is-cruising .night-car-wheel,
+.memory-drive-car .night-car-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: car-wheel-spin .7s linear infinite;
+}
+
+#memory-next-scene .memory-night-car.is-cruising {
+  animation: memory-car-cruise 2.8s ease-in-out infinite;
+}
+
+#memory-next-scene::before {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, transparent 18%, rgba(4, 8, 12, .28) 100%),
+    linear-gradient(180deg, transparent 44%, rgba(8, 10, 12, .18));
+  background-size: auto;
+  background-position: center;
+}
+
+#next-scene.is-drive-out {
+  z-index: 4;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+#memory-next-scene.is-drive-in {
+  z-index: 3;
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+#memory-next-scene.is-drive-in .memory-night-car {
+  opacity: 0;
+}
+
+.memory-drive-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.memory-drive-car {
+  position: fixed;
+  z-index: 1;
+  width: clamp(150px, 16vw, 210px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, .68)) drop-shadow(0 0 13px rgba(255, 218, 164, .14));
+  transform-origin: center;
+}
+
+#memory-next-scene .memory-next-content {
+  position: absolute;
+  z-index: 5;
+  top: 24%;
+  left: 50%;
+  display: flex;
+  width: min(860px, calc(100vw - 44px));
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+}
+
+#memory-next-scene .memory-next-eyebrow {
+  margin: 0 0 clamp(22px, 4vh, 42px);
+  color: rgba(225, 214, 187, .72);
+  font-size: .64rem;
+  letter-spacing: .3em;
+}
+
+#memory-next-scene .memory-night-line {
+  display: grid;
+  min-height: 3.8em;
+  place-items: center;
+  width: 100%;
+  max-width: 820px;
+  margin: 0;
+  color: #fff3df;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.32rem, 3.1vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
+  text-shadow: 0 3px 30px rgba(0, 0, 0, .72), 0 0 48px rgba(153, 214, 202, .13);
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(12px);
+  transition: opacity .85s ease, filter .85s ease, transform .85s ease;
+}
+
+#memory-next-scene .memory-night-line.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+#memory-next-scene .memory-night-line.is-fading {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-10px);
+}
+
+#memory-next-scene .memory-night-line.is-destination {
+  min-height: 3.8em;
+  color: #f7ebd2;
+  font-family: 'Allura', 'Brush Script MT', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+#memory-next-scene .memory-night-counter {
+  min-height: 1.2em;
+  margin: 19px 0 0;
+  color: rgba(230, 215, 187, .6);
+  font-size: .63rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+#memory-next-scene .memory-night-progress {
+  width: min(150px, 38vw);
+  height: 1px;
+  margin: 14px 0 0;
+  overflow: hidden;
+  background: rgba(230, 215, 187, .16);
+}
+
+#memory-next-scene .memory-night-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #9fbda9, #e4c998);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .7s ease;
+}
+
+#memory-next-scene .memory-night-skip,
+#memory-next-scene .memory-return-button {
+  position: fixed;
+  z-index: 7;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid rgba(226, 205, 164, .26);
+  border-radius: 999px;
+  color: rgba(246, 236, 218, .86);
+  background: rgba(16, 20, 22, .62);
+  backdrop-filter: blur(12px);
+  font: inherit;
+  font-size: .73rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+#memory-next-scene .memory-night-skip { left: max(22px, env(safe-area-inset-left)); }
+
+#memory-next-scene .memory-night-skip span {
+  margin-left: 5px;
+  color: #e6c997;
+}
+
+#memory-next-scene .memory-return-button {
+  right: max(22px, env(safe-area-inset-right));
+  margin: 0;
+}
+
+#memory-next-scene .memory-night-skip:hover,
+#memory-next-scene .memory-return-button:hover {
+  border-color: rgba(226, 205, 164, .56);
+  background: rgba(44, 49, 47, .78);
+}
+
+#memory-next-scene .memory-night-skip:focus-visible,
+#memory-next-scene .memory-return-button:focus-visible {
+  outline: 2px solid #e6c997;
+  outline-offset: 3px;
+}
+
 @keyframes memory-stars-twinkle {
   from { opacity: .5; }
   to { opacity: .9; }
 }
 
-@keyframes memory-night-arrive {
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+@keyframes memory-aurora-drift {
+  from { transform: translate3d(-2%, 0, 0) rotate(-8deg) scale(1); }
+  to { transform: translate3d(4%, 4%, 0) rotate(-2deg) scale(1.08); }
 }
 
-@keyframes memory-night-word-appear {
-  to { opacity: 1; transform: translateY(0); }
+@keyframes memory-road-flow {
+  to { background-position: 0 132px; }
+}
+
+@keyframes memory-car-cruise {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@media (max-width: 640px) {
+  #memory-next-scene .memory-night-sky { inset: 0; }
+  #memory-next-scene .memory-aurora { top: 12%; width: 95%; height: 28%; filter: blur(28px); }
+  #memory-next-scene .memory-aurora-two { top: 20%; width: 78%; }
+  #memory-next-scene .memory-night-horizon { bottom: 34%; }
+  #memory-next-scene .memory-night-road { top: 58%; }
+  #memory-next-scene .memory-next-content { top: 24%; width: calc(100vw - 38px); }
+  #memory-next-scene .memory-next-eyebrow { margin-bottom: 22px; font-size: .57rem; }
+  #memory-next-scene .memory-night-line { min-height: 5.2em; font-size: clamp(1.2rem, 5.2vw, 1.65rem); }
+  #memory-next-scene .memory-night-line.is-destination { min-height: 4em; font-size: clamp(2.7rem, 12vw, 4rem); }
+  #memory-next-scene .memory-night-car { top: 55%; }
+  #memory-next-scene .memory-night-skip,
+  #memory-next-scene .memory-return-button { bottom: max(15px, env(safe-area-inset-bottom)); font-size: .68rem; }
+  #memory-next-scene .memory-night-skip { left: max(12px, env(safe-area-inset-left)); }
+  #memory-next-scene .memory-return-button { right: max(12px, env(safe-area-inset-right)); }
 }
 
 @keyframes christmas-fade {
@@ -769,7 +1119,10 @@
   #memory-next-scene .christmas-bulb,
   #memory-next-scene .memory-snowflake,
   #memory-next-scene .memory-night-sky::before { animation: none; }
-  #memory-next-scene .memory-reveal,
-  #memory-next-scene .memory-night-word { opacity: 1; transform: none; filter: none; }
-  .memory-drive-car.is-driving .car-wheel { animation: none; }
+  #memory-next-scene .memory-aurora,
+  #memory-next-scene .memory-night-sky::before,
+  #memory-next-scene .memory-road-dashes,
+  #memory-next-scene .memory-night-car.is-cruising,
+  .memory-drive-car .night-car-wheel { animation: none; }
+  #memory-next-scene .memory-night-line { transition-duration: .01ms; }
 }
