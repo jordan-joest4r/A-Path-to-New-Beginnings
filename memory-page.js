@@ -78,12 +78,122 @@
   fourth.setAttribute('aria-hidden', 'true');
   fourth.inert = true;
   fourth.innerHTML = `
+    <div class="memory-night-sky" aria-hidden="true"></div>
+    <div class="memory-night-road" aria-hidden="true">
+      <span class="memory-night-road-line"></span>
+      <span class="memory-night-road-glow"></span>
+    </div>
     <div class="memory-next-content">
-      <p class="memory-next-eyebrow">A new page in our story</p>
-      <h2 id="memory-next-title">And the story goes on…</h2>
-      <p>Every memory brought us here. There are still so many little moments, adventures, and happy days ahead for us to make together.</p>
-      <button class="memory-return-button" type="button">← Back to our memories</button>
+      <p class="memory-next-eyebrow memory-reveal">THE ROAD AHEAD</p>
+      <h2 id="memory-next-title" class="memory-reveal"></h2>
+      <p class="memory-night-lead memory-reveal"></p>
+      <div class="memory-night-thoughts" role="list" aria-label="A few things I hope for as we keep going"></div>
+      <section class="memory-night-ideas" aria-labelledby="memory-night-ideas-title">
+        <p class="memory-night-section-label memory-reveal">Little things, big things, all of it</p>
+        <h3 id="memory-night-ideas-title" class="memory-reveal">Things I hope are waiting up the road</h3>
+        <div class="memory-night-idea-list"></div>
+      </section>
+      <p class="memory-night-coda memory-reveal"></p>
+      <p class="memory-night-destination memory-reveal"></p>
+      <button class="memory-return-button memory-reveal" type="button">← Back to our memories</button>
     </div>`;
+
+  const setWordReveal = (element, text) => {
+    element.classList.add('memory-reveal');
+    element.setAttribute('aria-label', text);
+    text.split(/\s+/).forEach((word, index) => {
+      const span = document.createElement('span');
+      span.className = 'memory-night-word';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--word-index', index);
+      span.textContent = word;
+      element.append(span, document.createTextNode(' '));
+    });
+  };
+
+  setWordReveal(
+    fourth.querySelector('#memory-next-title'),
+    'Home is wherever we’re going together.'
+  );
+  setWordReveal(
+    fourth.querySelector('.memory-night-lead'),
+    'We don’t need a perfect map for what comes next. I just want us to keep finding the way, together.'
+  );
+
+  const futureThoughts = [
+    'Some days will feel easy; some will ask more of us. On those days, I hope we remember we don’t have to solve everything at once. We can slow down, listen properly, say the honest thing kindly, and meet each other with patience.',
+    'I want the big memories still waiting for us: places neither of us has seen, roads we take just to see where they go, new food, new views, and stories we’ll laugh about long after the drive is over.',
+    'And I want the small ones just as much: your hand finding mine without thinking, a familiar voice at the end of a long day, one more song before we go inside, and the kind of quiet that feels comfortable because we’re sharing it.',
+    'Let’s make a life that feels like ours—not because every day is extraordinary, but because we keep bringing care to ordinary days. Little rituals, private jokes, comfort meals, soft landings, and room for both of us to keep growing.',
+    'When we get things wrong, I hope we choose curiosity over assumption, listening over keeping score, and repair over distance. Not because love makes everything effortless, but because what we’re building deserves our gentleness.',
+    'I don’t need to know every turn tonight. I just know I want to keep discovering them beside you.'
+  ];
+  const thoughts = fourth.querySelector('.memory-night-thoughts');
+  futureThoughts.forEach((text, index) => {
+    const paragraph = document.createElement('p');
+    paragraph.className = 'memory-night-thought memory-reveal';
+    paragraph.setAttribute('role', 'listitem');
+    paragraph.setAttribute('aria-label', text);
+    paragraph.setAttribute('aria-posinset', String(index + 1));
+    paragraph.setAttribute('aria-setsize', String(futureThoughts.length));
+    text.split(/\s+/).forEach((word, wordIndex) => {
+      const span = document.createElement('span');
+      span.className = 'memory-night-word';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--word-index', wordIndex);
+      span.textContent = word;
+      paragraph.append(span, document.createTextNode(' '));
+    });
+    thoughts.append(paragraph);
+  });
+
+  const futureIdeas = [
+    ['New roads', 'Unplanned detours, places that are new to both of us, and night drives with nowhere urgent to be.'],
+    ['Our little rituals', 'Slow starts, familiar songs, comfort food, and the private jokes that slowly become part of home.'],
+    ['Growing side by side', 'Becoming new versions of ourselves while still making space to cheer each other on.'],
+    ['Finding our way back', 'The honest talks, the apologies, the laughter after, and choosing tenderness again.']
+  ];
+  const ideaList = fourth.querySelector('.memory-night-idea-list');
+  futureIdeas.forEach(([title, description]) => {
+    const card = document.createElement('article');
+    card.className = 'memory-night-idea memory-reveal';
+    const heading = document.createElement('h4');
+    heading.textContent = title;
+    const copy = document.createElement('p');
+    copy.textContent = description;
+    card.append(heading, copy);
+    ideaList.append(card);
+  });
+
+  setWordReveal(
+    fourth.querySelector('.memory-night-coda'),
+    'Here’s to the places we’ll go, the ordinary evenings we’ll turn into favourites, the hard moments we’ll learn from, and all the versions of us still waiting to meet.'
+  );
+  setWordReveal(
+    fourth.querySelector('.memory-night-destination'),
+    'Home is wherever we’re going together.'
+  );
+
+  let revealSequence = 0;
+  const revealNightEnding = () => {
+    const revealItems = [...fourth.querySelectorAll('.memory-reveal')];
+    revealItems.forEach((item) => item.classList.remove('is-revealed'));
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealItems.forEach((item) => item.classList.add('is-revealed'));
+      return;
+    }
+
+    const sequence = ++revealSequence;
+    revealItems.forEach((item, index) => {
+      window.setTimeout(() => {
+        if (sequence !== revealSequence || !fourth.classList.contains('is-current')) return;
+        item.classList.add('is-revealed');
+        if (item.getBoundingClientRect().bottom > window.innerHeight - 36) {
+          item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }, index * 680 + 250);
+    });
+  };
 
   const continuedSnow = next.querySelector('.memory-snow')?.cloneNode(true);
   if (continuedSnow) {
@@ -138,6 +248,7 @@
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setMemoryScene(fourth, 'memories-next');
+      revealNightEnding();
       continueButton.disabled = false;
       drivingToNext = false;
       return;
@@ -208,19 +319,27 @@
     car.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
     await wait(300);
     overlay.remove();
+    revealNightEnding();
     continueButton.disabled = false;
     drivingToNext = false;
   };
 
   continueButton.addEventListener('click', driveToNextScene);
   fourth.querySelector('.memory-return-button').addEventListener('click', () => {
+    revealSequence += 1;
     fourth.classList.remove('is-drive-in', 'is-drive-arriving');
     continueButton.disabled = false;
     setMemoryScene(next, 'next');
   });
   window.addEventListener('popstate', () => {
-    if (window.location.hash === '#memories-next') setMemoryScene(fourth, null, false);
+    if (window.location.hash === '#memories-next') {
+      setMemoryScene(fourth, null, false);
+      revealNightEnding();
+    }
     else if (window.location.hash === '#next') setMemoryScene(next, null, false);
   });
-  if (window.location.hash === '#memories-next') setMemoryScene(fourth, null, false);
+  if (window.location.hash === '#memories-next') {
+    setMemoryScene(fourth, null, false);
+    revealNightEnding();
+  }
 })();
