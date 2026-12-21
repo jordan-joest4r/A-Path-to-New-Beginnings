@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#434957"/><stop offset=".24" stop-color="#202532"/><stop offset=".43" stop-color="#10131c"/><stop offset=".52" stop-color="#282c39"/><stop offset=".72" stop-color="#10121a"/><stop offset="1" stop-color="#080a11"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#657a88"/><stop offset=".23" stop-color="#303d4b"/><stop offset=".55" stop-color="#17202d"/><stop offset="1" stop-color="#0b111b"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1">
+      <stop stop-color="#697582" stop-opacity=".25"/><stop offset=".34" stop-color="#9aa6b8" stop-opacity=".85"/><stop offset=".7" stop-color="#596578" stop-opacity=".65"/><stop offset="1" stop-color="#a3b0bf" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#818894"/><stop offset=".32" stop-color="#30343e"/><stop offset=".65" stop-color="#11131a"/><stop offset="1" stop-color="#646a76"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a258ff" stop-opacity=".85"/><stop offset=".42" stop-color="#823cff" stop-opacity=".5"/><stop offset="1" stop-color="#762eff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="head"><stop stop-color="#d8f5ff" stop-opacity=".8"/><stop offset="1" stop-color="#8fcaff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#a0adbd" stop-opacity=".05"/>
+      <stop offset=".22" stop-color="#a4b3c4" stop-opacity=".45"/>
+      <stop offset=".38" stop-color="#63768e" stop-opacity=".18"/>
+      <stop offset=".51" stop-color="#090d17" stop-opacity=".35"/>
+      <stop offset=".73" stop-color="#718096" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#161a25" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassReflection" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9cb5c6" stop-opacity=".38"/>
+      <stop offset=".3" stop-color="#6c839a" stop-opacity=".14"/>
+      <stop offset=".56" stop-color="#a9bfce" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#1b2433" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mesh" width="5" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 2 L2.5 0 5 2 2.5 4Z" fill="none" stroke="#4c5260" stroke-width=".65"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+    <g id="wheel">
+      <circle r="43" fill="#090a0e" stroke="#242630" stroke-width="3"/>
+      <circle r="39.5" fill="none" stroke="#30333b" stroke-width="1"/>
+      <circle r="36" fill="#151820" stroke="#383b46" stroke-width="1.5"/>
+      <circle r="33" fill="none" stroke="#242833" stroke-width="1.2" stroke-dasharray="1 2"/>
+      <circle r="29" fill="url(#rim)" stroke="#555b68" stroke-width="2"/>
+      <circle r="22" fill="#252934" stroke="#0d1017" stroke-width="2"/>
+      <circle r="19" fill="#343842" stroke="#515763" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle r="15" fill="none" stroke="#626570" stroke-opacity=".5" stroke-width="1"/>
+      <path d="M13 -13 Q23 -8 22 3 L15 8 12 -4Z" fill="#78333e"/>
+      <g class="spokes" fill="#555d6a" stroke="#171b24" stroke-width="1">
+        <path id="spoke" d="M-4 -5 L-7 -26 -2 -28 3 -9 6 -25 10 -24 5 -4Z"/>
+        <use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/>
+        <circle r="7" fill="#262b35" stroke="#737986"/>
+        <path d="M-3.5 -4.5 L-2.5 4.5 M3.5 -4.5 L2.5 4.5 M-3 0 H3" fill="none" stroke="#aeb5c0" stroke-width="1.4"/>
+
+      </g>
+      <circle r="39" fill="none" stroke="#333641" stroke-width="1" stroke-dasharray="2 4" opacity=".65"/>
+    </g>
+  </defs>
+  <ellipse cx="320" cy="229" rx="292" ry="13" fill="#02030a" opacity=".8" filter="url(#soft)"/>
+  <ellipse cx="325" cy="225" rx="265" ry="15" fill="url(#glow)"/>
+  <path d="M78 217 Q310 228 557 213" stroke="#a660ff" stroke-width="3" opacity=".75" fill="none" filter="url(#soft)"/>
+  <!-- Raised hatch spoiler and its supports. -->
+  <path d="M44 109 L49 83 57 80 61 101 M76 95 L85 78 93 78 86 92" fill="#151923" stroke="#555e6e" stroke-width="2"/>
+  <path d="M5 76 Q47 77 91 70 L106 73 98 81 Q51 88 12 85Z" fill="#121722" stroke="#657081" stroke-width="2"/>
+  <path d="M7 72 L17 73 20 88 11 88Z M94 68 L105 69 107 81 98 83Z" fill="#252c3a" stroke="#596476" stroke-width="1.5"/>
+  <!-- Civic hatchback roof and sloping rear liftgate. -->
+  <path d="M24 143 L31 124 50 111 93 92 153 59 Q192 36 242 34 L324 35 Q370 37 404 62 L468 103 526 112 577 122 Q602 126 616 142 L622 170 616 191 590 198 43 201 22 185 20 157Z" fill="url(#paint)" stroke="#4c5362" stroke-width="2"/>
+  <!-- Roof antenna and the upper lip of the hatch. -->
+  <path d="M211 35 Q218 23 229 19 L236 34Z" fill="#202633" stroke="#667182" stroke-width="1.5"/>
+  <path d="M220 30 L229 21 232 31" fill="none" stroke="#8390a1" stroke-opacity=".55"/>
+  <path d="M47 113 L65 99 96 89 101 92 68 106Z" fill="#171d29" stroke="#515d6c" stroke-width="1.5"/>
+  <path d="M29 124 L51 109 102 87 155 59 168 55 153 68 98 98 48 118Z" fill="#252b38"/>
+  <path d="M32 119 L17 111 20 105 50 108 77 101 70 110 44 118Z" fill="#171c27" stroke="#535968" stroke-width="1.4"/>
+  <path d="M63 109 L158 61 Q195 40 242 40 L323 41 Q365 43 396 65 L447 102Z" fill="#0a0d15" stroke="#657080" stroke-width="2"/>
+  <path d="M82 105 L158 67 171 61 157 100Z" fill="url(#glass)" stroke="#404b5b" stroke-width="1.5"/>
+  <path d="M170 99 L181 57 Q207 46 243 46 L265 46 263 98Z" fill="url(#glass)" stroke="#404b5b" stroke-width="1.5"/>
+  <path d="M276 46 L321 47 Q359 49 390 70 L429 98 272 98Z" fill="url(#glass)" stroke="#404b5b" stroke-width="1.5"/>
+  <path d="M182 57 Q209 47 243 47 L260 47 M282 49 L321 50 Q354 51 379 66" fill="none" stroke="#a1b4c3" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M210 52 L190 96 M313 49 L295 97" stroke="#a4b5c8" stroke-opacity=".13" stroke-width="7"/>
+  <path d="M268 44 L263 103 273 103 280 44Z" fill="#11141c"/>
+  <path d="M91 99 L157 67 151 78 105 101Z M184 59 Q211 48 245 48 L258 48 255 57 Q220 52 181 76Z M280 49 L322 50 Q358 51 385 71 L398 82 Q350 60 280 62Z" fill="url(#glassReflection)"/>
+  <path d="M174 98 L185 62 M264 49 L261 96 M277 48 L272 97 M397 72 L426 97" fill="none" stroke="#758292" stroke-opacity=".5" stroke-width="1.3"/>
+  <path d="M135 102 Q288 108 457 104 L523 113 593 129" fill="none" stroke="url(#edge)" stroke-width="2.7"/>
+  <path d="M31 143 Q140 126 240 127 L458 119 Q533 117 595 137" fill="none" stroke="#717b8c" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M39 151 Q154 137 267 137 L462 130 Q533 126 593 140 L603 153 Q532 143 464 150 L267 157 46 169Z" fill="#202633" opacity=".8"/>
+  <path d="M42 144 Q150 127 265 127 L449 117 Q523 117 577 132 L581 140 Q511 127 453 133 L267 146 Q152 145 45 160Z" fill="url(#reflection)"/>
+  <path d="M55 145 Q152 130 262 131 L445 121 Q506 120 554 131" fill="none" stroke="#a7b2c1" stroke-opacity=".23" stroke-width="1"/>
+  <path d="M39 166 Q192 151 290 154 L459 142" fill="none" stroke="#637083" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M165 110 L137 149 144 181 Q187 185 265 182 L269 108 M272 108 L267 183 410 177 435 133 431 110" fill="none" stroke="#060910" stroke-width="2"/>
+  <path d="M165 113 L140 148 M275 111 L270 149 M435 114 L436 129" fill="none" stroke="#7b8492" stroke-opacity=".45" stroke-width="1"/>
+  <path d="M164 119 q13 -4 26 -3 l-3 4 -23 3Z M294 115 q13 -3 25 -2 l-3 4 -22 3Z" fill="#090c13" stroke="#626b79" stroke-width="1"/>
+  <path d="M420 103 Q431 94 445 97 L455 103 451 110 425 111Z" fill="#161b26" stroke="#596171" stroke-width="1.5"/>
+  <path d="M426 109 l-7 7 11 -4" fill="#0b0d14"/>
+  <path d="M23 128 L57 117 100 105 88 119 50 131 42 151 29 157Z" fill="#3c1522" stroke="#7c3546" stroke-width="2"/>
+  <path d="M28 130 L57 122 93 112 80 122 45 132 38 148 31 150Z" fill="#e74860"/>
+  <path d="M32 130 L58 124 87 115 M36 135 L34 146" fill="none" stroke="#ff8995" stroke-width="2"/>
+  <path d="M25 132 L54 123 94 112 78 127 49 134 43 147 29 151Z" fill="#391820" stroke="#76313e" stroke-width="1.5"/>
+  <path d="M29 132 L55 125 86 117 74 125 43 133 37 146 30 147Z" fill="#e53c52"/>
+  <path d="M34 132 L55 127 79 120" stroke="#ff8290" stroke-width="1.6"/>
+  <text x="47" y="158" fill="#a5a8b4" font-family="Arial,sans-serif" font-size="6" letter-spacing=".5">CIVIC</text>
+  <path d="M554 126 Q584 126 604 139 L609 147 574 144 557 137Z" fill="#151e2b" stroke="#68788b" stroke-width="1.5"/>
+  <path d="M561 131 Q584 131 602 141 L575 139Z" fill="#d3edff"/>
+  <path d="M571 134 L599 141" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="599" cy="141" rx="30" ry="12" fill="url(#head)" opacity=".52"/>
+  <path d="M462 105 L512 112 Q556 117 584 128" fill="none" stroke="#8c99a9" stroke-opacity=".55" stroke-width="1.4"/>
+  <path d="M451 112 Q503 114 553 127 L537 128 468 118Z" fill="#596478" opacity=".19"/>
+  <path d="M564 132 l10 4 9 1 8 4 9 1" fill="none" stroke="#f0f9ff" stroke-width="2.3"/>
+  <path d="M580 141 l4 -5 5 6 4 -4 6 5" fill="none" stroke="#b9d9ec" stroke-width="1.4"/>
+  <path d="M584 157 L615 152 618 171 604 185 577 188Z" fill="#080b12" stroke="#303542" stroke-width="1.5"/>
+  <path d="M585 157 L615 153 616 170 603 183 579 187Z" fill="url(#mesh)" opacity=".8"/>
+  <path d="M590 162 l23 -4 M587 168 l27 -5 M585 174 l26 -5 M584 180 l23 -5" stroke="#333946" stroke-width="1.4"/>
+  <path d="M32 185 L76 190 138 188 414 184 548 186 611 179 615 192 579 200 41 205 22 194Z" fill="#0a0c13" stroke="#303440" stroke-width="1.5"/>
+  <path d="M168 179 Q232 174 262 174 L403 168 417 164" fill="none" stroke="#788699" stroke-opacity=".34" stroke-width="1.4"/>
+  <path d="M173 184 Q281 185 408 176" fill="none" stroke="#05070d" stroke-width="2"/>
+  <path d="M137 192 Q275 197 426 187 L444 191 421 198 138 202Z" fill="#232733"/>
+  <path d="M150 198 Q275 201 416 193" fill="none" stroke="#8449cc" stroke-opacity=".75" stroke-width="2"/>
+  <!-- Extended sill extensions and rear diffuser. -->
+  <path d="M167 190 L202 185 408 179 453 183 450 194 422 203 164 211 151 207Z" fill="#111620" stroke="#4a5464" stroke-width="2"/>
+  <path d="M172 202 L414 193 447 188 426 199 164 209Z" fill="#313a49"/>
+  <path d="M175 207 L417 198 438 193" fill="none" stroke="#a179e0" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M20 179 L57 187 78 196 72 207 24 203 13 193Z" fill="#10141e" stroke="#495364" stroke-width="2"/>
+  <path d="M24 192 l-2 11 M36 196 l-2 10 M48 198 l-2 9 M60 200 l-2 8" stroke="#4c5665" stroke-width="2"/>
+  <!-- Wheel wells cover the lower body and leave a narrow painted lip. -->
+  <path d="M75 195 a49 49 0 0 1 98 0 M445 190 a49 49 0 0 1 98 0" fill="#0a0c12" stroke="#343947" stroke-width="4"/>
+  <!-- Flared widebody arches with exposed fasteners. -->
+  <path d="M68 190 Q72 140 119 137 Q166 135 181 187 L172 195 Q165 150 123 148 Q84 150 77 197Z" fill="#252c39" stroke="#596477" stroke-width="2"/>
+  <path d="M437 186 Q442 137 488 133 Q537 133 552 181 L543 191 Q535 147 494 145 Q454 148 446 192Z" fill="#252c39" stroke="#596477" stroke-width="2"/>
+  <g fill="#8490a0" stroke="#10141d" stroke-width="1">
+    <circle cx="76" cy="174" r="2"/><circle cx="91" cy="151" r="2"/><circle cx="120" cy="143" r="2"/><circle cx="150" cy="150" r="2"/><circle cx="172" cy="175" r="2"/>
+    <circle cx="446" cy="170" r="2"/><circle cx="463" cy="147" r="2"/><circle cx="492" cy="139" r="2"/><circle cx="522" cy="147" r="2"/><circle cx="543" cy="171" r="2"/>
+  </g>
+  <g transform="translate(124 195)"><use href="#wheel"/></g>
+  <g transform="translate(494 190)"><use href="#wheel"/></g>
+  <path d="M79 190 a45 45 0 0 1 90 0 M449 185 a45 45 0 0 1 90 0" fill="none" stroke="#555e6d" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M25 174 l12 3 M608 149 l8 2" stroke="#b78b58" stroke-width="2" opacity=".7"/>
+</svg>

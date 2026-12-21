@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#80604b"/><stop offset="1" stop-color="#47332c"/></linearGradient>
+    <linearGradient id="roof" x2=".4" y2="1"><stop stop-color="#d9dfe9"/><stop offset=".6" stop-color="#a7b5c7"/><stop offset="1" stop-color="#718298"/></linearGradient>
+    <linearGradient id="window" x2=".3" y2="1"><stop stop-color="#fff1ae"/><stop offset=".55" stop-color="#ffc46c"/><stop offset="1" stop-color="#d77c39"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#ffca73" stop-opacity=".55"/><stop offset="1" stop-color="#f7a451" stop-opacity="0"/></radialGradient>
+    <pattern id="logs" width="30" height="12" patternUnits="userSpaceOnUse">
+      <rect width="30" height="12" fill="url(#wood)"/>
+      <path d="M0 11.5h30 M2 4q8-2 17 0 M15 8q8-1 14 0" fill="none" stroke="#352721" stroke-width="1.2" opacity=".7"/>
+      <path d="M0 1h30" stroke="#b18a65" opacity=".45"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <!-- Smoke and warm light in the cold air -->
+  <g fill="#aab4c4" filter="url(#soft)" opacity=".27">
+    <ellipse cx="133" cy="40" rx="12" ry="8"/><ellipse cx="119" cy="29" rx="17" ry="9"/>
+    <ellipse cx="99" cy="18" rx="22" ry="8"/><ellipse cx="75" cy="11" rx="22" ry="6"/>
+  </g>
+  <ellipse cx="320" cy="230" rx="175" ry="43" fill="url(#light)"/>
+  <!-- Cabin walls -->
+  <path d="M40 139 230 145 230 245 40 226Z" fill="url(#logs)" stroke="#302522" stroke-width="3"/>
+  <path d="M230 145 354 69 463 143 463 228 230 245Z" fill="url(#logs)" stroke="#392921" stroke-width="3"/>
+  <path d="M40 141 230 148 230 245 40 226Z" fill="#211b23" opacity=".2"/>
+  <path d="M227 145v99 M458 142v88 M43 139v88" stroke="#3a2823" stroke-width="10"/>
+  <g stroke="#a47a58" stroke-width="1.5" opacity=".7">
+    <path d="M222 154h14 M222 168h14 M222 182h14 M222 196h14 M222 210h14 M222 224h14 M451 154h13 M451 168h13 M451 182h13 M451 196h13 M451 210h13"/>
+  </g>
+  <!-- Chimney -->
+  <path d="M117 94 117 49 138 46 150 53 150 92Z" fill="#655f62" stroke="#3a3941" stroke-width="2"/>
+  <path d="M118 57l21-3 11 5 M118 67l21-3 11 5 M118 78l21-3 11 5 M129 54v10 M137 65v10" fill="none" stroke="#39383f" stroke-width="2"/>
+  <path d="M113 49 138 45 154 51 151 56 116 57Z" fill="#777783"/>
+  <path d="M113 48 137 43 154 50 151 52 116 53Z" fill="#c6cdd7"/>
+  <!-- Deep snow on the pitched roof -->
+  <path d="M18 143 178 55 357 49 237 148 43 151Z" fill="#343e50" stroke="#222938" stroke-width="3"/>
+  <path d="M178 55 357 49 479 144 463 150 355 72 237 152 228 145 353 61Z" fill="#465266"/>
+  <path d="M16 137 177 49 357 43 238 139 Q225 145 208 140 L42 145Z" fill="url(#roof)" stroke="#8998ad" stroke-width="2"/>
+  <path d="M177 49 357 43 479 137 470 142 356 54 239 143 229 141 351 51Z" fill="#c4cedc"/>
+  <path d="M27 136q58-18 112-55 M61 136q61-19 121-66 M116 133q54-27 101-62 M176 131q43-28 77-63 M238 119l79-62" fill="none" stroke="#e2e7ef" stroke-width="2" opacity=".52"/>
+  <path d="M20 141l15 5 13-2 12 4 20-4 13 3 22-4 19 3 17-4 14 3 22-5 20 3 20-5 14 2" fill="none" stroke="#b4c0cf" stroke-width="4" stroke-linecap="round"/>
+  <!-- Warm windows with timber frames -->
+  <g>
+    <ellipse cx="112" cy="185" rx="48" ry="41" fill="url(#light)"/>
+    <ellipse cx="276" cy="184" rx="43" ry="43" fill="url(#light)"/>
+    <path d="M78 158 128 160 128 202 78 197Z" fill="#312620" stroke="#a27c59" stroke-width="3"/>
+    <path d="M84 164 122 166 122 196 84 192Z" fill="url(#window)"/>
+    <path d="M103 165v29 M84 179l38 3" stroke="#69452e" stroke-width="3"/>
+    <path d="M248 153 301 149 301 199 248 203Z" fill="#39271e" stroke="#ac815a" stroke-width="3"/>
+    <path d="M254 158 295 155 295 194 254 198Z" fill="url(#window)"/>
+    <path d="M274 157v39 M254 177l41-3" stroke="#68462e" stroke-width="3"/>
+    <path d="M250 204l52-4" stroke="#cfba9f" stroke-width="4"/>
+  </g>
+  <!-- Front door and porch lamp -->
+  <path d="M324 150 365 147 365 233 324 237Z" fill="#4a3022" stroke="#2d211d" stroke-width="4"/>
+  <path d="M330 156 358 154 358 229 330 232Z" fill="url(#logs)"/>
+  <path d="M334 161 355 159 355 185 334 188Z" fill="url(#window)" stroke="#63432a" stroke-width="3"/>
+  <path d="M344 160v26 M334 175l21-2" stroke="#725137" stroke-width="2"/>
+  <circle cx="352" cy="202" r="2.4" fill="#e4b46a"/>
+  <ellipse cx="388" cy="165" rx="27" ry="35" fill="url(#light)"/>
+  <path d="M381 157l7-6 7 6-2 3h-10Z" fill="#312723"/>
+  <path d="M383 160h10l-2 13h-6Z" fill="#ffdb89" stroke="#5a3823" stroke-width="2"/>
+  <path d="M395 147 432 145 432 186 395 188Z" fill="#3e2b20" stroke="#a17a55" stroke-width="3"/>
+  <path d="M400 152 427 150 427 181 400 183Z" fill="url(#window)"/>
+  <path d="M413 151v31 M400 168l27-2" stroke="#69462e" stroke-width="2.5"/>
+  <path d="M318 237 371 231 378 239 313 247Z" fill="#6a6260"/>
+  <path d="M313 243 378 236 383 242 309 250Z" fill="#a0aebe"/>
+  <!-- Snowbanks at the foundation -->
+  <path d="M12 229q24-12 43-3 25-9 47 3 28-5 50 7 34-8 70 6 27-5 47 4 29-5 47 1 30-12 58-6 27-13 54-9 22-12 48-5 22-9 32 1v18q-55 12-115 13-76 13-158 9-106 3-202-14Z" fill="#8f9eb2"/>
+  <path d="M15 230q30-8 53 1 29-5 57 6 36-2 68 9 33-4 68 6 30-5 56-1 39-12 70-8 38-13 71-9 28-8 49-4" fill="none" stroke="#bdc8d6" stroke-width="4" opacity=".8"/>
+</svg>

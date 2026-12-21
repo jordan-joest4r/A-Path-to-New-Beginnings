@@ -1,6 +1,6 @@
 /* The final scene stays separate from the scrapbook and its decorations. */
 #memory-next-scene {
-  --night-car-width: min(38vw, 54vh, 460px);
+  --night-car-width: min(19vw, 26vh, 260px);
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -22,6 +22,15 @@
   background: #080d1a url("night-drive-sky.svg") center top / cover no-repeat;
 }
 
+#memory-next-scene::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 93% 0 0;
+  pointer-events: none;
+  background: linear-gradient(#10131c, #090d17);
+}
+
 #memory-next-scene .memory-night-sky::before,
 #memory-next-scene .memory-night-sky::after {
   content: none;
@@ -30,8 +39,8 @@
 #memory-next-scene .memory-night-horizon {
   position: absolute;
   z-index: 1;
-  inset: auto 0 30%;
-  height: 15%;
+  inset: auto 0 24%;
+  height: 11%;
   pointer-events: none;
   background: linear-gradient(180deg, #101726, #131a25);
   clip-path: polygon(0 55%, 5% 49%, 9% 53%, 14% 38%, 19% 48%, 23% 43%,
@@ -43,7 +52,7 @@
 #memory-next-scene .memory-night-road {
   position: absolute;
   z-index: 2;
-  inset: 69% 0 0;
+  inset: 76% 0 7%;
   width: auto;
   height: auto;
   overflow: hidden;
@@ -105,7 +114,7 @@
   position: absolute;
   z-index: 4;
   top: auto;
-  bottom: 16%;
+  bottom: 14%;
   left: 40%;
   display: block;
   width: var(--night-car-width);
@@ -116,12 +125,12 @@
 }
 
 #memory-next-scene .memory-night-car.is-cruising {
-  animation: night-car-pass 12s linear var(--cruise-delay, -5s) infinite;
+  animation: night-car-cruise 9s ease-in-out infinite alternate;
 }
 
-@keyframes night-car-pass {
-  from { transform: translateX(-100%); left: 0; }
-  to { transform: translateX(100vw); left: 0; }
+@keyframes night-car-cruise {
+  from { transform: translateX(0); }
+  to { transform: translateX(4vw); }
 }
 
 .memory-drive-overlay {
@@ -135,8 +144,8 @@
 .memory-drive-car {
   position: absolute;
   left: 0;
-  bottom: 16%;
-  width: min(38vw, 54vh, 460px);
+  bottom: 14%;
+  width: min(19vw, 26vh, 260px);
   transform: translateX(-100%);
 }
 
@@ -197,7 +206,6 @@
   line-height: 1.1;
 }
 
-#memory-next-scene .memory-night-skip,
 #memory-next-scene .memory-return-button {
   position: absolute;
   z-index: 7;
@@ -219,30 +227,19 @@
   bottom: auto;
 }
 
-#memory-next-scene .memory-night-skip {
-  top: auto;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-#memory-next-scene .memory-night-skip[hidden] { display: none; }
-
-#memory-next-scene .memory-night-skip:hover,
 #memory-next-scene .memory-return-button:hover {
   border-color: rgba(224, 215, 201, .4);
   background: rgba(28, 32, 46, .88);
 }
 
-#memory-next-scene .memory-night-skip:focus-visible,
 #memory-next-scene .memory-return-button:focus-visible {
   outline: 2px solid #d5c4f2;
   outline-offset: 3px;
 }
 
 @media (max-width: 640px) {
-  #memory-next-scene { --night-car-width: min(62vw, 43vh, 300px); }
-  .memory-drive-car { width: min(62vw, 43vh, 300px); }
+  #memory-next-scene { --night-car-width: min(40vw, 26vh, 180px); }
+  .memory-drive-car { width: min(40vw, 26vh, 180px); }
   #memory-next-scene .memory-next-content {
     top: 14%;
     height: 43%;
@@ -265,7 +262,6 @@
   #memory-next-scene .memory-next-content { top: 12%; height: 45%; }
   #memory-next-scene .memory-night-line { font-size: clamp(1rem, 3.5vh, 1.5rem); }
   #memory-next-scene .memory-night-line.is-destination { font-size: clamp(2rem, 9vh, 3.5rem); }
-  #memory-next-scene .memory-night-skip { bottom: 4px; min-height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -274,27 +270,47 @@
   #memory-next-scene .memory-night-line { transition-duration: .01ms; }
 }
 
-/* Slide the two scenes and the car on the same horizontal timeline. */
+/* Dissolve the scrapbook into the alpine scene with a gentle camera drift. */
 #next-scene.is-drive-out {
+  z-index: 4;
   visibility: visible;
   opacity: 1;
-  transform: translateX(0);
-  transition: transform 3s linear;
+  pointer-events: none;
+  transform: scale(1);
+  filter: brightness(1);
+  transition: transform 2.2s cubic-bezier(.25, .6, .3, 1),
+    filter 2.2s ease;
 }
 
-#next-scene.is-drive-out.is-drive-moving { transform: translateX(-100vw); }
+#next-scene.is-drive-out.is-drive-moving {
+  transform: translateX(-1%) scale(1.035);
+  filter: brightness(.82);
+}
 
 #memory-next-scene.is-drive-in {
+  z-index: 5;
   visibility: visible;
-  opacity: 1;
-  transform: translateX(100vw);
-  transition: transform 3s linear;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(1%) scale(1.035);
+  filter: brightness(.88);
+  transition: opacity 2s ease-in-out,
+    transform 2.2s cubic-bezier(.25, .6, .3, 1),
+    filter 2.2s ease;
 }
 
-#memory-next-scene.is-drive-in.is-drive-moving { transform: translateX(0); }
+#memory-next-scene.is-drive-in.is-drive-moving {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: brightness(1);
+}
 
-.memory-drive-car { transition: transform 3s linear; }
-.memory-drive-overlay.is-drive-moving .memory-drive-car { transform: translateX(40vw); }
+#memory-next-scene.is-drive-in .memory-night-car { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #next-scene.is-drive-out,
+  #memory-next-scene.is-drive-in { transition: none; }
+}
 
 #memory-next-scene .memory-road-surface {
   background-image:
@@ -315,4 +331,625 @@
     linear-gradient(180deg, transparent 0 1px, #48505c 1px 2px, #252c36 2px 4px, transparent 4px),
     repeating-linear-gradient(90deg, #303845 0 2px, transparent 2px 54px);
   opacity: .8;
+}
+
+/* Aurora layers move independently of the stars and the text. */
+#memory-next-scene .memory-aurora-sky {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 32%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#memory-next-scene .memory-aurora-ribbons {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 82%;
+  opacity: .64;
+  transform-origin: 50% 45%;
+  animation: aurora-wave 10s ease-in-out infinite alternate;
+}
+
+#memory-next-scene .memory-aurora-thread {
+  animation: aurora-thread 7s ease-in-out infinite alternate;
+}
+
+#memory-next-scene .memory-aurora-patches {
+  position: absolute;
+  inset: 0;
+}
+
+#memory-next-scene .memory-aurora-patch {
+  position: absolute;
+  left: var(--patch-x);
+  top: var(--patch-y);
+  width: var(--patch-width);
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(var(--patch-color), .95) 0%,
+    rgba(var(--patch-color), .55) 22%, rgba(var(--patch-color), .18) 48%, transparent 72%);
+  filter: blur(9px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: aurora-pulse var(--patch-duration) ease-in-out var(--patch-delay) 1 both;
+}
+
+@keyframes aurora-wave {
+  from { transform: translate3d(-2%, 1%, 0) rotate(-2deg) scaleY(.94); opacity: .45; }
+  to { transform: translate3d(3%, -3%, 0) rotate(2deg) scaleY(1.08); opacity: .78; }
+}
+
+@keyframes aurora-thread {
+  from { opacity: .35; transform: translateY(8px); }
+  to { opacity: .9; transform: translateY(-9px); }
+}
+
+@keyframes aurora-pulse {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+  45% { opacity: .95; transform: translate(-50%, -55%) scale(1.12); }
+  70% { opacity: .55; transform: translate(-47%, -58%) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-next-scene .memory-aurora-ribbons,
+  #memory-next-scene .memory-aurora-thread,
+  #memory-next-scene .memory-aurora-patch { animation: none; }
+}
+
+
+/* Alpine layers sit behind the cleared highway and the car. */
+#memory-next-scene .memory-alpine-mountains {
+  position: absolute;
+  z-index: 1;
+  bottom: 23.5%;
+  left: 0;
+  right: 0;
+  height: 42%;
+  background: url("night-drive-mountains.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+#memory-next-scene .memory-alpine-forest {
+  position: absolute;
+  z-index: 2;
+  bottom: 23.5%;
+  left: 0;
+  right: 0;
+  height: min(19vh, 145px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#memory-next-scene .memory-alpine-forest > div {
+  position: absolute;
+  inset: 0;
+  width: calc(100% + 740px);
+  background: url("night-drive-pines.svg") left bottom / 740px 100% repeat-x;
+  animation: alpine-pass 8s linear infinite;
+  will-change: transform;
+}
+
+#memory-next-scene .memory-night-road { z-index: 3; }
+#memory-next-scene .memory-road-surface {
+  background: url("night-drive-snow-road.svg") left center / 600px 100% repeat-x,
+    linear-gradient(#494b53, #252832 55%, #41444d);
+  animation: snow-road-pass 3s linear infinite;
+}
+
+#memory-next-scene .memory-road-surface::before,
+#memory-next-scene .memory-road-surface::after,
+#memory-next-scene .memory-road-dashes { display: none; }
+
+@keyframes alpine-pass {
+  to { transform: translateX(-740px); }
+}
+
+@keyframes snow-road-pass {
+  to { background-position: -600px center, center; }
+}
+
+@media (max-width: 640px) {
+  #memory-next-scene .memory-alpine-mountains {
+    background-size: auto 100%;
+  }
+  #memory-next-scene .memory-alpine-forest { height: min(16vh, 110px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-next-scene .memory-alpine-forest > div,
+  #memory-next-scene .memory-road-surface { animation: none; will-change: auto; }
+}
+
+/* The travelling car shares the final car's size and road position. */
+.memory-drive-overlay .memory-drive-car {
+  position: absolute;
+  top: auto;
+  left: 0;
+  bottom: 14%;
+  width: min(19vw, 26vh, 260px);
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .48));
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .memory-drive-overlay .memory-drive-car { width: min(40vw, 26vh, 180px); }
+}
+
+/* A quiet frame keeps the words clear against the moving sky. */
+#memory-next-scene .memory-next-content {
+  isolation: isolate;
+  flex-direction: column;
+  gap: clamp(12px, 2.4vh, 24px);
+}
+
+#memory-next-scene .memory-next-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -14% -12%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(5, 9, 20, .65) 0%, rgba(5, 9, 20, .42) 43%,
+    rgba(5, 9, 20, .12) 64%, transparent 76%);
+}
+
+#memory-next-scene .memory-quote-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #d9c8a8;
+  opacity: .83;
+  pointer-events: none;
+}
+
+#memory-next-scene .memory-quote-ornament span {
+  width: clamp(30px, 6vw, 76px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: .65;
+}
+
+#memory-next-scene .memory-quote-ornament span:last-child {
+  transform: rotate(180deg);
+}
+
+#memory-next-scene .memory-quote-ornament svg {
+  width: 28px;
+  height: 16px;
+}
+
+#memory-next-scene .memory-night-line {
+  max-width: 690px;
+  color: #fff4e3;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.65rem, 3.15vw, 2.75rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.46;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  text-shadow: 0 2px 9px rgba(3, 6, 15, .9), 0 0 28px rgba(3, 6, 15, .75);
+  transition: opacity .8s ease, filter .8s ease, transform .8s ease;
+}
+
+#memory-next-scene .memory-night-line.is-destination {
+  color: #fff0d5;
+  font-family: 'Allura', 'Brush Script MT', cursive;
+  font-style: normal;
+  font-size: clamp(3.1rem, 7vw, 6rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  #memory-next-scene .memory-night-line { font-size: clamp(1.3rem, 5.5vw, 1.75rem); }
+  #memory-next-scene .memory-night-line.is-destination { font-size: clamp(2.7rem, 12vw, 4rem); }
+}
+
+@media (max-height: 500px) {
+  #memory-next-scene .memory-night-line { font-size: clamp(1rem, 3.5vh, 1.5rem); }
+  #memory-next-scene .memory-night-line.is-destination { font-size: clamp(2rem, 9vh, 3.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-next-scene .memory-night-line { transition-duration: .01ms; }
+}
+
+/* Keep the text in the open sky above the alpine ridgeline. */
+#memory-next-scene .memory-next-content {
+  top: 4%;
+  height: 34%;
+}
+
+#memory-next-scene .memory-alpine-mountains {
+  height: 37%;
+}
+
+@media (max-width: 640px) {
+  #memory-next-scene .memory-next-content {
+    top: 5%;
+    height: 33%;
+  }
+}
+
+@media (max-height: 500px) {
+  #memory-next-scene .memory-next-content {
+    top: 3%;
+    height: 35%;
+  }
+}
+
+/* The yard and cabin come into view as the car parks. */
+#memory-next-scene .memory-cabin-yard {
+  position: absolute;
+  z-index: 3;
+  bottom: 23%;
+  left: 0;
+  right: 0;
+  height: min(12vh, 100px);
+  background: linear-gradient(180deg, transparent 42%, #8393a9 72%, #a5b2c3 100%);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+#memory-next-scene .memory-yard-fence,
+#memory-next-scene .memory-yard-fence-end {
+  position: absolute;
+  bottom: 0;
+  height: 88%;
+  background: url("night-drive-fence.svg") left bottom / 260px 100% repeat-x;
+}
+
+#memory-next-scene .memory-yard-fence { left: 0; width: 61%; }
+#memory-next-scene .memory-yard-fence-end { right: 0; width: 5%; }
+
+#memory-next-scene .memory-yard-driveway {
+  position: absolute;
+  bottom: 0;
+  right: 4%;
+  width: 35%;
+  height: 46%;
+  background:
+    linear-gradient(105deg, transparent 26%, rgba(39, 43, 53, .55) 28% 33%, transparent 35% 60%, rgba(39, 43, 53, .55) 62% 67%, transparent 69%),
+    linear-gradient(#737f90, #505967);
+  clip-path: polygon(27% 0, 77% 0, 100% 100%, 0 100%);
+}
+
+#memory-next-scene .memory-cabin {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  bottom: 23%;
+  width: min(34vw, 440px);
+  height: auto;
+  max-height: 27vh;
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 2s ease, transform 2s ease;
+  pointer-events: none;
+}
+
+#memory-next-scene.is-at-cabin .memory-cabin-yard,
+#memory-next-scene.is-at-cabin .memory-cabin { opacity: 1; transform: translateY(0); }
+
+#memory-next-scene.is-at-cabin .memory-night-car {
+  animation: cabin-arrival 4.2s cubic-bezier(.22, .65, .25, 1) both;
+}
+
+@keyframes cabin-arrival {
+  from { transform: var(--arrival-start, translateX(0)); bottom: 14%; }
+  to { transform: translateX(var(--cabin-car-offset, 24vw)); bottom: 22%; }
+}
+
+#memory-next-scene.is-parked .memory-night-car {
+  animation: none;
+  transform: translateX(var(--cabin-car-offset, 24vw));
+  bottom: 22%;
+}
+
+#memory-next-scene .memory-enter-cabin,
+#memory-cabin-interior .memory-back-outside {
+  position: absolute;
+  z-index: 7;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(238, 210, 166, .42);
+  border-radius: 999px;
+  background: rgba(39, 28, 23, .8);
+  color: #fff0d7;
+  font: 500 .85rem/1.2 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+#memory-next-scene .memory-enter-cabin {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#memory-next-scene .memory-enter-cabin[hidden] { display: none; }
+
+#memory-cabin-interior .memory-interior-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #3b2a22 url("night-drive-interior.svg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+#memory-cabin-interior .memory-interior-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(27, 17, 15, .54), rgba(27, 17, 15, .18) 36%, transparent 65%);
+}
+
+#memory-cabin-interior .memory-interior-copy {
+  position: absolute;
+  z-index: 2;
+  top: 43%;
+  left: 50%;
+  width: min(590px, calc(100% - 44px));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 20px);
+  color: #fff0d7;
+  text-align: center;
+  text-shadow: 0 2px 10px #271811, 0 0 25px rgba(32, 18, 12, .85);
+}
+
+#memory-cabin-interior .memory-quote-ornament {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e0bc87;
+}
+#memory-cabin-interior .memory-quote-ornament span {
+  width: 58px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+#memory-cabin-interior .memory-quote-ornament span:last-child { transform: rotate(180deg); }
+#memory-cabin-interior .memory-quote-ornament svg { width: 28px; height: 16px; }
+
+#memory-cabin-interior h2 {
+  margin: 0;
+  color: #ffe5bb;
+  font: 400 clamp(3.4rem, 7.5vw, 6.5rem)/1.08 'Allura', 'Brush Script MT', cursive;
+}
+#memory-cabin-interior h2:focus { outline: none; }
+
+#memory-cabin-interior .memory-interior-copy p {
+  max-width: 490px;
+  margin: 0;
+  font: italic 500 clamp(1.15rem, 2.1vw, 1.75rem)/1.5 'Playfair Display', Georgia, serif;
+  text-wrap: balance;
+}
+
+#memory-cabin-interior .memory-back-outside {
+  top: max(18px, env(safe-area-inset-top));
+  right: max(22px, env(safe-area-inset-right));
+}
+
+@media (max-width: 640px) {
+  #memory-next-scene { --cabin-car-offset: 17vw; }
+  #memory-next-scene .memory-cabin { width: 48vw; max-height: 22vh; }
+  #memory-next-scene .memory-yard-fence { width: 49%; }
+  #memory-next-scene .memory-yard-driveway { width: 47%; }
+  #memory-cabin-interior .memory-interior-backdrop {
+    background-image: url("night-drive-interior-mobile.svg");
+    background-size: 100% 100%;
+  }
+  #memory-cabin-interior .memory-interior-copy { top: 42%; }
+  #memory-cabin-interior .memory-back-outside { top: 10px; left: 12px; right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-next-scene .memory-cabin,
+  #memory-next-scene .memory-cabin-yard { transition: none; }
+  #memory-next-scene.is-at-cabin .memory-night-car {
+    animation: none;
+    transform: translateX(var(--cabin-car-offset, 24vw));
+    bottom: 22%;
+  }
+}
+
+
+@media (min-width: 641px) and (max-aspect-ratio: 6/5) {
+  #memory-cabin-interior .memory-interior-backdrop {
+    background-image: url("night-drive-interior-mobile.svg");
+    background-size: 100% 100%;
+  }
+}
+
+/* A cleared pullout joins the driveway to the highway. */
+#memory-next-scene .memory-night-road::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 4%;
+  width: 35%;
+  height: 32%;
+  background:
+    repeating-linear-gradient(12deg, transparent 0 4px, rgba(165, 172, 184, .07) 5px 6px, transparent 7px 11px),
+    linear-gradient(#68717e, #454b57 58%, #343944);
+  clip-path: polygon(27% 0, 77% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+#memory-next-scene.is-at-cabin .memory-night-road::before { opacity: 1; }
+@media (max-width: 640px) {
+  #memory-next-scene .memory-night-road::before { width: 47%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #memory-next-scene .memory-night-road::before { transition: none; }
+}
+
+/* Let the parked scene speak for itself until the cabin is entered. */
+#memory-next-scene.is-at-cabin .memory-next-content {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+
+/* Hold the whole exterior still once the car has parked. */
+#memory-next-scene.is-parked .memory-road-surface,
+#memory-next-scene.is-parked .memory-road-dashes,
+#memory-next-scene.is-parked .memory-alpine-forest > div,
+#memory-next-scene.is-parked .memory-aurora-ribbons,
+#memory-next-scene.is-parked .memory-aurora-thread,
+#memory-next-scene.is-parked .memory-aurora-patch {
+  animation-play-state: paused !important;
+}
+
+/* Let the cabin note unfold at its own pace. */
+#memory-cabin-interior .memory-interior-copy .memory-cabin-lead {
+  font: italic 500 clamp(1.3rem, 2.8vw, 2.4rem)/1.5 'Playfair Display', Georgia, serif;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+#memory-cabin-interior .memory-cabin-lead.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#memory-cabin-interior .memory-cabin-question {
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#memory-cabin-interior .memory-cabin-question.is-visible { opacity: 1; }
+#memory-cabin-interior .memory-cabin-lead[hidden],
+#memory-cabin-interior .memory-cabin-question[hidden] { display: none; }
+#memory-cabin-interior .memory-cabin-question p { margin: 12px 0 0; }
+#memory-cabin-interior .memory-cabin-lead:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-cabin-interior .memory-cabin-lead,
+  #memory-cabin-interior .memory-cabin-question { transition: none; }
+}
+
+/* A small stitched heart accompanies the title before the invitation fades in. */
+#memory-cabin-interior .memory-snoopy-heart {
+  display: block;
+  width: clamp(95px, 13vw, 155px);
+  height: auto;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 0 10px rgba(250, 172, 115, .42));
+  transform-origin: center;
+  animation: heart-warmth 3.8s ease-in-out infinite;
+}
+
+@keyframes heart-warmth {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(250, 172, 115, .32)); }
+  50% { transform: scale(1.045); filter: drop-shadow(0 0 14px rgba(250, 172, 115, .55)); }
+}
+
+#memory-cabin-interior .memory-cabin-question .memory-invitation-line {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+#memory-cabin-interior .memory-invitation-line[hidden] { display: none; }
+#memory-cabin-interior .memory-invitation-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-cabin-interior .memory-snoopy-heart { animation: none; }
+  #memory-cabin-interior .memory-cabin-question .memory-invitation-line { transition: none; }
+}
+
+#memory-cabin-interior .memory-cabin-question .memory-invitation-bridge {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+#memory-cabin-interior .memory-cabin-question .memory-invitation-bridge.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#memory-cabin-interior .memory-cabin-question [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-cabin-interior .memory-cabin-question .memory-invitation-bridge { transition: none; }
+}
+
+/* A quiet, double-lined frame for the final note. */
+#memory-cabin-interior .memory-invitation-title {
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+
+#memory-cabin-interior .memory-invitation-title.is-fading { opacity: 0; }
+#memory-cabin-interior .memory-invitation-title[hidden],
+#memory-cabin-interior .memory-invitation-frame[hidden] { display: none; }
+
+#memory-cabin-interior .memory-invitation-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 510px);
+  min-height: 104px;
+  margin: 18px auto 0;
+  padding: 22px 28px;
+  border: 1px solid rgba(239, 199, 145, .72);
+  border-radius: 32px 10px 32px 10px;
+  background: rgba(39, 25, 20, .48);
+  box-shadow: 0 0 22px rgba(218, 151, 84, .13), inset 0 0 20px rgba(218, 151, 84, .08);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s ease, visibility .9s;
+}
+
+#memory-cabin-interior .memory-invitation-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(239, 199, 145, .28);
+  border-radius: 27px 6px 27px 6px;
+  pointer-events: none;
+}
+
+#memory-cabin-interior .memory-invitation-frame.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#memory-cabin-interior .memory-invitation-frame p {
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+#memory-cabin-interior .memory-invitation-frame p[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  #memory-cabin-interior .memory-invitation-frame { padding: 18px 20px; min-height: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-cabin-interior .memory-invitation-title,
+  #memory-cabin-interior .memory-invitation-frame { transition: none; }
 }
