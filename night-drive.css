@@ -1,0 +1,318 @@
+/* The final scene stays separate from the scrapbook and its decorations. */
+#memory-next-scene {
+  --night-car-width: min(38vw, 54vh, 460px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  padding: 0;
+  isolation: isolate;
+  background: #080d1a;
+  color: #f6f0e7;
+  text-align: center;
+}
+
+#memory-next-scene::before {
+  content: none;
+}
+
+#memory-next-scene .memory-night-sky {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: #080d1a url("night-drive-sky.svg") center top / cover no-repeat;
+}
+
+#memory-next-scene .memory-night-sky::before,
+#memory-next-scene .memory-night-sky::after {
+  content: none;
+}
+
+#memory-next-scene .memory-night-horizon {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 30%;
+  height: 15%;
+  pointer-events: none;
+  background: linear-gradient(180deg, #101726, #131a25);
+  clip-path: polygon(0 55%, 5% 49%, 9% 53%, 14% 38%, 19% 48%, 23% 43%,
+    29% 57%, 35% 45%, 40% 52%, 46% 42%, 51% 51%, 56% 46%,
+    62% 57%, 67% 39%, 72% 47%, 77% 32%, 83% 49%, 89% 42%,
+    94% 51%, 100% 40%, 100% 100%, 0 100%);
+}
+
+#memory-next-scene .memory-night-road {
+  position: absolute;
+  z-index: 2;
+  inset: 69% 0 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  background: #10141c;
+  border-top: 2px solid #424651;
+  box-shadow: 0 -5px 16px rgba(136, 155, 179, .08);
+}
+
+#memory-next-scene .memory-road-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: none;
+  background:
+    linear-gradient(180deg, rgba(108, 112, 128, .17), transparent 9%),
+    linear-gradient(180deg, #292d38 0%, #222630 39%, #181b24 76%, #10131c 100%);
+  box-shadow: none;
+}
+
+/* Parallel lane edges and a faint asphalt grain run across the viewport. */
+#memory-next-scene .memory-road-surface::before {
+  content: '';
+  position: absolute;
+  inset: 8% 0 auto;
+  width: auto;
+  height: 2px;
+  background: rgba(207, 200, 181, .48);
+  box-shadow: 0 3px 9px rgba(212, 203, 182, .13);
+}
+
+#memory-next-scene .memory-road-surface::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 9%;
+  width: auto;
+  height: 2px;
+  background: rgba(183, 176, 167, .34);
+  box-shadow: 0 3px 8px rgba(180, 170, 160, .1);
+}
+
+#memory-next-scene .memory-road-dashes {
+  position: absolute;
+  top: 64%;
+  left: 0;
+  width: calc(100% + 180px);
+  height: 3px;
+  background: repeating-linear-gradient(90deg, rgba(216, 208, 187, .65) 0 76px,
+    transparent 76px 180px);
+  filter: drop-shadow(0 1px 3px rgba(214, 204, 185, .18));
+  animation: night-lane-flow 2.4s linear infinite;
+}
+
+@keyframes night-lane-flow {
+  to { transform: translateX(-180px); }
+}
+
+#memory-next-scene .memory-night-car,
+.memory-drive-car {
+  position: absolute;
+  z-index: 4;
+  top: auto;
+  bottom: 16%;
+  left: 40%;
+  display: block;
+  width: var(--night-car-width);
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .48));
+}
+
+#memory-next-scene .memory-night-car.is-cruising {
+  animation: night-car-pass 12s linear var(--cruise-delay, -5s) infinite;
+}
+
+@keyframes night-car-pass {
+  from { transform: translateX(-100%); left: 0; }
+  to { transform: translateX(100vw); left: 0; }
+}
+
+.memory-drive-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.memory-drive-car {
+  position: absolute;
+  left: 0;
+  bottom: 16%;
+  width: min(38vw, 54vh, 460px);
+  transform: translateX(-100%);
+}
+
+#memory-next-scene.is-drive-in .memory-night-car {
+  opacity: 0;
+}
+
+#memory-next-scene .memory-next-content {
+  position: absolute;
+  z-index: 5;
+  top: 13%;
+  left: 50%;
+  display: flex;
+  width: min(850px, calc(100% - 48px));
+  height: 45%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+#memory-next-scene .memory-night-line {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  color: #fff8ed;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.55rem, 3.1vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 8px #070b15, 0 0 30px rgba(5, 9, 20, .95), 0 0 60px #080d1a;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(8px);
+  transition: opacity .7s ease, filter .7s ease, transform .7s ease;
+}
+
+#memory-next-scene .memory-night-line.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+#memory-next-scene .memory-night-line.is-fading {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(-8px);
+}
+
+#memory-next-scene .memory-night-line.is-destination {
+  min-height: 0;
+  font-family: 'Allura', 'Brush Script MT', cursive;
+  font-size: clamp(3.1rem, 7vw, 6rem);
+  line-height: 1.1;
+}
+
+#memory-next-scene .memory-night-skip,
+#memory-next-scene .memory-return-button {
+  position: absolute;
+  z-index: 7;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(9, 13, 24, .5);
+  color: #e5dfd7;
+  font: 500 .8rem/1.2 'DM Sans', system-ui, sans-serif;
+  letter-spacing: .025em;
+  cursor: pointer;
+}
+
+#memory-next-scene .memory-return-button {
+  top: max(18px, env(safe-area-inset-top));
+  right: max(22px, env(safe-area-inset-right));
+  bottom: auto;
+}
+
+#memory-next-scene .memory-night-skip {
+  top: auto;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#memory-next-scene .memory-night-skip[hidden] { display: none; }
+
+#memory-next-scene .memory-night-skip:hover,
+#memory-next-scene .memory-return-button:hover {
+  border-color: rgba(224, 215, 201, .4);
+  background: rgba(28, 32, 46, .88);
+}
+
+#memory-next-scene .memory-night-skip:focus-visible,
+#memory-next-scene .memory-return-button:focus-visible {
+  outline: 2px solid #d5c4f2;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  #memory-next-scene { --night-car-width: min(62vw, 43vh, 300px); }
+  .memory-drive-car { width: min(62vw, 43vh, 300px); }
+  #memory-next-scene .memory-next-content {
+    top: 14%;
+    height: 43%;
+    width: calc(100% - 36px);
+  }
+  #memory-next-scene .memory-night-line {
+    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+    line-height: 1.42;
+  }
+  #memory-next-scene .memory-night-line.is-destination {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+  #memory-next-scene .memory-return-button {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-height: 500px) {
+  #memory-next-scene .memory-next-content { top: 12%; height: 45%; }
+  #memory-next-scene .memory-night-line { font-size: clamp(1rem, 3.5vh, 1.5rem); }
+  #memory-next-scene .memory-night-line.is-destination { font-size: clamp(2rem, 9vh, 3.5rem); }
+  #memory-next-scene .memory-night-skip { bottom: 4px; min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #memory-next-scene .memory-road-dashes,
+  #memory-next-scene .memory-night-car.is-cruising { animation: none; }
+  #memory-next-scene .memory-night-line { transition-duration: .01ms; }
+}
+
+/* Slide the two scenes and the car on the same horizontal timeline. */
+#next-scene.is-drive-out {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 3s linear;
+}
+
+#next-scene.is-drive-out.is-drive-moving { transform: translateX(-100vw); }
+
+#memory-next-scene.is-drive-in {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(100vw);
+  transition: transform 3s linear;
+}
+
+#memory-next-scene.is-drive-in.is-drive-moving { transform: translateX(0); }
+
+.memory-drive-car { transition: transform 3s linear; }
+.memory-drive-overlay.is-drive-moving .memory-drive-car { transform: translateX(40vw); }
+
+#memory-next-scene .memory-road-surface {
+  background-image:
+    url("night-drive-asphalt.svg"),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(180, 189, 205, .025) 5px 6px, transparent 6px 11px),
+    linear-gradient(180deg, rgba(108, 112, 128, .17), transparent 9%),
+    linear-gradient(180deg, #292d38 0%, #222630 39%, #181b24 76%, #10131c 100%);
+  background-size: 320px 180px, auto, auto, auto;
+}
+
+#memory-next-scene .memory-night-horizon::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 9px;
+  background:
+    linear-gradient(180deg, transparent 0 1px, #48505c 1px 2px, #252c36 2px 4px, transparent 4px),
+    repeating-linear-gradient(90deg, #303845 0 2px, transparent 2px 54px);
+  opacity: .8;
+}
