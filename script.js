@@ -294,7 +294,7 @@
       ['The styled and the stylist', '20th Jun 2026', 'At this point, I’m your personal everything: chef, caretaker, tutor, trainer—the list goes on. But I love doing all of that for you. 😉😉'],
       ['Geeked out', '16th Jul 2026', 'I love how we can be ourselves and feel so comfortable with each other. You genuinely make me so happy whenever I’m with you.'],
       ['BEACH RUN', '16th Sep 2026', 'I LOVE THE BEACH AND GOING WITH YOU! Also, your brother is such a cutie patootie. He’s becoming more like me every day. He and I should become siblings for real—but that’s down to you and me. 😏'],
-      ['Here’s to everything ahead', '7th Dec 2026', 'A milestone reached for both of us, and I can make our travel times shorter now by driving us around. I hope we accomplish more together, because you’re my other half, and I can’t do it without you.']
+      ['Here’s to everything ahead', '7th Dec 2026', 'At the end day, we have accomplished far less milestones than what is in stock for us. I want to be able to achieve and witness our endeavours and feats together. I will be constantly trying to keep moving forward, so don\'t fall behind!']
     ];
     const timeline = document.createElement('ol');
     timeline.className = 'memory-timeline';
