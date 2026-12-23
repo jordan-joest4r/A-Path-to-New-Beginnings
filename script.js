@@ -286,7 +286,7 @@
       ['The first hello', '3rd Feb 2025', 'The day our journey began, and you made it feel like we have already known each others for years. I never felt more comfortable with a stranger like I did with you.'],
       ['My Valentine', '14th Feb 2025', 'I never realised that buying flowers and carrying them around in public would have been so daunting, yet despite it all, I\'ve come to realise that "for you", it\'s worth it.'],
       ['A perfect fit', '15th Feb 2025', 'Lovely hands you have there, Chingaling. They melted into mine like the perfect fit.'],
-      ['Aura loss!!', '19th Jul 2025', 'Look at those bruised knees, LOL. It was too funny when I caught it on camera. Can we go again sometime?'],
+      ['Aura loss!!', '19th Jul 2025', 'Look at those bruised knees, LOL. It was too funny when I caught it on camera.'],
       ['The main herself 😍🤤', '3rd Aug 2025', 'Hey there, pretty, can I get your number? But in all seriousness, I need to take you to dinner more often. Damn, why was the water fifteen bucks?'],
       ['I was so green, I took you to the ball', '13th Mar 2026', 'I had so much fun just hanging in the mosh pit and taking pictures with you and the lads. WHY DOESN’T YOUR SCHOOL ALLOW INVITES? GRRRR!!'],
       ['Home sweet home', '25th Mar 2026', 'Your physical presence is so soothing. I love holding you in my arms. 🫶'],
